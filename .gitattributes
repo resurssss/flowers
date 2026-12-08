@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# two people add dependencies at the same time: keep both sides, then run `go mod tidy`
+go.sum merge=union
+go.work.sum merge=union
