@@ -8,3 +8,5 @@ name: bloomy
 include:
   - path: infrastructure/compose.yaml
     project_directory: .
+  - path: services/account/compose.yaml
+    project_directory: .
