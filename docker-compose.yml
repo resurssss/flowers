@@ -14,3 +14,5 @@ include:
     project_directory: .
   - path: services/order/compose.yaml
     project_directory: .
+  - path: services/payment/compose.yaml
+    project_directory: .
