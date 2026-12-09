@@ -1,0 +1,1 @@
+DELETE FROM items WHERE id::text LIKE '0b0e0000-0000-4000-8000-%';
