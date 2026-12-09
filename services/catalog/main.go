@@ -28,7 +28,11 @@ import (
 	"bloomy.local/pkg/server"
 
 	"bloomy.local/services/catalog/internal/api"
+	"bloomy.local/services/catalog/internal/app"
+	"bloomy.local/services/catalog/internal/cache"
 	"bloomy.local/services/catalog/internal/consumer"
+	"bloomy.local/services/catalog/internal/photos"
+	"bloomy.local/services/catalog/internal/store"
 )
 
 //go:embed migrations/*.sql
@@ -44,6 +48,11 @@ func main() {
 	issuer := cfg.Required("JWT_ISSUER")
 	jwksURL := cfg.Required("JWKS_URL") // Account, internal port 8081
 	rabbitURL := cfg.Required("RABBITMQ_URL")
+	redisAddr := cfg.Required("REDIS_ADDR")
+	minioEndpoint := cfg.Required("MINIO_ENDPOINT")
+	minioAccess := cfg.Required("MINIO_ACCESS_KEY")
+	minioSecret := cfg.Required("MINIO_SECRET_KEY")
+	minioBucket := cfg.Required("MINIO_BUCKET")
 	if err := cfg.Err(); err != nil {
 		fail(log, "bad configuration", err)
 	}
@@ -70,13 +79,21 @@ func main() {
 		fail(log, "jwks", err)
 	}
 
+	media, err := photos.New(minioEndpoint, minioAccess, minioSecret, minioBucket)
+	if err != nil {
+		fail(log, "minio", err)
+	}
+	// Redis is not a readiness check: without it the shop window reads the database.
+	rdb := cache.New(redisAddr)
+	svc := app.New(store.New(pool), rdb, media, log)
+
 	s := server.New(log, server.Options{Service: "catalog"})
 	s.AddReadyCheck("postgres", pool.Ping) // not RabbitMQ: the service keeps working while the broker is down
 	apidocs.Register(s.Public, "/catalog", spec)
-	api.Register(s, verifier)
+	api.Register(s, svc, verifier, log)
 
 	mq := rabbitmq.NewManager(rabbitURL, log)
-	if err := mq.Consume(rabbitmq.QueueCatalog, consumer.Handler(log)); err != nil {
+	if err := mq.Consume(rabbitmq.QueueCatalog, consumer.Handler(log, svc)); err != nil {
 		fail(log, "rabbitmq consumer", err)
 	}
 	mq.Start(ctx)
@@ -86,6 +103,7 @@ func main() {
 	// Stop order = registration order: outbox, broker, database.
 	s.OnShutdown("outbox", worker.Shutdown)
 	s.OnShutdown("rabbitmq", mq.Shutdown)
+	s.OnShutdown("redis", func(context.Context) error { return rdb.Close() })
 	s.OnShutdown("db", func(context.Context) error { pool.Close(); return nil })
 	if err := s.Run(ctx); err != nil {
 		os.Exit(1)
