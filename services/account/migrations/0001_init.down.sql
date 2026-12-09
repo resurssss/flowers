@@ -1,1 +1,3 @@
-SELECT 1;
+DROP TABLE IF EXISTS addresses;
+DROP TABLE IF EXISTS email_codes;
+DROP TABLE IF EXISTS users;
