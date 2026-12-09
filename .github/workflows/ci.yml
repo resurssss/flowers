@@ -1,11 +1,13 @@
 # Runs on every push and pull request: formatting, static checks and unit tests
 # of pkg and all services, then checks that the compose file is valid and every
-# service image builds.
+# service image builds. On main it also deploys the stack to a Minikube cluster
+# and checks it through the gateway.
 name: ci
 
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   go:
@@ -36,3 +38,30 @@ jobs:
           docker compose config --quiet
       - name: build service images
         run: docker compose build account catalog order payment
+
+  # Deploy to dev: a throw-away Minikube cluster in the runner. Only for main (a
+  # pull request does not have to start a cluster) or by hand from the Actions tab.
+  deploy-dev:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    needs: docker
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: medyagh/setup-minikube@v0.0.19
+        with:
+          minikube-version: 1.39.0
+          driver: docker
+          cpus: 2
+          memory: 4096m
+          start-args: -p bloomy
+      - name: build, deploy, wait, smoke check
+        run: infrastructure/k8s/deploy.sh all
+      - name: pods and logs on failure
+        if: failure()
+        run: |
+          kubectl -n bloomy get pods -o wide
+          kubectl -n bloomy describe pods | tail -n 150
+          for d in account catalog order payment gateway; do
+            echo "== $d"; kubectl -n bloomy logs "deployment/$d" --tail=50 || true
+          done

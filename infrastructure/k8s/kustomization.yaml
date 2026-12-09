@@ -1,0 +1,35 @@
+# Whole stack: kubectl apply -k infrastructure/k8s
+# The config files that compose also uses (nginx is in the gateway image) are not
+# copied here: ConfigMaps are generated from them, so there is one source of truth.
+# Files outside this directory need --load-restrictor=LoadRestrictionsNone; the
+# Makefile (make k8s-apply) does it:
+#   kubectl kustomize --load-restrictor=LoadRestrictionsNone infrastructure/k8s | kubectl apply -f -
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: bloomy
+resources:
+  - namespace.yaml
+  - config.yaml
+  - secret.yaml
+  - data.yaml
+  - account.yaml
+  - catalog.yaml
+  - order.yaml
+  - payment.yaml
+  - gateway.yaml
+  - observability.yaml
+configMapGenerator:
+  - name: postgres-init
+    files: [init-db.sh=../postgres/init-db.sh]
+  - name: rabbitmq-plugins
+    files: [enabled_plugins=../rabbitmq/enabled_plugins]
+  - name: prometheus-config
+    files: [prometheus.yml]
+  - name: grafana-datasources
+    files: [prometheus.yml=../grafana/provisioning/datasources/prometheus.yml]
+  - name: grafana-dashboard-provider
+    files: [dashboards.yml=../grafana/provisioning/dashboards/dashboards.yml]
+  - name: grafana-dashboards
+    files: [bloomy.json=../grafana/dashboards/bloomy.json]
+generatorOptions:
+  disableNameSuffixHash: true

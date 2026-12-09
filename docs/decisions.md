@@ -43,6 +43,8 @@
 | Ключ подписи JWT | `JWT_PRIVATE_KEY` в `.env`; пусто — временный ключ при старте Account | Для разработки удобно; на демо лучше задать ключ, чтобы токены пережили перезапуск |
 | Картинки конструктора | WebP в `frontend/assets/img/` (около 1 МБ); исходные PNG (36 МБ) убраны из репозитория | Репозиторий не раздувается |
 | CI | GitHub Actions на каждый push и PR: gofmt, vet, тесты, проверка compose и сборка образов | Сразу видно, если общий код сломан; пункт блока 4 Лабы 7 |
+| Kubernetes | Манифесты в `infrastructure/k8s` (kustomize), Minikube, профиль `bloomy`. Образы собираются локальным Docker и загружаются в Minikube (`minikube image load`), без реестра. Пробы: `/health` (liveness, startup) и `/ready` (readiness; RabbitMQ в нём нет, заказы идут через outbox при упавшем брокере). Catalog и Order по 2 реплики, Account и Payment по 1. Шлюз собирается в образ из тех же `nginx.conf` и `locations/`, скрипт запуска меняет DNS и имена сервисов только внутри кластера | Один источник конфигов для compose и кластера; описание в `infrastructure/k8s/README.md` |
+| Деплой в CI | Задача `deploy-dev` на push в `main` (и вручную): поднимает Minikube в раннере, собирает образы, применяет манифесты, ждёт rollout и проверяет шлюз. Тот же `deploy.sh`, что и `make k8s-deploy` | Для pull request кластер не нужен, там достаточно проверки compose и сборки образов |
 
 ## Декабрь 2026: Payment
 

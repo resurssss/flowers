@@ -1,4 +1,4 @@
-.PHONY: help env up down reset logs ps fmt vet test test-integration tidy docs
+.PHONY: help env up down reset logs ps fmt vet test test-integration tidy docs k8s-start k8s-deploy k8s-status k8s-url k8s-stop k8s-delete
 
 SERVICES := account catalog order payment
 # Every workspace module separately: in a Go workspace ./services/... does not
@@ -51,3 +51,22 @@ docs: ## regenerate services/<name>/docs/swagger.json from the handler comments 
 		echo "swagger: $$s"; \
 		go run $(SWAG) init --quiet -g main.go -d services/$$s,pkg -o services/$$s/docs --outputTypes json --parseInternal || exit 1; \
 	done
+
+# Kubernetes in Minikube (profile bloomy, see infrastructure/k8s/README.md)
+k8s-start: ## start the Minikube cluster
+	minikube start -p bloomy --driver=docker --cpus=4 --memory=4096
+
+k8s-deploy: ## build the images into Minikube, deploy, wait, check through the gateway
+	infrastructure/k8s/deploy.sh all
+
+k8s-status: ## pods of the bloomy namespace
+	kubectl -n bloomy get pods,svc
+
+k8s-url: ## open the gateway on http://localhost:8080 (the site and /api), Ctrl+C to stop
+	kubectl -n bloomy port-forward svc/gateway 8080:80
+
+k8s-stop: ## stop the cluster, keep data
+	minikube stop -p bloomy
+
+k8s-delete: ## delete the cluster with all its data
+	minikube delete -p bloomy

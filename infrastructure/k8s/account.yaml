@@ -1,0 +1,81 @@
+# account: the service, its Deployment and probes. Image: bloomy-account:dev, built from
+# the Dockerfile in infrastructure/ (see infrastructure/k8s/README.md).
+apiVersion: v1
+kind: Service
+metadata:
+  name: account
+  labels: { app: account }
+spec:
+  selector: { app: account }
+  ports:
+    - { name: http, port: 8080 }
+    - { name: internal, port: 8081 } # calls between services, never published by the gateway
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: account
+  labels: { app: account }
+spec:
+# one replica: without JWT_PRIVATE_KEY every replica would sign with its own temporary key
+  replicas: 1
+  selector:
+    matchLabels: { app: account }
+  template:
+    metadata:
+      labels: { app: account }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8081"
+        prometheus.io/path: /metrics
+    spec:
+      containers:
+        - name: account
+          image: bloomy-account:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: http, containerPort: 8080 }
+            - { name: internal, containerPort: 8081 }
+          env:
+            - name: DATABASE_URL
+              valueFrom: { secretKeyRef: { name: bloomy-secrets, key: ACCOUNT_DATABASE_URL } }
+            - name: JWT_ISSUER
+              valueFrom: { configMapKeyRef: { name: bloomy-config, key: JWT_ISSUER } }
+            - name: JWT_PRIVATE_KEY
+              valueFrom: { secretKeyRef: { name: bloomy-secrets, key: JWT_PRIVATE_KEY } }
+            - name: SMTP_ADDR
+              valueFrom: { configMapKeyRef: { name: bloomy-config, key: SMTP_ADDR } }
+            - name: SMTP_FROM
+              valueFrom: { configMapKeyRef: { name: bloomy-config, key: SMTP_FROM } }
+            - name: FLORIST_EMAIL
+              valueFrom: { secretKeyRef: { name: bloomy-secrets, key: FLORIST_EMAIL } }
+            - name: FLORIST_PASSWORD
+              valueFrom: { secretKeyRef: { name: bloomy-secrets, key: FLORIST_PASSWORD } }
+            - name: ADMIN_EMAIL
+              valueFrom: { secretKeyRef: { name: bloomy-secrets, key: ADMIN_EMAIL } }
+            - name: ADMIN_PASSWORD
+              valueFrom: { secretKeyRef: { name: bloomy-secrets, key: ADMIN_PASSWORD } }
+            - name: LOG_LEVEL
+              valueFrom: { configMapKeyRef: { name: bloomy-config, key: LOG_LEVEL } }
+          # The service may start before its database, broker or Account is ready:
+          # it retries by itself, the startup probe gives it up to 3 minutes.
+          startupProbe:
+            httpGet: { path: /health, port: internal }
+            periodSeconds: 5
+            failureThreshold: 36
+          # alive: the process answers
+          livenessProbe:
+            httpGet: { path: /health, port: internal }
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          # ready for traffic: the database answers (RabbitMQ is not checked on
+          # purpose: the system keeps working while the broker is down)
+          readinessProbe:
+            httpGet: { path: /ready, port: internal }
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 2
+          resources:
+            requests: { cpu: 50m, memory: 48Mi }
+            limits: { memory: 256Mi }
