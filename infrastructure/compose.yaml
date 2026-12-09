@@ -56,29 +56,20 @@ services:
       start_period: 20s
 
   minio:
-    # minio/minio is no longer published on Docker Hub; this is the Chainguard build of MinIO.
-    # Chainguard gives free images only as :latest, so this tag cannot be pinned.
-    image: cgr.dev/chainguard/minio:latest
+    # minio/minio is no longer on Docker Hub or quay.io, and Chainguard now answers
+    # 403 without a login. bitnamilegacy keeps pinned MinIO builds that pull freely.
+    image: bitnamilegacy/minio:2025.7.23
     restart: unless-stopped
-    command: ["server", "/data", "--console-address", ":9001"]
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_CONSOLE_PORT_NUMBER: "9001"
     volumes:
-      - miniodata:/data
+      - miniodata:/bitnami/minio/data
     ports:
       - "${MINIO_CONSOLE_PORT:-9001}:9001"
     healthcheck:
-      # the image has no curl or wget: GET /minio/health/live through bash
-      test:
-        - CMD
-        - bash
-        - -c
-        - |
-          exec 3<>/dev/tcp/127.0.0.1/9000
-          printf 'GET /minio/health/live HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
-          IFS= read -r -d '' resp <&3 || true
-          [[ $$resp == *'200 OK'* ]]
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/minio/health/live"]
       interval: 10s
       timeout: 5s
       retries: 20
@@ -87,7 +78,7 @@ services:
     # Runs once after MinIO is up: creates the photo bucket and opens it for
     # reading (/media/... in Nginx serves photos without a signature). Safe to
     # rerun. The -dev variant of the image has a shell.
-    image: cgr.dev/chainguard/minio-client:latest-dev
+    image: bitnamilegacy/minio-client:2025.7.21
     depends_on:
       minio: { condition: service_healthy }
     environment:
