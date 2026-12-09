@@ -14,6 +14,9 @@
 //
 // Roles are checked per route, the owner of an object (user_id from the token)
 // is checked by the handler: see Identity.UserID. Someone else's order is 404.
+//
+// The token is read only from the Authorization header, also for the SSE
+// stream: the site uses fetch there (see package sse).
 package auth
 
 import (

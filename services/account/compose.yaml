@@ -1,0 +1,30 @@
+# account: included from the root docker-compose.yml with project_directory "."
+# so paths and ${VARIABLES} (from the root .env) are relative to the repo root.
+services:
+  account:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile
+      args:
+        SERVICE: account
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${ACCOUNT_DATABASE_URL}
+      JWT_ISSUER: ${JWT_ISSUER}
+      JWT_PRIVATE_KEY: ${JWT_PRIVATE_KEY:-}
+      SMTP_ADDR: ${SMTP_ADDR}
+      SMTP_FROM: ${SMTP_FROM}
+      FLORIST_EMAIL: ${FLORIST_EMAIL}
+      FLORIST_PASSWORD: ${FLORIST_PASSWORD}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      LOG_LEVEL: ${LOG_LEVEL}
+    depends_on:
+      postgres: { condition: service_healthy }
+      mailpit: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8081/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 20s

@@ -8,7 +8,9 @@ Nginx как шлюз, PostgreSQL, Redis, RabbitMQ, MinIO, Mailpit, Prometheus �
 два (Order → Catalog: резерв, Order → Payment: платёж), всё остальное события через RabbitMQ с outbox и inbox.
 Оркестратор саги оформления заказа: Order. Доставка живёт внутри Order, курьеров и уведомлений в системе нет.
 
-Сейчас готов общий каркас: общий Go-пакет `pkg`, инфраструктура в Docker Compose, Nginx. Сервисов ещё нет.
+Сейчас готов фундамент: общий пакет `pkg`, инфраструктура в Docker Compose, заготовки всех четырёх сервисов (запускаются,
+отдают `/health`, `/ready`, `/metrics` и Swagger), сайт в `frontend/`, CI. Бизнес-логики в сервисах ещё нет.
+Что поменялось и почему: [docs/decisions.md](docs/decisions.md).
 
 ## Запуск
 
@@ -21,7 +23,8 @@ docker compose up -d     # или: make up
 
 | Что | Адрес |
 |---|---|
-| Gateway (Nginx), будущий сайт | http://localhost:8080 |
+| Сайт через шлюз (Nginx) | http://localhost:8080 |
+| Swagger сервисов | http://localhost:8080/api/account/docs/ (так же `catalog`, `orders`, `payment`) |
 | Mailpit (письма с кодами) | http://localhost:8025 |
 | RabbitMQ (интерфейс) | http://localhost:15672 |
 | MinIO (консоль) | http://localhost:9001 |
@@ -39,13 +42,13 @@ docker compose up -d     # или: make up
 
 ```
 pkg/               общий Go-код (модуль bloomy.local/pkg), его используют все сервисы
-services/<имя>/    сервисы: каждый свой Go-модуль, свои миграции, свой compose.yaml
-infra/             инфраструктура: compose, Nginx, PostgreSQL, RabbitMQ, Prometheus, Grafana
-build/Dockerfile   один Dockerfile на все сервисы
-docs/              контракты внутренних вызовов между сервисами
+services/<имя>/    account, catalog, order, payment: каждый свой Go-модуль, миграции, Swagger, compose.yaml
+frontend/          сайт: index.html и картинки, Nginx отдаёт папку как есть
+infrastructure/    compose, Dockerfile, Nginx, PostgreSQL, RabbitMQ, Prometheus, Grafana
+docs/              контракты между сервисами, журнал решений
+.github/workflows/ CI: формат, vet, тесты, сборка образов на каждый push
 go.work            Go workspace: pkg и все сервисы собираются вместе
 ```
-
 Что есть в `pkg`:
 
 | Пакет | Зачем |
@@ -60,13 +63,15 @@ go.work            Go workspace: pkg и все сервисы собираютс
 | `rabbitmq`, `events` | подключение с переподключением, очереди, повторы, DLQ; формат событий |
 | `sse` | хаб Server-Sent Events |
 | `domain`, `httpx` | роли, статусы заказа, резерва и платежа; JSON-ответы и ошибки |
+| `apidocs` | Swagger UI и спецификация сервиса на `/<сервис>/docs/` (через шлюз `/api/<сервис>/docs/`) |
 
 Как собрать сервис из этих частей: [services/README.md](services/README.md).
 
 ## Команды
 
 ```bash
-make test               # модульные тесты pkg
+make test               # модульные тесты pkg и сервисов
+make docs               # пересобрать Swagger сервисов из комментариев в обработчиках
 make test-integration   # тесты на настоящих PostgreSQL и RabbitMQ (сначала docker compose up -d)
 make vet fmt tidy
 make help

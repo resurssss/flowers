@@ -1,10 +1,18 @@
 # Entry point: `docker compose up`. First: cp .env.example .env
 #
 # Every part lives in its own file, so two people rarely edit the same one:
-# infra/compose.yaml is the infrastructure. Each service adds its own file,
+# infrastructure/compose.yaml is the infrastructure. Each service adds its own file,
 # services/<name>/compose.yaml, and one line to the list below.
 name: bloomy
 
 include:
-  - path: infra/compose.yaml
+  - path: infrastructure/compose.yaml
+    project_directory: .
+  - path: services/account/compose.yaml
+    project_directory: .
+  - path: services/catalog/compose.yaml
+    project_directory: .
+  - path: services/order/compose.yaml
+    project_directory: .
+  - path: services/payment/compose.yaml
     project_directory: .

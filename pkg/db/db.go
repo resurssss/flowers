@@ -1,7 +1,7 @@
 // Package db connects to PostgreSQL and applies migrations at start (sections
 // 3.7 and 3.8 of the board).
 //
-// Each service has its own database and user (created by infra/postgres/init-db.sh)
+// Each service has its own database and user (created by infrastructure/postgres/init-db.sh)
 // and its own migrations in services/<name>/migrations, embedded in the binary:
 //
 //	//go:embed migrations/*.sql

@@ -1,0 +1,19 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Регистрация с кодом на почту, вход, JWT (RS256), JWKS, профиль и адреса.",
+        "title": "Bloomy Account API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "basePath": "/api",
+    "paths": {},
+    "securityDefinitions": {
+        "BearerAuth": {
+            "description": "Токен из POST /api/account/login. Формат: Bearer <токен>",
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
+    }
+}
