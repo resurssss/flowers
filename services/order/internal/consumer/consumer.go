@@ -1,6 +1,5 @@
 // Package consumer handles the RabbitMQ events of order (board, section 7a;
-// who sends what: pkg/events). Wrap every real handler in inbox.Handle, so a
-// second delivery of the same event changes nothing.
+// who sends what: pkg/events).
 package consumer
 
 import (
@@ -11,12 +10,23 @@ import (
 	"bloomy.local/pkg/rabbitmq"
 )
 
-// Handler is the handler of the service queue. Until the real handlers are
-// written it only logs the event and acknowledges it.
-func Handler(log *slog.Logger) rabbitmq.Handler {
+// Payments is what the consumer needs from the service.
+type Payments interface {
+	OnPaymentEvent(ctx context.Context, env events.Envelope) error
+}
+
+// Handler is the handler of the service queue: the results of Payment (the
+// result of a pending payment, the refund). The service wraps the work in
+// inbox.Handle, so a second delivery of the same event changes nothing.
+func Handler(log *slog.Logger, svc Payments) rabbitmq.Handler {
 	return func(ctx context.Context, env events.Envelope) error {
-		log.InfoContext(ctx, "event received, no handler yet", "event_type", env.EventType, "event_id", env.EventID)
-		return nil
+		switch env.EventType {
+		case events.PaymentSucceeded, events.PaymentFailed, events.PaymentRefunded:
+			return svc.OnPaymentEvent(ctx, env)
+		default:
+			log.WarnContext(ctx, "unexpected event, skipped", "event_type", env.EventType, "event_id", env.EventID)
+			return nil
+		}
 	}
 }
 

@@ -7,10 +7,713 @@
         "version": "1.0"
     },
     "basePath": "/api",
-    "paths": {},
+    "paths": {
+        "/orders": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "The buyer gets their own orders, the florist all of them. Newest first.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "summary": "Orders",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "only this status",
+                        "name": "status",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "default 50, at most 200",
+                        "name": "limit",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "default 0",
+                        "name": "offset",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/api.OrderBody"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            },
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Runs the checkout saga: reserves the flowers, takes the payment by SBP, confirms. Needs the header Idempotency-Key (any unique string, for example a UUID): a repeat with the same key returns the same result and creates no second order.\n201: paid, status paid (\"Принят\"). 202: the payment is pending or being checked, the result comes by SSE. 400: a rule is broken (code: too_many_flowers, wrap_size_mismatch, slot_too_soon, bad_promo ...). 402: the payment was declined. 409: not enough flowers (the answer lists them in items). 503: Catalog or Payment does not answer. In 402, 409 and 503 the order exists as cancelled, its id is in order_id.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "summary": "Place an order",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "unique key of this attempt",
+                        "name": "Idempotency-Key",
+                        "in": "header",
+                        "required": true
+                    },
+                    {
+                        "description": "order",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/api.CreateOrderRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/api.OrderBody"
+                        }
+                    },
+                    "202": {
+                        "description": "Accepted",
+                        "schema": {
+                            "$ref": "#/definitions/api.OrderBody"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "402": {
+                        "description": "Payment Required",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "503": {
+                        "description": "Service Unavailable",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/orders/promo/check": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "summary": "Check a promo code",
+                "parameters": [
+                    {
+                        "description": "promo code",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/api.PromoCheckRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.PromoCheckBody"
+                        }
+                    },
+                    "400": {
+                        "description": "no such code or it has expired",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/orders/slots": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "A slot is available when it starts at least two hours from now and the day is within seven days. Slots have no capacity.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "summary": "Delivery slots of a day",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "day, 2026-12-12",
+                        "name": "date",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/api.SlotBody"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/orders/stream": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Server-Sent Events. The site opens it with fetch and the header Authorization: Bearer (EventSource cannot send headers; a token in the URL would end up in the gateway logs). The event \"status\" carries order_id, status, refund_status, fulfillment and version of an order of this buyer. After a reconnect read GET /orders again: events are not replayed. The token is checked when the stream opens.",
+                "produces": [
+                    "text/event-stream"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "summary": "Live statuses of the buyer's orders (SSE)",
+                "responses": {
+                    "200": {
+                        "description": "stream",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/orders/{id}": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "summary": "An order with the history of its statuses",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "order id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.OrderBody"
+                        }
+                    },
+                    "404": {
+                        "description": "no such order or it is someone else's",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/orders/{id}/advance": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "paid, assembling, assembled, then handed_over and delivered for delivery or picked_up for pickup.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "summary": "Move an order to the next status (florist)",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "order id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.OrderBody"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "409": {
+                        "description": "advance_not_allowed",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/orders/{id}/cancel": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Before the handover to delivery or the pickup. An unpaid order is cancelled and the reservation is released. A paid one is cancelled, the flowers return to the stock and the money is refunded: refund_status becomes pending, then refunded (it comes by SSE).",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "orders"
+                ],
+                "summary": "Cancel an order (buyer)",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "order id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.OrderBody"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "409": {
+                        "description": "cancel_not_allowed",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "503": {
+                        "description": "payment service does not answer, nothing changed",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "api.CreateOrderRequest": {
+            "type": "object",
+            "properties": {
+                "addons": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/api.Line"
+                    }
+                },
+                "address_text": {
+                    "description": "required for delivery",
+                    "type": "string"
+                },
+                "card_text": {
+                    "description": "up to 200 characters",
+                    "type": "string"
+                },
+                "delivery_date": {
+                    "description": "today to +7 days, store time zone",
+                    "type": "string",
+                    "example": "2026-12-12"
+                },
+                "flowers": {
+                    "description": "at least one, no more than 121 flowers in total",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/api.Line"
+                    }
+                },
+                "fulfillment": {
+                    "type": "string",
+                    "enum": [
+                        "delivery",
+                        "pickup"
+                    ]
+                },
+                "promo_code": {
+                    "type": "string",
+                    "example": "LOVE10"
+                },
+                "recipient_name": {
+                    "type": "string"
+                },
+                "recipient_phone": {
+                    "type": "string",
+                    "example": "+7 921 000-00-00"
+                },
+                "ribbon": {
+                    "$ref": "#/definitions/api.ItemRef"
+                },
+                "slot": {
+                    "type": "string",
+                    "enum": [
+                        "10-13",
+                        "13-16",
+                        "16-19",
+                        "19-22"
+                    ]
+                },
+                "wrapping": {
+                    "description": "its size must fit the number of flowers",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/api.WrappingRef"
+                        }
+                    ]
+                }
+            }
+        },
+        "api.HistoryBody": {
+            "type": "object",
+            "properties": {
+                "actor": {
+                    "type": "string",
+                    "enum": [
+                        "buyer",
+                        "florist",
+                        "system"
+                    ]
+                },
+                "at": {
+                    "type": "string"
+                },
+                "from": {
+                    "description": "empty for the first one",
+                    "type": "string"
+                },
+                "to": {
+                    "type": "string"
+                }
+            }
+        },
+        "api.ItemBody": {
+            "type": "object",
+            "properties": {
+                "item_id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "description": "kopecks per piece",
+                    "type": "integer"
+                },
+                "qty": {
+                    "type": "integer"
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "flower",
+                        "wrapping",
+                        "ribbon",
+                        "addon"
+                    ]
+                }
+            }
+        },
+        "api.ItemRef": {
+            "type": "object",
+            "properties": {
+                "item_id": {
+                    "type": "string",
+                    "example": "6f1d2f0a-0a5e-4f0e-9d0f-1d3a8b8a7c11"
+                }
+            }
+        },
+        "api.Line": {
+            "type": "object",
+            "properties": {
+                "item_id": {
+                    "type": "string",
+                    "example": "6f1d2f0a-0a5e-4f0e-9d0f-1d3a8b8a7c11"
+                },
+                "qty": {
+                    "type": "integer",
+                    "example": 5
+                }
+            }
+        },
+        "api.OrderBody": {
+            "type": "object",
+            "properties": {
+                "address_text": {
+                    "type": "string"
+                },
+                "cancel_reason": {
+                    "type": "string"
+                },
+                "card_text": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "delivery_date": {
+                    "type": "string",
+                    "example": "2026-12-12"
+                },
+                "delivery_price": {
+                    "type": "integer"
+                },
+                "discount": {
+                    "type": "integer"
+                },
+                "fulfillment": {
+                    "type": "string",
+                    "enum": [
+                        "delivery",
+                        "pickup"
+                    ]
+                },
+                "history": {
+                    "description": "only in GET /orders/{id}",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/api.HistoryBody"
+                    }
+                },
+                "id": {
+                    "type": "string"
+                },
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/api.ItemBody"
+                    }
+                },
+                "items_total": {
+                    "type": "integer"
+                },
+                "promo_code": {
+                    "type": "string"
+                },
+                "recipient_name": {
+                    "type": "string"
+                },
+                "recipient_phone": {
+                    "type": "string"
+                },
+                "refund_status": {
+                    "type": "string",
+                    "enum": [
+                        "none",
+                        "pending",
+                        "refunded"
+                    ]
+                },
+                "slot": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "reserving",
+                        "awaiting_payment",
+                        "payment_timeout",
+                        "paid",
+                        "assembling",
+                        "assembled",
+                        "handed_over",
+                        "delivered",
+                        "picked_up",
+                        "cancelled"
+                    ]
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "version": {
+                    "type": "integer"
+                }
+            }
+        },
+        "api.PromoCheckBody": {
+            "type": "object",
+            "properties": {
+                "percent": {
+                    "description": "of the price of the flowers and additions, delivery is not discounted",
+                    "type": "integer",
+                    "example": 10
+                }
+            }
+        },
+        "api.PromoCheckRequest": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string",
+                    "example": "LOVE10"
+                }
+            }
+        },
+        "api.SlotBody": {
+            "type": "object",
+            "properties": {
+                "available": {
+                    "description": "false: it starts in less than two hours or the day is out of the range",
+                    "type": "boolean"
+                },
+                "slot": {
+                    "type": "string",
+                    "example": "10-13"
+                }
+            }
+        },
+        "api.WrappingRef": {
+            "type": "object",
+            "properties": {
+                "item_id": {
+                    "type": "string",
+                    "example": "2c4b0b6e-61a5-4d1f-b0a5-6a4a7a1b9c22"
+                },
+                "size": {
+                    "description": "S: 1-15 flowers, M: 16-50, L: 51 and more",
+                    "type": "string",
+                    "enum": [
+                        "S",
+                        "M",
+                        "L"
+                    ],
+                    "example": "S"
+                }
+            }
+        }
+    },
     "securityDefinitions": {
         "BearerAuth": {
-            "description": "Токен из POST /api/account/login. Формат: Bearer <токен>",
+            "description": "Токен из POST /api/account/login. Формат: Bearer \u003cтокен\u003e",
             "type": "apiKey",
             "name": "Authorization",
             "in": "header"

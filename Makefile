@@ -39,6 +39,7 @@ test-integration: env ## tests against real PostgreSQL and RabbitMQ (docker comp
 	cd pkg && BLOOMY_TEST_PG='postgres://catalog:catalog@localhost:5433/catalog_db?sslmode=disable' \
 		BLOOMY_TEST_AMQP="amqp://bloomy:bloomy@localhost:5672/" BLOOMY_TEST_RABBIT_API="http://bloomy:bloomy@localhost:15672" go test -race -count=1 ./integration
 	BLOOMY_TEST_PG='postgres://payment:payment@localhost:5433/payment_db?sslmode=disable' go test -race -count=1 ./services/payment/...
+	BLOOMY_TEST_PG='postgres://order:order@localhost:5433/order_db?sslmode=disable' go test -race -count=1 ./services/order/...
 
 tidy: ## go mod tidy in every module
 	@for d in pkg services/*/; do [ -f $$d/go.mod ] && (cd $$d && go mod tidy); done; true
