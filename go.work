@@ -4,4 +4,5 @@ use (
 	./pkg
 	./services/account
 	./services/catalog
+	./services/order
 )

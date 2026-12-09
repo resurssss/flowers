@@ -1,0 +1,19 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Заказы, доставка и самовывоз, промокоды, сага оформления, статусы, SSE, панель флориста.",
+        "title": "Bloomy Order API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "basePath": "/api",
+    "paths": {},
+    "securityDefinitions": {
+        "BearerAuth": {
+            "description": "Токен из POST /api/account/login. Формат: Bearer <токен>",
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
+    }
+}

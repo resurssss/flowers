@@ -12,3 +12,5 @@ include:
     project_directory: .
   - path: services/catalog/compose.yaml
     project_directory: .
+  - path: services/order/compose.yaml
+    project_directory: .
