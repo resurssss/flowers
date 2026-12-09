@@ -147,7 +147,8 @@ services:
       - ./infrastructure/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       # one file per service: see infrastructure/nginx/locations
       - ./infrastructure/nginx/locations:/etc/nginx/locations:ro
-      - ./infrastructure/nginx/html:/usr/share/nginx/html:ro
+      # the site: frontend/ in the repo root
+      - ./frontend:/usr/share/nginx/html:ro
     ports:
       - "${GATEWAY_PORT:-8080}:80"
     healthcheck:
