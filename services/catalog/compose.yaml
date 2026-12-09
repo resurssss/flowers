@@ -1,0 +1,33 @@
+# catalog: included from the root docker-compose.yml with project_directory "."
+# so paths and ${VARIABLES} (from the root .env) are relative to the repo root.
+services:
+  catalog:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile
+      args:
+        SERVICE: catalog
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${CATALOG_DATABASE_URL}
+      JWT_ISSUER: ${JWT_ISSUER}
+      JWKS_URL: ${JWKS_URL}
+      RABBITMQ_URL: ${RABBITMQ_URL}
+      LOG_LEVEL: ${LOG_LEVEL}
+      REDIS_ADDR: ${REDIS_ADDR}
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT}
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET: ${MINIO_BUCKET}
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      minio: { condition: service_healthy }
+      account: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8081/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 20s
