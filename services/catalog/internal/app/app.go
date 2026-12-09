@@ -9,6 +9,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"log/slog"
 	"slices"
 	"strings"
@@ -231,7 +232,14 @@ func (s *Service) SetStock(ctx context.Context, id string, stock int) (Item, err
 	if stock < 0 || stock > maxStock {
 		return Item{}, invalid("bad_stock", "Остаток от 0 до 100 000")
 	}
-	return s.update(ctx, id, func(it *Item) error { it.Stock = stock; return nil })
+	return s.update(ctx, id, func(it *Item) error {
+		// Flowers held by unpaid orders cannot disappear from the shop.
+		if stock < it.Reserved {
+			return &Error{KindConflict, "stock_reserved", fmt.Sprintf("В резерве под заказы %d шт., остаток не может быть меньше", it.Reserved)}
+		}
+		it.Stock = stock
+		return nil
+	})
 }
 
 // ---- helpers ----
