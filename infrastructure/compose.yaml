@@ -57,6 +57,7 @@ services:
 
   minio:
     # minio/minio is no longer published on Docker Hub; this is the Chainguard build of MinIO.
+    # Chainguard gives free images only as :latest, so this tag cannot be pinned.
     image: cgr.dev/chainguard/minio:latest
     restart: unless-stopped
     command: ["server", "/data", "--console-address", ":9001"]
@@ -104,7 +105,7 @@ services:
 
   mailpit:
     # catches the emails with codes (registration, password reset); nothing leaves the laptop
-    image: axllent/mailpit:latest
+    image: axllent/mailpit:v1.34.1
     restart: unless-stopped
     ports:
       - "${MAILPIT_UI_PORT:-8025}:8025"
