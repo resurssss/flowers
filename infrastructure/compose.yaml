@@ -82,6 +82,26 @@ services:
       timeout: 5s
       retries: 20
 
+  minio-init:
+    # Runs once after MinIO is up: creates the photo bucket and opens it for
+    # reading (/media/... in Nginx serves photos without a signature). Safe to
+    # rerun. The -dev variant of the image has a shell.
+    image: cgr.dev/chainguard/minio-client:latest-dev
+    depends_on:
+      minio: { condition: service_healthy }
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET: ${MINIO_BUCKET}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"
+        mc mb --ignore-existing "local/$$MINIO_BUCKET"
+        mc anonymous set download "local/$$MINIO_BUCKET"
+    restart: "no"
+
   mailpit:
     # catches the emails with codes (registration, password reset); nothing leaves the laptop
     image: axllent/mailpit:latest
