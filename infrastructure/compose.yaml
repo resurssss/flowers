@@ -15,7 +15,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
       # runs only on an empty volume: after a change do `docker compose down -v`
-      - ./infra/postgres/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+      - ./infrastructure/postgres/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
     ports:
       - "${POSTGRES_PORT:-5433}:5432"
     healthcheck:
@@ -44,7 +44,7 @@ services:
     volumes:
       - rabbitmqdata:/var/lib/rabbitmq
       # management UI, Prometheus metrics (port 15692), shovel to move messages out of the DLQ
-      - ./infra/rabbitmq/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
+      - ./infrastructure/rabbitmq/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
     ports:
       - "${RABBITMQ_PORT:-5672}:5672"
       - "${RABBITMQ_UI_PORT:-15672}:15672"
@@ -98,7 +98,7 @@ services:
     image: prom/prometheus:v3.0.1
     restart: unless-stopped
     volumes:
-      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheusdata:/prometheus
     ports:
       - "${PROMETHEUS_PORT:-9090}:9090"
@@ -110,9 +110,9 @@ services:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
     volumes:
-      # data source Prometheus; dashboards (RED and business metrics) go to infra/grafana/dashboards
-      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      # data source Prometheus; dashboards (RED and business metrics) go to infrastructure/grafana/dashboards
+      - ./infrastructure/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infrastructure/grafana/dashboards:/var/lib/grafana/dashboards:ro
       - grafanadata:/var/lib/grafana
     ports:
       - "${GRAFANA_PORT:-3000}:3000"
@@ -123,10 +123,10 @@ services:
     image: nginx:1.27-alpine
     restart: unless-stopped
     volumes:
-      - ./infra/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-      # one file per service: see infra/nginx/locations
-      - ./infra/nginx/locations:/etc/nginx/locations:ro
-      - ./infra/nginx/html:/usr/share/nginx/html:ro
+      - ./infrastructure/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      # one file per service: see infrastructure/nginx/locations
+      - ./infrastructure/nginx/locations:/etc/nginx/locations:ro
+      - ./infrastructure/nginx/html:/usr/share/nginx/html:ro
     ports:
       - "${GATEWAY_PORT:-8080}:80"
     healthcheck:

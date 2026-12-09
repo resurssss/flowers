@@ -40,8 +40,7 @@ docker compose up -d     # или: make up
 ```
 pkg/               общий Go-код (модуль bloomy.local/pkg), его используют все сервисы
 services/<имя>/    сервисы: каждый свой Go-модуль, свои миграции, свой compose.yaml
-infra/             инфраструктура: compose, Nginx, PostgreSQL, RabbitMQ, Prometheus, Grafana
-build/Dockerfile   один Dockerfile на все сервисы
+infrastructure/    инфраструктура: compose, Nginx, PostgreSQL, RabbitMQ, Prometheus, Grafana, Dockerfile
 docs/              контракты внутренних вызовов между сервисами
 go.work            Go workspace: pkg и все сервисы собираются вместе
 ```

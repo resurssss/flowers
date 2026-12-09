@@ -1,6 +1,6 @@
 .git
 .env
-infra
+infrastructure
 docs
 frontend
 **/*_test.go

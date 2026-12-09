@@ -94,7 +94,7 @@ services:
   catalog:
     build:
       context: ../..
-      dockerfile: build/Dockerfile
+      dockerfile: infrastructure/Dockerfile
       args:
         SERVICE: catalog
     restart: unless-stopped
@@ -119,7 +119,7 @@ services:
 
 ```yaml
 include:
-  - path: infra/compose.yaml
+  - path: infrastructure/compose.yaml
     project_directory: .
   - path: services/catalog/compose.yaml
     project_directory: services/catalog

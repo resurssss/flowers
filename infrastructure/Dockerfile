@@ -1,12 +1,12 @@
 # One Dockerfile for every Go service. Build from the repository root:
 #
-#   docker build -f build/Dockerfile --build-arg SERVICE=catalog -t bloomy-catalog .
+#   docker build -f infrastructure/Dockerfile --build-arg SERVICE=catalog -t bloomy-catalog .
 #
 # In compose (services/<name>/compose.yaml):
 #
 #   build:
 #     context: ../..
-#     dockerfile: build/Dockerfile
+#     dockerfile: infrastructure/Dockerfile
 #     args:
 #       SERVICE: catalog
 #       # EXTRA_PACKAGES: ""            # extra apk packages, none needed now
