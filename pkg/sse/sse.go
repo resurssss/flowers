@@ -7,6 +7,16 @@
 //
 // A client that cannot keep up (its buffer is full) is dropped: the browser
 // reconnects and re-reads GET /api/orders, so no event has to be replayed.
+//
+// Two rules for the users of the hub:
+//   - The site opens the stream with fetch and Authorization: Bearer <token>,
+//     not with EventSource: EventSource cannot send headers, and a token in the
+//     URL would end up in the gateway logs (lectures 6 and 7). The token is
+//     checked when the stream opens; after it expires the next reconnect gets
+//     401 and the site asks to log in again.
+//   - The consumer of order.status_changed calls Send directly, not through
+//     inbox.Handle: order_db is shared by the replicas, so the inbox would let
+//     only one of them see the event.
 package sse
 
 import (
