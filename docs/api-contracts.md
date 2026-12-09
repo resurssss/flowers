@@ -1,42 +1,55 @@
 # Внутренние вызовы между сервисами (порт 8081)
 
-Черновик по разделам 2.1–2.4, 2.8, 2.12, 2.16, 2.17 доски (раздел 6). Эти ручки живут на внутреннем порту,
-JWT на них не проверяется, Nginx их не проксирует. Прежде чем писать код, договоритесь, что тут всё верно, и правьте этот файл.
+Основа: доска Miro, разделы 5, 5а, 7 и 7а. Эти ручки живут на внутреннем порту, JWT на них не проверяется,
+Nginx их не проксирует. Если контракт меняется, сначала правьте доску и этот файл.
 
-Все суммы в копейках (int64). Все повторные вызовы безопасны: резервы и платёж идемпотентны по `order_id`.
+Все суммы в копейках (int64). Повторные вызовы безопасны: резерв и платёж идемпотентны по `order_id`.
 Каждый вызов несёт заголовок `X-Request-ID`. Ошибка: `{"error":{"code":"...","message":"..."}}`.
+Таймаут вызова 2 с, 3 попытки с паузами 200 и 400 мс, circuit breaker (`pkg/httpclient`).
 
 ## Как внешние пути доходят до сервисов
 
-Nginx отрезает `/api`: `/api/catalog/items` → сервис `catalog:8080`, путь `/catalog/items`. Так же `/api/orders...` → `/orders...`,
-`/api/delivery/...` → `/delivery/...`. У Payment снаружи только `/api/payment/flags`. На внутреннем порту пути с тем же префиксом.
+Nginx отрезает `/api`: `/api/catalog/items` → сервис `catalog:8080`, путь `/catalog/items`. Так же `/api/account/...` → `/account/...`,
+`/api/orders...` → `/orders...`. У Payment снаружи только `/api/payment/flags`. На внутреннем порту пути с тем же префиксом.
+Фото: `/media/...` → MinIO. SSE: `GET /api/orders/stream` без буферизации.
+
+Синхронных вызовов между сервисами всего два: Order → Catalog (резерв) и Order → Payment (платёж, void).
+Остальное события, см. `pkg/events` и `pkg/rabbitmq` (`ServiceQueues`).
+
+## Account (account:8081)
+
+| Вызов | Ответ |
+|---|---|
+| `GET /.well-known/jwks.json` | 200 `{keys}`: публичные ключи RS256. Catalog, Order и Payment кешируют их и сами проверяют подпись токена. |
+
+Токен: `sub` (user_id), `role` (`buyer`, `florist`, `admin`), `iss` (`JWT_ISSUER`), `exp` (1 час).
 
 ## Catalog (catalog:8081)
 
 | Вызов | Тело | Ответ |
 |---|---|---|
-| `POST /catalog/reservations` | `{order_id, items:[{item_id, qty}]}` | 201 `{order_id, expires_at, items:[{item_id, name, price, qty}]}`. Повтор с тем же `order_id` возвращает уже созданный резерв. 409 `{code, items:[...]}`: цветов не хватает или товар скрыт (названия в ответе). |
-| `POST /catalog/reservations/{order_id}/confirm` | — | 200 (повтор тоже 200). Если резерв просрочен (`expired`), Catalog пробует занять остаток заново. 409 `reservation_lost`: резерв снят (`released`) или заново занять не вышло. |
-| `DELETE /catalog/reservations/{order_id}` | — | 204. И когда резерва нет, и когда он уже снят (`released`, `expired`). |
+| `POST /catalog/reservations` | `{order_id, items:[{item_id, qty}]}` | 201 `{expires_at, items:[{item_id, name, price, qty}]}`: резерв на 15 минут, цены актуальные. Повтор с тем же `order_id` возвращает тот же резерв. 409 `{items}`: цветов не хватает или товар снят с продажи. |
 
-## Delivery (delivery:8081)
-
-| Вызов | Тело | Ответ |
-|---|---|---|
-| `POST /delivery/deliveries` | `{order_id, slot_id, delivery_type, recipient_name, recipient_phone, address}` | 201 `{slot_date, time_from, time_to, type, price, expires_at}`. 409: слот занят. 400: тип слота не совпал с `delivery_type` или слот начинается раньше чем через 2 часа (STORE_TZ). |
-| `POST /delivery/deliveries/{order_id}/confirm` | — | 200 (`reserved` → `waiting`; повтор 200). `expired` → `waiting`, если место ещё есть. 409 `reservation_lost`: иначе или доставка отменена. |
-| `POST /delivery/deliveries/{order_id}/cancel` | — | 200 для `reserved`, `waiting`, `ready`, а также для уже `cancelled` и `expired`. 409 `{status}` только для `in_transit` и `delivered`. |
+Списание и снятие резерва только событиями: `order.paid` (списать), `order.cancelled` (снять резерв, а при `restock=true` вернуть остаток на склад).
 
 ## Payment (payment:8081)
 
-Ответ всегда 200 с `{status}`; решение принимает Order. Это предложение, раздел 2.4 про коды Payment молчит.
-
 | Вызов | Тело | Ответ |
 |---|---|---|
-| `POST /payments` | `{order_id, amount}` | `{status}`: `pending` (платёж ещё проводится), `succeeded`, `failed`. Повтор с тем же `order_id` возвращает текущий статус. Флаги `payment_fail`, `payment_slow` влияют только на этот вызов. |
-| `POST /payments/{order_id}/void` | — | `{status: voided}` (платежа не было или он был `pending`: опоздавший платёж уже ничего не спишет); `{status: failed}` (платёж уже отклонён); 409 `{status: succeeded}` (платёж успел пройти). Отвечает сразу, `payment_slow` его не замедляет. |
-| `POST /payments/{order_id}/refund` | — | `{status: refunded}`. Только из `succeeded`, повтор не публикует `PaymentRefunded` второй раз. Страховка из 2.13. |
+| `POST /payments` | `{order_id, amount}` | 200 `{status}`: `pending`, `succeeded` или `failed`. Идемпотентно по `order_id`. Флаги `payment_fail` и `payment_slow` влияют только на этот вызов. Итог платежа из `pending` приходит событием `payment.succeeded` или `payment.failed`. |
+| `POST /payments/{order_id}/void` | — | 200 `{status: voided}` или `{status: failed}`; 409 `{status: succeeded}`: платёж успел пройти. |
+
+Refund только по событию `order.cancelled`, результат уходит событием `payment.refunded`.
 
 ## События RabbitMQ
 
-Формат и полезная нагрузка: `pkg/events`. Очереди и кто что слушает: `pkg/rabbitmq` (`ServiceQueues`).
+Формат и полезная нагрузка: `pkg/events`. Exchange `bloomy.events` (topic), routing key равен `event_type`.
+
+| Событие | От кого | Кому |
+|---|---|---|
+| `order.paid` | Order | Catalog |
+| `order.cancelled` | Order | Catalog, Payment |
+| `order.status_changed` | Order | все копии Order (временные очереди, SSE) |
+| `payment.succeeded`, `payment.failed` | Payment | Order |
+| `payment.refunded` | Payment | Order |
+| `catalog.item_changed` | Catalog | Catalog (одна копия, Redis общий) |

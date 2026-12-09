@@ -1,0 +1,21 @@
+# Metrics of all services: /metrics on the internal port 8081 (RED metrics and
+# business metrics: orders, revenue, cancellations, refunds). Not reachable from outside.
+# With several copies of a service (--scale) the Docker DNS name returns all of
+# them: dns_sd_configs scrapes every copy.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: bloomy
+    metrics_path: /metrics
+    dns_sd_configs:
+      - names: [account, catalog, order, payment]
+        type: A
+        port: 8081
+    relabel_configs:
+      - source_labels: [__meta_dns_name]
+        target_label: service
+
+  - job_name: rabbitmq
+    static_configs:
+      - targets: ["rabbitmq:15692"]

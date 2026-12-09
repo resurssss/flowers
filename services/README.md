@@ -1,6 +1,6 @@
 # Как добавить сервис
 
-Здесь живут Catalog, Order, Payment, Delivery. Каждый это отдельный Go-модуль в `services/<имя>/`.
+Здесь живут Account, Catalog, Order, Payment. Доставка не отдельный сервис, она внутри Order. Каждый это отдельный Go-модуль в `services/<имя>/`.
 
 ## 1. Модуль
 
@@ -46,15 +46,15 @@ func main() {
 	log := logger.Setup("catalog")
 	cfg := config.New()
 	dsn := cfg.Required("DATABASE_URL")
-	issuer := cfg.Required("KEYCLOAK_ISSUER")
-	jwks := cfg.Required("KEYCLOAK_JWKS_URL")
+	issuer := cfg.Required("JWT_ISSUER")
+	jwks := cfg.Required("JWKS_URL") // Account, внутренний порт 8081
 	if err := cfg.Err(); err != nil { log.Error("config", "error", err); os.Exit(1) }
 
 	ctx := context.Background()
 	pool, err := db.Connect(ctx, dsn, 60*time.Second) // ждёт PostgreSQL
 	// ... db.Migrate(dsn, migrations, "migrations"), outbox.EnsureSchema, inbox.EnsureSchema
 
-	verifier, err := auth.NewVerifier(ctx, issuer, jwks, 90*time.Second) // ждёт Keycloak
+	verifier, err := auth.NewVerifier(ctx, issuer, jwks, 90*time.Second) // ждёт Account; ключи кешируются, упавший Account не мешает
 
 	s := server.New(log, server.Options{Service: "catalog"})
 	s.AddReadyCheck("postgres", pool.Ping)
@@ -63,7 +63,7 @@ func main() {
 	s.Internal.HandleFunc("POST /catalog/reservations", reserve)                           // порт 8081, без JWT
 
 	mq := rabbitmq.NewManager(rabbitmqURL, log)
-	mq.Consume(rabbitmq.QueueCatalog, handleOrderCancelled)
+	mq.Consume(rabbitmq.QueueCatalog, handleEvent) // order.paid, order.cancelled, catalog.item_changed
 	mq.Start(ctx)
 	worker := outbox.NewWorker(pool, mq, log)
 	worker.Start(ctx)
@@ -77,11 +77,12 @@ func main() {
 
 Что важно не забыть:
 
-- **Маршруты.** Nginx отрезает только `/api`: `/api/catalog/items` приходит в сервис как `/catalog/items`. Свой префикс (`/catalog`, `/orders`, `/delivery`, `/payment`) сервис держит в маршрутах сам, и на внутреннем порту тоже.
+- **Маршруты.** Nginx отрезает только `/api`: `/api/catalog/items` приходит в сервис как `/catalog/items`. Свой префикс (`/account`, `/catalog`, `/orders`, `/payment`) сервис держит в маршрутах сам, и на внутреннем порту тоже.
 - **Событие и данные в одной транзакции:** `outbox.Add(ctx, tx, env)` внутри той же транзакции, что меняет данные.
 - **Обработчик события** оборачивайте в `inbox.Handle`: дубль не выполнит обработчик второй раз.
 - **Логи** только с контекстом: `log.InfoContext(ctx, ...)`, иначе пропадёт `correlation_id`.
 - **Вызовы других сервисов:** `httpclient.New(log, httpclient.Options{Name: "catalog"})`; `Response.Attempts` и `ErrCircuitOpen` описаны в комментарии пакета (раздел 2.4 доски).
+- **Account** сам подписывает токены (RS256), раздаёт ключи на `account:8081/.well-known/jwks.json`, свой токен проверяет через `auth.NewVerifierFromKeyfunc`, а не через свой же JWKS; `depends_on: account` ему не нужен. Событий у Account нет, очереди тоже.
 - **SSE** (только Order): `hub.Serve(w, r, userID)` и `s.OnDrain("sse", ...)`, иначе остановка будет ждать открытые потоки.
 
 ## 4. Контейнер
@@ -96,18 +97,17 @@ services:
       dockerfile: build/Dockerfile
       args:
         SERVICE: catalog
-        EXTRA_PACKAGES: libwebp-tools   # только Catalog: утилита cwebp
     restart: unless-stopped
     environment:
       DATABASE_URL: ${CATALOG_DATABASE_URL}
-      KEYCLOAK_ISSUER: ${KEYCLOAK_ISSUER}
-      KEYCLOAK_JWKS_URL: ${KEYCLOAK_JWKS_URL}
+      JWT_ISSUER: ${JWT_ISSUER}
+      JWKS_URL: ${JWKS_URL}
       RABBITMQ_URL: ${RABBITMQ_URL}
       LOG_LEVEL: ${LOG_LEVEL}
     depends_on:
       postgres: { condition: service_healthy }
       rabbitmq: { condition: service_healthy }
-      keycloak: { condition: service_healthy }
+      account: { condition: service_healthy }
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:8081/health"]
       interval: 10s

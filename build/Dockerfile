@@ -9,7 +9,7 @@
 #     dockerfile: build/Dockerfile
 #     args:
 #       SERVICE: catalog
-#       EXTRA_PACKAGES: libwebp-tools   # Catalog needs cwebp
+#       # EXTRA_PACKAGES: ""            # extra apk packages, none needed now
 #
 # The service is built from services/<SERVICE> inside the go.work workspace
 # together with pkg.

@@ -1,56 +1,75 @@
 // Package domain holds the names every service must agree on: roles, statuses
-// and delivery types. The values are the "statuses in code" from section 3.13
-// of the Miro board (section 6).
+// and fulfillment types. The values are the codes from sections 1, 5b and 6 of
+// the Miro board; the buyer sees Russian names, the API and the databases use
+// these English codes.
 package domain
 
-// Keycloak realm roles (claim realm_access.roles).
+// User roles (claim "role" of the JWT issued by Account).
 const (
 	RoleBuyer   = "buyer"
 	RoleFlorist = "florist"
-	RoleCourier = "courier"
 	RoleAdmin   = "admin"
 )
 
-// Order statuses. Owner: Order service.
+// User statuses. Owner: Account.
 const (
-	OrderCreated       = "created"        // Оформлен
-	OrderPaid          = "paid"           // Оплачен
-	OrderAssembling    = "assembling"     // Собирается
-	OrderAssembled     = "assembled"      // Собран
-	OrderInTransit     = "in_transit"     // В пути
-	OrderDelivered     = "delivered"      // Доставлен
-	OrderIssued        = "issued"         // Выдан (самовывоз)
-	OrderCancelling    = "cancelling"     // Отменяется
-	OrderCancelled     = "cancelled"      // Отменён
-	OrderPaymentFailed = "payment_failed" // Не оплачен
-	OrderRejected      = "rejected"       // Отклонён
+	UserPending = "pending" // registered, the email code is not confirmed yet
+	UserActive  = "active"
 )
 
-// Refund statuses of an order.
+// Order statuses (state machine, section 5b). Owner: Order service.
+// reserving, awaiting_payment and payment_timeout are set by the saga; paid ...
+// handed_over are moved by the florist; delivered, picked_up and cancelled are final.
+const (
+	OrderReserving       = "reserving"        // Резервируем
+	OrderAwaitingPayment = "awaiting_payment" // Ожидает оплаты
+	OrderPaymentTimeout  = "payment_timeout"  // Проверяем платёж (pending дольше 5 минут)
+	OrderPaid            = "paid"             // Принят
+	OrderAssembling      = "assembling"       // Собирается
+	OrderAssembled       = "assembled"        // Собран
+	OrderHandedOver      = "handed_over"      // Передан в доставку
+	OrderDelivered       = "delivered"        // Доставлен
+	OrderPickedUp        = "picked_up"        // Выдан (самовывоз)
+	OrderCancelled       = "cancelled"        // Отменён
+)
+
+// Refund statuses of an order (separate field refund_status): none, pending, refunded.
 const (
 	RefundNone     = "none"
 	RefundPending  = "pending"
 	RefundRefunded = "refunded"
 )
 
-// Delivery statuses. Owner: Delivery service.
+// Who changed the status (order_status_history.actor).
 const (
-	DeliveryReserved  = "reserved"
-	DeliveryWaiting   = "waiting"
-	DeliveryReady     = "ready"
-	DeliveryInTransit = "in_transit"
-	DeliveryDelivered = "delivered"
-	DeliveryCancelled = "cancelled"
-	DeliveryExpired   = "expired"
+	ActorBuyer   = "buyer"
+	ActorFlorist = "florist"
+	ActorSystem  = "system"
 )
 
-// Flower reservation statuses. Owner: Catalog service.
+// Fulfillment: how the buyer gets the order (orders.fulfillment).
 const (
-	ReservationHeld      = "held"
+	FulfillmentDelivery = "delivery"
+	FulfillmentPickup   = "pickup"
+)
+
+// Delivery slots (orders.slot).
+var Slots = []string{"10-13", "13-16", "16-19", "19-22"}
+
+// Catalog item types (items.type).
+const (
+	ItemFlower   = "flower"
+	ItemWrapping = "wrapping"
+	ItemRibbon   = "ribbon"
+	ItemAddon    = "addon"
+)
+
+// Reservation statuses. Owner: Catalog. A reservation lives 15 minutes.
+const (
+	ReservationActive    = "active"
 	ReservationConfirmed = "confirmed"
 	ReservationReleased  = "released"
 	ReservationExpired   = "expired"
-	ReservationClosed    = "closed"
 )
 
 // Payment statuses. Owner: Payment service.
@@ -62,8 +81,8 @@ const (
 	PaymentRefunded  = "refunded"
 )
 
-// Delivery types (order.delivery_type) and slot types (slot.type).
+// Demo flags of Payment (table payment_flags), switched by the admin.
 const (
-	TypeCourier = "courier"
-	TypePickup  = "pickup"
+	FlagPaymentFail = "payment_fail" // the payment is declined
+	FlagPaymentSlow = "payment_slow" // the payment hangs in pending
 )

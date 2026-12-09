@@ -15,7 +15,7 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 )
 
-const issuer = "http://localhost:8180/realms/bloomy"
+const issuer = "bloomy-account"
 
 func setup(t *testing.T) (*Verifier, *rsa.PrivateKey) {
 	t.Helper()
@@ -38,11 +38,11 @@ func setup(t *testing.T) (*Verifier, *rsa.PrivateKey) {
 	return v, key
 }
 
-func token(t *testing.T, key *rsa.PrivateKey, iss string, exp time.Duration, roles ...string) string {
+func token(t *testing.T, key *rsa.PrivateKey, iss string, exp time.Duration, role string) string {
 	t.Helper()
 	tok := jwt.NewWithClaims(jwt.SigningMethodRS256, jwt.MapClaims{
-		"iss": iss, "sub": "user-1", "preferred_username": "anna", "aud": "account",
-		"exp": time.Now().Add(exp).Unix(), "realm_access": map[string]any{"roles": roles},
+		"iss": iss, "sub": "user-1", "role": role,
+		"exp": time.Now().Add(exp).Unix(),
 	})
 	tok.Header["kid"] = "k1"
 	s, err := tok.SignedString(key)
@@ -79,11 +79,12 @@ func TestStatusCodes(t *testing.T) {
 		{"no token", "", nil, 401},
 		{"garbage", "abc.def.ghi", nil, 401},
 		{"expired", token(t, key, issuer, -time.Minute, "buyer"), nil, 401},
-		{"wrong issuer", token(t, key, "http://evil/realms/x", time.Minute, "buyer"), nil, 401},
-		{"valid, no role required", token(t, key, issuer, time.Minute), nil, 200},
+		{"wrong issuer", token(t, key, "evil", time.Minute, "buyer"), nil, 401},
+		{"valid, no role required", token(t, key, issuer, time.Minute, "admin"), nil, 200},
 		{"valid buyer", token(t, key, issuer, time.Minute, "buyer"), []string{"buyer"}, 200},
 		{"florist on buyer route", token(t, key, issuer, time.Minute, "florist"), []string{"buyer"}, 403},
-		{"one of several roles", token(t, key, issuer, time.Minute, "courier"), []string{"florist", "courier"}, 200},
+		{"one of several roles", token(t, key, issuer, time.Minute, "admin"), []string{"florist", "admin"}, 200},
+		{"no role claim", token(t, key, issuer, time.Minute, ""), nil, 401},
 	}
 	for _, c := range cases {
 		if got := call(v, c.bearer, c.roles...); got != c.want {
@@ -100,8 +101,9 @@ func TestTokenSignedWithAnotherKeyIsRejected(t *testing.T) {
 	}
 }
 
-func TestHighestRole(t *testing.T) {
-	if (Identity{Roles: []string{"buyer", "courier", "florist"}}).Highest() != "florist" {
-		t.Fatal("florist should win over courier and buyer")
+func TestHasRole(t *testing.T) {
+	id := Identity{UserID: "u", Role: "florist"}
+	if !id.HasRole("admin", "florist") || id.HasRole("buyer") {
+		t.Fatal("HasRole is wrong")
 	}
 }

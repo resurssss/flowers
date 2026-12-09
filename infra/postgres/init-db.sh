@@ -16,7 +16,7 @@ REVOKE ALL ON DATABASE "${name}_db" FROM PUBLIC;
 SQL
 }
 
-create_db catalog  "${CATALOG_DB_PASSWORD:?CATALOG_DB_PASSWORD is not set}"
-create_db order    "${ORDER_DB_PASSWORD:?ORDER_DB_PASSWORD is not set}"
-create_db payment  "${PAYMENT_DB_PASSWORD:?PAYMENT_DB_PASSWORD is not set}"
-create_db delivery "${DELIVERY_DB_PASSWORD:?DELIVERY_DB_PASSWORD is not set}"
+create_db account "${ACCOUNT_DB_PASSWORD:?ACCOUNT_DB_PASSWORD is not set}"
+create_db catalog "${CATALOG_DB_PASSWORD:?CATALOG_DB_PASSWORD is not set}"
+create_db order   "${ORDER_DB_PASSWORD:?ORDER_DB_PASSWORD is not set}"
+create_db payment "${PAYMENT_DB_PASSWORD:?PAYMENT_DB_PASSWORD is not set}"

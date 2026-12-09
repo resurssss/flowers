@@ -1,4 +1,4 @@
-# Infrastructure: PostgreSQL, Redis, RabbitMQ, MinIO, Keycloak, Nginx.
+# Infrastructure: PostgreSQL, Redis, RabbitMQ, MinIO, Mailpit, Prometheus, Grafana, Nginx.
 # Paths are relative to the repository root (project_directory in docker-compose.yml).
 
 services:
@@ -8,10 +8,10 @@ services:
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      ACCOUNT_DB_PASSWORD: ${ACCOUNT_DB_PASSWORD}
       CATALOG_DB_PASSWORD: ${CATALOG_DB_PASSWORD}
       ORDER_DB_PASSWORD: ${ORDER_DB_PASSWORD}
       PAYMENT_DB_PASSWORD: ${PAYMENT_DB_PASSWORD}
-      DELIVERY_DB_PASSWORD: ${DELIVERY_DB_PASSWORD}
     volumes:
       - pgdata:/var/lib/postgresql/data
       # runs only on an empty volume: after a change do `docker compose down -v`
@@ -82,38 +82,42 @@ services:
       timeout: 5s
       retries: 20
 
-  keycloak:
-    image: quay.io/keycloak/keycloak:26.4
+  mailpit:
+    # catches the emails with codes (registration, password reset); nothing leaves the laptop
+    image: axllent/mailpit:latest
     restart: unless-stopped
-    # start-dev: a single node with its own embedded database, enough for the course.
-    command: ["start-dev", "--import-realm"]
-    environment:
-      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN}
-      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
-      # External address: the same iss in every token. Services check it (KEYCLOAK_ISSUER).
-      KC_HOSTNAME: ${KEYCLOAK_EXTERNAL_URL}
-      KC_HTTP_ENABLED: "true"
-      KC_HEALTH_ENABLED: "true"
-    volumes:
-      - ./infra/keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
-      - keycloakdata:/opt/keycloak/data
     ports:
-      - "${KEYCLOAK_PORT:-8180}:8080"
+      - "${MAILPIT_UI_PORT:-8025}:8025"
     healthcheck:
-      # The image has neither curl nor wget: GET /health/ready on the management port 9000 through bash alone (no grep either).
-      test:
-        - CMD
-        - bash
-        - -c
-        - |
-          exec 3<>/dev/tcp/127.0.0.1/9000
-          printf 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
-          IFS= read -r -d '' resp <&3 || true
-          [[ $$resp == *'"status": "UP"'* ]]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8025/livez"]
       interval: 10s
-      timeout: 5s
-      retries: 30
-      start_period: 40s
+      timeout: 3s
+      retries: 10
+
+  prometheus:
+    image: prom/prometheus:v3.0.1
+    restart: unless-stopped
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheusdata:/prometheus
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+    volumes:
+      # data source Prometheus; dashboards (RED and business metrics) go to infra/grafana/dashboards
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafanadata:/var/lib/grafana
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    depends_on:
+      - prometheus
 
   nginx:
     image: nginx:1.27-alpine
@@ -135,4 +139,5 @@ volumes:
   pgdata:
   rabbitmqdata:
   miniodata:
-  keycloakdata:
+  prometheusdata:
+  grafanadata:

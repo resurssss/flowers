@@ -1,14 +1,19 @@
-// Package auth checks Keycloak JWTs on the public port (sections 4.2 and 4.11
+// Package auth checks the JWTs issued by the Account service (sections 4 and 7
 // of the board).
 //
-// The token signature is verified with the keys from KEYCLOAK_JWKS_URL (the
-// internal address, keycloak:8080), the issuer must equal KEYCLOAK_ISSUER (the
-// external address, so iss is the same for every client). The aud claim is not
-// checked: by default Keycloak sets it to "account". Roles come from
-// realm_access.roles.
+// Account signs the token with RS256 and publishes the public keys on its
+// internal port: JWKS_URL = http://account:8081/.well-known/jwks.json. Catalog,
+// Order and Payment load the keys, cache them and check the signature
+// themselves, on every request, with no call to Account. If Account is down,
+// tokens that were already issued keep working: the keys stay in the cache.
+// Nginx does not check tokens (it cannot without Plus).
+//
+// Token claims: sub is the user id, role is one of buyer, florist, admin, iss
+// must equal JWT_ISSUER, exp is one hour after issue. There is no refresh token
+// and no revocation: a token lives until it expires.
 //
 // Roles are checked per route, the owner of an object (user_id from the token)
-// is checked by the handler: see Identity.UserID.
+// is checked by the handler: see Identity.UserID. Someone else's order is 404.
 package auth
 
 import (
@@ -23,37 +28,18 @@ import (
 	"github.com/MicahParks/keyfunc/v3"
 	"github.com/golang-jwt/jwt/v5"
 
-	"bloomy.local/pkg/domain"
 	"bloomy.local/pkg/httpx"
 )
 
 // Identity is who makes the request.
 type Identity struct {
-	UserID   string // sub claim; owner of orders
-	Username string // preferred_username
-	Roles    []string
+	UserID string // sub claim; owner of orders
+	Role   string // buyer, florist or admin
 }
 
-// HasRole reports whether the user has at least one of the roles.
+// HasRole reports whether the user has one of the roles.
 func (i Identity) HasRole(roles ...string) bool {
-	for _, r := range roles {
-		if slices.Contains(i.Roles, r) {
-			return true
-		}
-	}
-	return false
-}
-
-// Highest returns the most senior role: admin, florist, courier, buyer.
-// Staff also have buyer (it is a default role), so the SPA opens the section of
-// the highest one (section 4.8).
-func (i Identity) Highest() string {
-	for _, r := range []string{domain.RoleAdmin, domain.RoleFlorist, domain.RoleCourier, domain.RoleBuyer} {
-		if slices.Contains(i.Roles, r) {
-			return r
-		}
-	}
-	return ""
+	return slices.Contains(roles, i.Role)
 }
 
 type ctxKey struct{}
@@ -71,21 +57,18 @@ func WithIdentity(ctx context.Context, id Identity) context.Context {
 
 type claims struct {
 	jwt.RegisteredClaims
-	PreferredUsername string `json:"preferred_username"`
-	RealmAccess       struct {
-		Roles []string `json:"roles"`
-	} `json:"realm_access"`
+	Role string `json:"role"`
 }
 
 // Verifier validates tokens.
 type Verifier struct {
-	issuer string
-	keys   keyfunc.Keyfunc
+	keys   jwt.Keyfunc
 	parser *jwt.Parser
 }
 
-// NewVerifier loads the signing keys. Keycloak needs 30-60 s to start, so a
-// failed load is retried until it works, up to timeout (or until ctx ends).
+// NewVerifier loads the signing keys from Account. Account may start later than
+// the other services, so a failed load is retried until it works, up to timeout
+// (or until ctx ends).
 func NewVerifier(ctx context.Context, issuer, jwksURL string, timeout time.Duration) (*Verifier, error) {
 	deadline := time.Now().Add(timeout)
 	var (
@@ -106,29 +89,34 @@ func NewVerifier(ctx context.Context, issuer, jwksURL string, timeout time.Durat
 		case <-time.After(2 * time.Second):
 		}
 	}
+	return NewVerifierFromKeyfunc(issuer, keys.Keyfunc), nil
+}
+
+// NewVerifierFromKeyfunc is for Account itself, which knows its own key and must
+// not call its own JWKS endpoint, and for tests.
+func NewVerifierFromKeyfunc(issuer string, keys jwt.Keyfunc) *Verifier {
 	return &Verifier{
-		issuer: issuer,
-		keys:   keys,
+		keys: keys,
 		parser: jwt.NewParser(
 			jwt.WithValidMethods([]string{"RS256"}),
 			jwt.WithIssuer(issuer),
 			jwt.WithExpirationRequired(),
 			jwt.WithLeeway(5*time.Second),
 		),
-	}, nil
+	}
 }
 
 // Verify checks a raw token and returns who it belongs to.
 func (v *Verifier) Verify(raw string) (Identity, error) {
 	var c claims
-	tok, err := v.parser.ParseWithClaims(raw, &c, v.keys.Keyfunc)
+	tok, err := v.parser.ParseWithClaims(raw, &c, v.keys)
 	if err != nil {
 		return Identity{}, err
 	}
-	if !tok.Valid || c.Subject == "" {
+	if !tok.Valid || c.Subject == "" || c.Role == "" {
 		return Identity{}, errors.New("invalid token")
 	}
-	return Identity{UserID: c.Subject, Username: c.PreferredUsername, Roles: c.RealmAccess.Roles}, nil
+	return Identity{UserID: c.Subject, Role: c.Role}, nil
 }
 
 // Authenticate answers 401 without a valid Bearer token and otherwise puts the

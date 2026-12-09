@@ -1,4 +1,4 @@
-// Package rabbitmq connects services to RabbitMQ (section 3.4 of the board).
+// Package rabbitmq connects services to RabbitMQ (section 7a of the board).
 //
 // Topology (declared by every service on every (re)connect, with identical
 // arguments, so an event is never published to a queue that does not exist yet):
@@ -47,18 +47,19 @@ const (
 
 // Service queue names.
 const (
-	QueueCatalog  = "catalog.events"
-	QueueDelivery = "delivery.events"
-	QueuePayment  = "payment.events"
-	QueueOrder    = "order.events"
+	QueueCatalog = "catalog.events"
+	QueuePayment = "payment.events"
+	QueueOrder   = "order.events"
 )
 
-// ServiceQueues: who listens to what (section 3.4). Copies of one service share its queue.
+// ServiceQueues: who listens to what (board, section 7a). Copies of one service
+// share its queue. Account has no queue: it neither publishes nor consumes
+// events. order.status_changed is not here: every Order copy gets it through its
+// own temporary queue (ConsumeTemporary) and pushes it to SSE.
 var ServiceQueues = map[string][]string{
-	QueueCatalog:  {events.OrderCancelled},
-	QueueDelivery: {events.OrderStatusChanged},
-	QueuePayment:  {events.OrderCancelled},
-	QueueOrder:    {events.DeliveryStatusChanged, events.PaymentRefunded},
+	QueueCatalog: {events.OrderPaid, events.OrderCancelled, events.CatalogItemChanged},
+	QueuePayment: {events.OrderCancelled},
+	QueueOrder:   {events.PaymentSucceeded, events.PaymentFailed, events.PaymentRefunded},
 }
 
 // Handler processes one event. Return nil to acknowledge it; an error means

@@ -306,7 +306,7 @@ func TestReconnectAfterConnectionIsClosedByBroker(t *testing.T) {
 
 	// Events published while the temporary queue is not recreated yet are lost for
 	// SSE by design (the browser re-reads the list); keep publishing until one arrives.
-	env, _ := events.NewEnvelope(ctx, events.PaymentRefunded, events.PaymentRefundedPayload{OrderID: "o", Amount: 100})
+	env, _ := events.NewEnvelope(ctx, events.PaymentRefunded, events.PaymentResultPayload{OrderID: "o", Amount: 100})
 	waitFor(t, "an event reaches the consumer after the reconnect", 40*time.Second, func() bool {
 		_ = mq.Publish(ctx, events.PaymentRefunded, env)
 		time.Sleep(200 * time.Millisecond)
