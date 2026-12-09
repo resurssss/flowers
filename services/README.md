@@ -1,6 +1,15 @@
-# Как добавить сервис
+# Сервисы
 
-Здесь живут Account, Catalog, Order, Payment. Доставка не отдельный сервис, она внутри Order. Каждый это отдельный Go-модуль в `services/<имя>/`.
+Здесь живут Account, Catalog, Order, Payment. Доставка не отдельный сервис, она внутри Order. Каждый это отдельный
+Go-модуль в `services/<имя>/`. Заготовки всех четырёх уже есть: они собираются, поднимаются в compose, отдают
+`/health`, `/ready`, `/metrics` и Swagger. Ниже как они устроены и как добавить новый, если понадобится.
+
+| Сервис | Кто пишет | Префикс маршрутов | Swagger через шлюз |
+|---|---|---|---|
+| account | Виктория | `/account` | http://localhost:8080/api/account/docs/ |
+| catalog | Виктория | `/catalog` | http://localhost:8080/api/catalog/docs/ |
+| order | Люба | `/orders` | http://localhost:8080/api/orders/docs/ |
+| payment | Люба | `/payment` | http://localhost:8080/api/payment/docs/ |
 
 ## 1. Модуль
 
@@ -28,13 +37,33 @@ use (
 
 ## 2. Папки сервиса
 
+Все сервисы устроены одинаково, чтобы в любом было сразу понятно, где что:
+
 ```
 services/catalog/
-  main.go            настройки, подключения, маршруты, запуск
-  migrations/        0001_init.up.sql, 0001_init.down.sql ...
-  compose.yaml       контейнер сервиса
-  ...                остальное по своему вкусу (internal/...)
+  main.go              только сборка: настройки, подключения, маршруты, запуск; общее описание API для Swagger
+  compose.yaml         контейнер сервиса
+  migrations/          0001_init.up.sql, 0001_init.down.sql ... (сейчас заглушка SELECT 1, замените своими таблицами)
+  docs/swagger.json    спецификация, генерирует make docs, руками не правим
+  internal/
+    api/               HTTP-обработчики с комментариями swag, проверка ролей
+    app/               бизнес-логика: лимиты, статусы, сага
+    store/             SQL к своей базе
+    consumer/          обработчики событий RabbitMQ (у Account нет)
 ```
+
+Swagger: над обработчиком пишем комментарии, потом `make docs` обновляет `docs/swagger.json`:
+
+```go
+// listItems godoc
+// @Summary  Витрина: товары в продаже
+// @Tags     catalog
+// @Param    type query string false "flower, wrapping, ribbon, addon"
+// @Success  200 {array} Item
+// @Router   /catalog/items [get]
+```
+
+Закрытые ручки помечаем `// @Security BearerAuth`: в Swagger UI появится кнопка Authorize для токена.
 
 ## 3. Скелет main.go
 
@@ -93,7 +122,7 @@ func main() {
 services:
   catalog:
     build:
-      context: ../..
+      context: .
       dockerfile: infrastructure/Dockerfile
       args:
         SERVICE: catalog
@@ -122,5 +151,7 @@ include:
   - path: infrastructure/compose.yaml
     project_directory: .
   - path: services/catalog/compose.yaml
-    project_directory: services/catalog
+    project_directory: .
 ```
+
+`project_directory: .` у всех файлов: пути и переменные `${...}` берутся от корня репозитория и из корневого `.env`.
