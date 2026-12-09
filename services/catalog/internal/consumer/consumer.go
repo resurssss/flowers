@@ -10,9 +10,11 @@ import (
 	"bloomy.local/pkg/rabbitmq"
 )
 
-// Invalidator drops the cached shop window of an item (app.Service).
-type Invalidator interface {
+// Service is what the handler needs from app.Service.
+type Service interface {
 	InvalidateItem(ctx context.Context, itemID string) error
+	OrderPaid(ctx context.Context, env events.Envelope) error
+	OrderCancelled(ctx context.Context, env events.Envelope) error
 }
 
 // Handler is the handler of the catalog.events queue.
@@ -22,9 +24,11 @@ type Invalidator interface {
 // Redis is down the event is still acknowledged: the queue must not stall, and
 // the stale value lives at most its TTL (5 minutes).
 //
-// order.paid and order.cancelled come with the reservations (next step); until
-// then they are only logged.
-func Handler(log *slog.Logger, cache Invalidator) rabbitmq.Handler {
+// order.paid (scenario 4, step 11) writes the reservation off; order.cancelled
+// (scenario 7, step 6) releases it and returns the flowers with restock. Both go
+// through the inbox: a second delivery changes nothing. An error is retried
+// (3 attempts), then the message goes to the DLQ.
+func Handler(log *slog.Logger, svc Service) rabbitmq.Handler {
 	return func(ctx context.Context, env events.Envelope) error {
 		switch env.EventType {
 		case events.CatalogItemChanged:
@@ -33,13 +37,17 @@ func Handler(log *slog.Logger, cache Invalidator) rabbitmq.Handler {
 				log.ErrorContext(ctx, "bad event payload", "event_type", env.EventType, "event_id", env.EventID, "error", err)
 				return nil
 			}
-			if err := cache.InvalidateItem(ctx, p.ItemID); err != nil {
+			if err := svc.InvalidateItem(ctx, p.ItemID); err != nil {
 				log.WarnContext(ctx, "cannot drop the cache", "item_id", p.ItemID, "error", err)
 				return nil
 			}
 			log.InfoContext(ctx, "shop window cache dropped", "item_id", p.ItemID, "version", p.Version)
+		case events.OrderPaid:
+			return svc.OrderPaid(ctx, env)
+		case events.OrderCancelled:
+			return svc.OrderCancelled(ctx, env)
 		default:
-			log.InfoContext(ctx, "event received, no handler yet", "event_type", env.EventType, "event_id", env.EventID)
+			log.InfoContext(ctx, "event ignored", "event_type", env.EventType, "event_id", env.EventID)
 		}
 		return nil
 	}

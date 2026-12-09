@@ -88,4 +88,27 @@ func TestStatusCodes(t *testing.T) {
 			t.Errorf("%s: got %d, want %d (%v)", c.name, got, c.want, body)
 		}
 	}
+
+	// Internal port: reservations for Order; the public port does not have them.
+	in := s.InternalHandler()
+	reserve := func(body string) (int, map[string]any) {
+		rec := httptest.NewRecorder()
+		in.ServeHTTP(rec, httptest.NewRequest("POST", "/catalog/reservations", strings.NewReader(body)))
+		var out map[string]any
+		_ = json.Unmarshal(rec.Body.Bytes(), &out)
+		return rec.Code, out
+	}
+	order := `"order_id":"7d1c4c8e-0000-4000-8000-000000000001"`
+	if code, _ := do("POST", "/catalog/reservations", "", `{`+order+`}`); code != 404 && code != 405 {
+		t.Errorf("reservations must not be on the public port: %d", code)
+	}
+	if code, body := reserve(`{` + order + `,"items":[]}`); code != 400 {
+		t.Errorf("empty reservation: %d %v", code, body)
+	}
+	if code, body := reserve(`{` + order + `,"items":[{"item_id":"` + roseID + `","qty":6}]}`); code != 409 || body["items"] == nil {
+		t.Errorf("more than in stock: %d %v", code, body)
+	}
+	if code, body := reserve(`{` + order + `,"items":[{"item_id":"` + roseID + `","qty":5}]}`); code != 201 || body["expires_at"] == nil {
+		t.Errorf("reserve: %d %v", code, body)
+	}
 }

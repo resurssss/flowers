@@ -99,8 +99,11 @@ func main() {
 	mq.Start(ctx)
 	worker := outbox.NewWorker(pool, mq, log)
 	worker.Start(ctx)
+	expiryCtx, stopExpiry := context.WithCancel(ctx)
+	go svc.RunExpiry(expiryCtx, 30*time.Second)
 
 	// Stop order = registration order: outbox, broker, database.
+	s.OnShutdown("reservation expiry", func(context.Context) error { stopExpiry(); return nil })
 	s.OnShutdown("outbox", worker.Shutdown)
 	s.OnShutdown("rabbitmq", mq.Shutdown)
 	s.OnShutdown("redis", func(context.Context) error { return rdb.Close() })
