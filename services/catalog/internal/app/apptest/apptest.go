@@ -12,6 +12,8 @@ import (
 	"sync"
 	"time"
 
+	"bloomy.local/pkg/events"
+
 	"bloomy.local/services/catalog/internal/app"
 )
 
@@ -19,12 +21,14 @@ import (
 type Store struct {
 	mu      sync.Mutex
 	items   map[string]app.Item
-	Events  []string // item ids, one per change
-	Queries int      // List and Get calls, to see the cache working
+	res     map[string]*app.Reservation
+	seen    map[string]bool // inbox: processed event ids
+	Events  []string        // item ids, one per change
+	Queries int             // List and Get calls, to see the cache working
 }
 
 func NewStore(items ...app.Item) *Store {
-	s := &Store{items: map[string]app.Item{}}
+	s := &Store{items: map[string]app.Item{}, res: map[string]*app.Reservation{}, seen: map[string]bool{}}
 	for _, it := range items {
 		s.items[it.ID] = it
 	}
@@ -40,7 +44,7 @@ func (s *Store) List(_ context.Context, typ string, onlyActive bool) ([]app.Item
 	var out []app.Item
 	for _, it := range s.items {
 		if (typ == "" || it.Type == typ) && (it.IsActive || !onlyActive) {
-			out = append(out, it)
+			out = append(out, s.withReserved(it))
 		}
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
@@ -55,7 +59,7 @@ func (s *Store) Get(_ context.Context, id string) (app.Item, error) {
 	if !ok {
 		return app.Item{}, app.ErrNotFound
 	}
-	return it, nil
+	return s.withReserved(it), nil
 }
 
 func (s *Store) Create(_ context.Context, it app.Item) (app.Item, error) {
@@ -74,6 +78,7 @@ func (s *Store) Update(_ context.Context, id string, change func(*app.Item) erro
 	if !ok {
 		return app.Item{}, app.ErrNotFound
 	}
+	it = s.withReserved(it)
 	if err := change(&it); err != nil {
 		return app.Item{}, err
 	}
@@ -81,6 +86,123 @@ func (s *Store) Update(_ context.Context, id string, change func(*app.Item) erro
 	s.items[id] = it
 	s.Events = append(s.Events, id)
 	return it, nil
+}
+
+func (s *Store) withReserved(it app.Item) app.Item {
+	it.Reserved = 0
+	for _, r := range s.res {
+		if r.Status != "active" || !r.ExpiresAt.After(time.Now()) {
+			continue
+		}
+		for _, l := range r.Items {
+			if l.ItemID == it.ID {
+				it.Reserved += l.Qty
+			}
+		}
+	}
+	return it
+}
+
+func (s *Store) Reserve(_ context.Context, orderID string, lines []app.Line, expiresAt time.Time) (app.Reservation, []app.Shortage, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if r, ok := s.res[orderID]; ok {
+		return *r, nil, nil
+	}
+	var short []app.Shortage
+	for _, l := range lines {
+		it, ok := s.items[l.ItemID]
+		available := 0
+		if ok && it.IsActive {
+			available = it.Stock - s.withReserved(it).Reserved
+		}
+		if available < l.Qty {
+			short = append(short, app.Shortage{ItemID: l.ItemID, Name: it.Name, Requested: l.Qty, Available: max(available, 0)})
+		}
+	}
+	if len(short) > 0 {
+		return app.Reservation{}, short, nil
+	}
+	r := &app.Reservation{OrderID: orderID, Status: "active", ExpiresAt: expiresAt}
+	for _, l := range lines {
+		it := s.items[l.ItemID]
+		r.Items = append(r.Items, app.ReservedLine{ItemID: it.ID, Name: it.Name, Price: it.Price, Qty: l.Qty})
+		s.Events = append(s.Events, it.ID)
+	}
+	s.res[orderID] = r
+	return *r, nil, nil
+}
+
+// Reservation returns a copy of the order's reservation.
+func (s *Store) Reservation(orderID string) (app.Reservation, bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	r, ok := s.res[orderID]
+	if !ok {
+		return app.Reservation{}, false
+	}
+	return *r, true
+}
+
+func (s *Store) once(env events.Envelope) bool {
+	if s.seen[env.EventID] {
+		return false
+	}
+	s.seen[env.EventID] = true
+	return true
+}
+
+func (s *Store) addStock(r *app.Reservation, sign int) {
+	for _, l := range r.Items {
+		it := s.items[l.ItemID]
+		it.Stock = max(it.Stock+sign*l.Qty, 0)
+		it.Version++
+		s.items[l.ItemID] = it
+		s.Events = append(s.Events, it.ID)
+	}
+}
+
+func (s *Store) Paid(_ context.Context, env events.Envelope, orderID string) (bool, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if !s.once(env) {
+		return true, nil
+	}
+	if r, ok := s.res[orderID]; ok && (r.Status == "active" || r.Status == "expired") {
+		s.addStock(r, -1)
+		r.Status = "confirmed"
+	}
+	return false, nil
+}
+
+func (s *Store) Cancelled(_ context.Context, env events.Envelope, orderID string, restock bool) (bool, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if !s.once(env) {
+		return true, nil
+	}
+	r, ok := s.res[orderID]
+	if !ok || r.Status == "released" {
+		return false, nil
+	}
+	if r.Status == "confirmed" && restock {
+		s.addStock(r, +1)
+	}
+	r.Status = "released"
+	return false, nil
+}
+
+func (s *Store) Expire(_ context.Context, now time.Time) (int, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	n := 0
+	for _, r := range s.res {
+		if r.Status == "active" && !r.ExpiresAt.After(now) {
+			r.Status = "expired"
+			n++
+		}
+	}
+	return n, nil
 }
 
 // Cache is a map; Down makes every call fail like an unreachable Redis.

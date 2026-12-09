@@ -2,7 +2,7 @@
 //
 // Public port (through the gateway /api/catalog/...): the shop window without a
 // token, the assortment for the admin, the stock for the florist, photos.
-// The internal port (reservations for Order) comes with the reservations.
+// Internal port (no JWT, not proxied by Nginx): reservations for Order.
 package api
 
 import (
@@ -39,6 +39,8 @@ func Register(s *server.Server, svc *app.Service, v *auth.Verifier, log *slog.Lo
 	m.Handle("POST /catalog/items/{id}/photo-upload", admin(http.HandlerFunc(h.photoUpload)))
 	m.Handle("POST /catalog/items/{id}/photo-uploaded", admin(http.HandlerFunc(h.photoUploaded)))
 	m.Handle("PUT /catalog/items/{id}/stock", florist(http.HandlerFunc(h.setStock)))
+
+	s.Internal.HandleFunc("POST /catalog/reservations", h.reserve)
 }
 
 // fail writes an app.Error with its status; anything else is logged and becomes 500.

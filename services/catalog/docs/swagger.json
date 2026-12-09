@@ -483,6 +483,58 @@
                         "schema": {
                             "$ref": "#/definitions/api.ErrorResponse"
                         }
+                    },
+                    "409": {
+                        "description": "меньше, чем в резерве под заказы",
+                        "schema": {
+                            "$ref": "#/definitions/api.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/catalog/reservations": {
+            "post": {
+                "description": "Держит товары 15 минут, всё или ничего. Цены и названия на момент резерва. Повтор с тем же order_id возвращает тот же резерв. Списание и снятие только событиями order.paid и order.cancelled.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "internal"
+                ],
+                "summary": "Резерв под заказ (внутренний порт 8081, вызывает Order)",
+                "parameters": [
+                    {
+                        "description": "Заказ и позиции",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.ReserveInput"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/app.Reservation"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/api.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "не хватает или снят с продажи",
+                        "schema": {
+                            "$ref": "#/definitions/api.ShortageResponse"
+                        }
                     }
                 }
             }
@@ -525,6 +577,30 @@
                 }
             }
         },
+        "api.ShortageResponse": {
+            "type": "object",
+            "properties": {
+                "error": {
+                    "type": "object",
+                    "properties": {
+                        "code": {
+                            "type": "string",
+                            "example": "out_of_stock"
+                        },
+                        "message": {
+                            "type": "string",
+                            "example": "Не хватает товаров на складе"
+                        }
+                    }
+                },
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/app.Shortage"
+                    }
+                }
+            }
+        },
         "api.StockRequest": {
             "type": "object",
             "properties": {
@@ -562,7 +638,13 @@
                     "type": "integer",
                     "example": 25000
                 },
+                "reserved": {
+                    "description": "held by unpaid orders; available = stock - reserved",
+                    "type": "integer",
+                    "example": 12
+                },
                 "stock": {
+                    "description": "in the shop, set by the florist",
                     "type": "integer",
                     "example": 300
                 },
@@ -603,6 +685,17 @@
                 }
             }
         },
+        "app.Line": {
+            "type": "object",
+            "properties": {
+                "item_id": {
+                    "type": "string"
+                },
+                "qty": {
+                    "type": "integer"
+                }
+            }
+        },
         "app.PhotoUpload": {
             "type": "object",
             "properties": {
@@ -626,6 +719,75 @@
                 "size": {
                     "type": "integer",
                     "example": 245760
+                }
+            }
+        },
+        "app.Reservation": {
+            "type": "object",
+            "properties": {
+                "expires_at": {
+                    "type": "string"
+                },
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/app.ReservedLine"
+                    }
+                },
+                "order_id": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
+        "app.ReserveInput": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/app.Line"
+                    }
+                },
+                "order_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "app.ReservedLine": {
+            "type": "object",
+            "properties": {
+                "item_id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "price": {
+                    "description": "kopecks per unit",
+                    "type": "integer"
+                },
+                "qty": {
+                    "type": "integer"
+                }
+            }
+        },
+        "app.Shortage": {
+            "type": "object",
+            "properties": {
+                "available": {
+                    "type": "integer"
+                },
+                "item_id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "requested": {
+                    "type": "integer"
                 }
             }
         }

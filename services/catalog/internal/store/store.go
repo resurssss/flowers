@@ -24,11 +24,15 @@ func New(pool *pgxpool.Pool) *Store { return &Store{pool: pool} }
 
 var _ app.Store = (*Store)(nil)
 
-const cols = `id, type, name, description, price, stock, attributes, photo_key, is_active, version, updated_at`
+// reserved is how many units active, unexpired reservations hold.
+const reserved = `COALESCE((SELECT sum(ri.qty) FROM reservation_items ri JOIN reservations r USING (order_id)
+	 WHERE ri.item_id = items.id AND r.status = 'active' AND r.expires_at > now()), 0)::int`
+
+const cols = `id, type, name, description, price, stock, ` + reserved + `, attributes, photo_key, is_active, version, updated_at`
 
 func scan(row pgx.Row) (app.Item, error) {
 	var it app.Item
-	err := row.Scan(&it.ID, &it.Type, &it.Name, &it.Description, &it.Price, &it.Stock,
+	err := row.Scan(&it.ID, &it.Type, &it.Name, &it.Description, &it.Price, &it.Stock, &it.Reserved,
 		&it.Attributes, &it.PhotoKey, &it.IsActive, &it.Version, &it.UpdatedAt)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return it, app.ErrNotFound

@@ -228,6 +228,7 @@ func (h handler) photoUploaded(w http.ResponseWriter, r *http.Request) {
 // @Failure   400   {object}  ErrorResponse
 // @Failure   403   {object}  ErrorResponse  "только флорист"
 // @Failure   404   {object}  ErrorResponse
+// @Failure   409   {object}  ErrorResponse  "меньше, чем в резерве под заказы"
 // @Router    /catalog/items/{id}/stock [put]
 func (h handler) setStock(w http.ResponseWriter, r *http.Request) {
 	var in StockRequest
