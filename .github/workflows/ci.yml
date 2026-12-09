@@ -21,9 +21,9 @@ jobs:
           unformatted=$(gofmt -l pkg services)
           if [ -n "$unformatted" ]; then echo "run make fmt:"; echo "$unformatted"; exit 1; fi
       - name: vet
-        run: go vet ./pkg/... ./services/...
+        run: make vet
       - name: test
-        run: go test -race ./pkg/... ./services/...
+        run: make test
 
   docker:
     runs-on: ubuntu-latest

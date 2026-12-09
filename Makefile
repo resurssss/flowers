@@ -1,5 +1,10 @@
 .PHONY: help env up down reset logs ps fmt vet test test-integration tidy docs
 
+SERVICES := account catalog order payment
+# Every workspace module separately: in a Go workspace ./services/... does not
+# match packages of several modules at once.
+MODULES := ./pkg/... $(foreach s,$(SERVICES),./services/$(s)/...)
+
 help: ## list commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-18s %s\n", $$1, $$2}'
 
@@ -25,10 +30,10 @@ fmt: ## format Go code
 	gofmt -l -w pkg services
 
 vet: ## static checks of pkg and all services
-	go vet ./pkg/... ./services/...
+	go vet $(MODULES)
 
 test: ## unit tests of pkg and all services (no Docker needed)
-	go test -race ./pkg/... ./services/...
+	go test -race $(MODULES)
 
 test-integration: env ## tests against real PostgreSQL and RabbitMQ (docker compose up -d postgres rabbitmq first)
 	cd pkg && BLOOMY_TEST_PG='postgres://catalog:catalog@localhost:5433/catalog_db?sslmode=disable' \
@@ -37,7 +42,6 @@ test-integration: env ## tests against real PostgreSQL and RabbitMQ (docker comp
 tidy: ## go mod tidy in every module
 	@for d in pkg services/*/; do [ -f $$d/go.mod ] && (cd $$d && go mod tidy); done; true
 
-SERVICES := account catalog order payment
 SWAG := github.com/swaggo/swag/cmd/swag@v1.16.4
 
 docs: ## regenerate services/<name>/docs/swagger.json from the handler comments (swag)
