@@ -1,1 +1,2 @@
-SELECT 1;
+DROP TABLE IF EXISTS payment_flags;
+DROP TABLE IF EXISTS payments;
