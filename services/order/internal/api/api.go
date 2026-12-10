@@ -176,7 +176,7 @@ func (h *handler) slots(w http.ResponseWriter, r *http.Request) {
 // list godoc
 //
 //	@Summary		Orders
-//	@Description	The buyer gets their own orders, the florist all of them. Newest first.
+//	@Description	The buyer gets their own orders, the florist only the orders that were paid (including paid ones cancelled later). Newest first.
 //	@Tags			orders
 //	@Security		BearerAuth
 //	@Produce		json

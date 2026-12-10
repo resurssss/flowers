@@ -15,7 +15,7 @@
                         "BearerAuth": []
                     }
                 ],
-                "description": "The buyer gets their own orders, the florist all of them. Newest first.",
+                "description": "The buyer gets their own orders, the florist only the orders that were paid (including paid ones cancelled later). Newest first.",
                 "produces": [
                     "application/json"
                 ],
