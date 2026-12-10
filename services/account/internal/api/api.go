@@ -60,7 +60,11 @@ func (h handler) fail(w http.ResponseWriter, r *http.Request, err error) {
 			app.KindUnauthorized: http.StatusUnauthorized,
 			app.KindNotFound:     http.StatusNotFound,
 			app.KindConflict:     http.StatusConflict,
+			app.KindTooMany:      http.StatusTooManyRequests,
 		}[e.Kind]
+		if e.Kind == app.KindTooMany {
+			w.Header().Set("Retry-After", "60")
+		}
 		httpx.Error(w, status, e.Code, e.Message)
 		return
 	}

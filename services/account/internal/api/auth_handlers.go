@@ -52,6 +52,7 @@ type ResetPasswordRequest struct {
 // @Success      202
 // @Failure      400  {object}  ErrorResponse
 // @Failure      409  {object}  ErrorResponse  "почта или телефон уже заняты"
+// @Failure      429  {object}  ErrorResponse  "код уже отправлен меньше минуты назад (code_too_soon)"
 // @Router       /account/register [post]
 func (h handler) register(w http.ResponseWriter, r *http.Request) {
 	var in app.RegisterInput

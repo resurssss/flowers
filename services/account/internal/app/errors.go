@@ -10,6 +10,7 @@ const (
 	KindUnauthorized                 // 401
 	KindNotFound                     // 404
 	KindConflict                     // 409
+	KindTooMany                      // 429
 )
 
 // Error is an expected failure the user can fix: bad input, a wrong code, a
@@ -24,6 +25,8 @@ func (e *Error) Error() string { return e.Code + ": " + e.Message }
 
 func invalid(code, msg string) error  { return &Error{KindInvalid, code, msg} }
 func conflict(code, msg string) error { return &Error{KindConflict, code, msg} }
+
+var errCodeTooSoon = &Error{KindTooMany, "code_too_soon", "Код уже отправлен. Новый можно запросить через минуту"}
 
 var (
 	errBadCredentials = &Error{KindUnauthorized, "bad_credentials", "Неверная почта или пароль"}

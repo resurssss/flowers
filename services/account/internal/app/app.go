@@ -26,7 +26,8 @@ import (
 
 const (
 	codeTTL     = 10 * time.Minute
-	codeTries   = 5 // attempts per code, then a new code is needed
+	codeTries   = 5           // attempts per code, then a new code is needed
+	codeResend  = time.Minute // a new code of the same kind not earlier than this (board, A1)
 	tokenTTL    = time.Hour
 	bcryptCost  = bcrypt.DefaultCost
 	maxAddrText = 300
@@ -89,6 +90,14 @@ func (s *Service) Register(ctx context.Context, in RegisterInput) error {
 		ID: uuid.NewString(), Name: name, Phone: phone, Email: email, PasswordHash: string(hash),
 		Role: domain.RoleBuyer, Status: domain.UserPending,
 	}
+	// Registering again before confirming replaces the attempt, but not more often than once a minute.
+	if old, err := s.store.UserByEmail(ctx, email); err == nil && old.Status == domain.UserPending {
+		if err := s.codeThrottle(ctx, old.ID, PurposeRegister); err != nil {
+			return err
+		}
+	} else if err != nil && !errors.Is(err, ErrNotFound) {
+		return err
+	}
 	code, c, err := s.newCode(u.ID, PurposeRegister, "")
 	if err != nil {
 		return err
@@ -147,6 +156,14 @@ func (s *Service) ForgotPassword(ctx context.Context, email string) error {
 		return nil
 	}
 	if err != nil {
+		return err
+	}
+	// Too soon: answer the same 202 and send nothing, so the answer does not
+	// show which emails exist, and the mailbox is not flooded.
+	if err := s.codeThrottle(ctx, u.ID, PurposeReset); err != nil {
+		if e, ok := AsError(err); ok && e.Kind == KindTooMany {
+			return nil
+		}
 		return err
 	}
 	code, c, err := s.newCode(u.ID, PurposeReset, "")
@@ -214,6 +231,9 @@ func (s *Service) ChangeEmail(ctx context.Context, userID, newEmail, password st
 	if _, err := s.store.UserByEmail(ctx, email); err == nil {
 		return conflict("email_taken", "Эта почта уже занята другим аккаунтом")
 	} else if !errors.Is(err, ErrNotFound) {
+		return err
+	}
+	if err := s.codeThrottle(ctx, u.ID, PurposeEmailChange); err != nil {
 		return err
 	}
 	code, c, err := s.newCode(u.ID, PurposeEmailChange, email)
@@ -343,8 +363,25 @@ func (s *Service) newCode(userID, purpose, newEmail string) (string, Code, error
 	code := fmt.Sprintf("%06d", n.Int64())
 	return code, Code{
 		ID: uuid.NewString(), UserID: userID, Purpose: purpose, Hash: hashCode(code),
-		NewEmail: newEmail, ExpiresAt: s.now().Add(codeTTL),
+		NewEmail: newEmail, CreatedAt: s.now(), ExpiresAt: s.now().Add(codeTTL),
 	}, nil
+}
+
+// codeThrottle refuses a new code while the last unused one is younger than
+// codeResend (A1). Only an unused unexpired code counts: a used one means the
+// user finished that step.
+func (s *Service) codeThrottle(ctx context.Context, userID, purpose string) error {
+	last, err := s.store.ActiveCode(ctx, userID, purpose, s.now())
+	if errors.Is(err, ErrNotFound) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if s.now().Sub(last.CreatedAt) < codeResend {
+		return errCodeTooSoon
+	}
+	return nil
 }
 
 // checkCode spends one attempt and accepts the code if it matches. A used,

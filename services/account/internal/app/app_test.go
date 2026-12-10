@@ -125,6 +125,7 @@ func TestRegisterValidationAndConflicts(t *testing.T) {
 	if err := e.svc.Register(ctx, anna); err != nil {
 		t.Fatal(err)
 	}
+	*e.clock = e.clock.Add(time.Minute)
 	if err := e.svc.Register(ctx, anna); err != nil {
 		t.Fatalf("re-register before confirmation: %v", err)
 	}
@@ -162,7 +163,8 @@ func TestCodeRules(t *testing.T) {
 		t.Fatalf("after 5 wrong attempts the right code must be refused: %v", err)
 	}
 
-	// A new code; it expires after 10 minutes.
+	// A new code (a minute later); it expires after 10 minutes.
+	*e.clock = e.clock.Add(time.Minute)
 	if err := e.svc.Register(ctx, anna); err != nil {
 		t.Fatal(err)
 	}
@@ -286,6 +288,69 @@ func TestAddressesBelongToTheirOwner(t *testing.T) {
 		t.Fatalf("bad id: %v", err)
 	}
 	if err := e.svc.DeleteAddress(ctx, id.UserID, a.ID); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// Board A1: a new code of the same kind is not sent more often than once a minute.
+func TestCodeResendThrottle(t *testing.T) {
+	e := setup(t)
+	ctx := context.Background()
+
+	// registration
+	if err := e.svc.Register(ctx, anna); err != nil {
+		t.Fatal(err)
+	}
+	first := e.mail.Code("anna@example.com")
+	err := e.svc.Register(ctx, anna)
+	if ae, ok := app.AsError(err); !ok || ae.Kind != app.KindTooMany || ae.Code != "code_too_soon" {
+		t.Fatalf("second register within a minute: %v", err)
+	}
+	if e.mail.Code("anna@example.com") != first {
+		t.Fatal("no new letter while throttled")
+	}
+	*e.clock = e.clock.Add(59 * time.Second)
+	if kind(e.svc.Register(ctx, anna)) != app.KindTooMany {
+		t.Fatal("59 seconds is still too soon")
+	}
+	*e.clock = e.clock.Add(time.Second)
+	if err := e.svc.Register(ctx, anna); err != nil {
+		t.Fatalf("after a minute: %v", err)
+	}
+	tok, err := e.svc.ConfirmRegister(ctx, anna.Email, e.mail.Code("anna@example.com"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	id, err := e.v.Verify(tok)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// forgotten password: the answer is the same, the letter is not sent
+	if err := e.svc.ForgotPassword(ctx, anna.Email); err != nil {
+		t.Fatal(err)
+	}
+	reset := e.mail.Code("anna@example.com")
+	if err := e.svc.ForgotPassword(ctx, anna.Email); err != nil {
+		t.Fatalf("throttled forgot must still look like success: %v", err)
+	}
+	if e.mail.Code("anna@example.com") != reset {
+		t.Fatal("no second letter within a minute")
+	}
+	*e.clock = e.clock.Add(time.Minute)
+	if err := e.svc.ForgotPassword(ctx, anna.Email); err != nil {
+		t.Fatal(err)
+	}
+
+	// email change
+	if err := e.svc.ChangeEmail(ctx, id.UserID, "anna.new@example.com", "rose2026"); err != nil {
+		t.Fatal(err)
+	}
+	if kind(e.svc.ChangeEmail(ctx, id.UserID, "anna.new@example.com", "rose2026")) != app.KindTooMany {
+		t.Fatal("email change code within a minute must be refused")
+	}
+	*e.clock = e.clock.Add(time.Minute)
+	if err := e.svc.ChangeEmail(ctx, id.UserID, "anna.new@example.com", "rose2026"); err != nil {
 		t.Fatal(err)
 	}
 }
