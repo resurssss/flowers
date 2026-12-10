@@ -1,6 +1,5 @@
 # secrets and local settings
 .env
-.claude/settings.local.json
 
 # build output
 bin/
