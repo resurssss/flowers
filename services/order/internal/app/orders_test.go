@@ -327,3 +327,52 @@ func TestCatalogAnswerIsChecked(t *testing.T) {
 		})
 	}
 }
+
+// The florist works only with orders that were paid: an order that waits for the
+// payment, or was cancelled before it, is not in the list and cannot be opened.
+func TestFloristSeesOnlyPaidOrders(t *testing.T) {
+	e := newEnv(t)
+	ctx := context.Background()
+	user := uuid.NewString()
+
+	paid := paidOrder(t, e, func(in *CreateInput) { in.UserID = user })
+	cancelledAfter := paidOrder(t, e, func(in *CreateInput) { in.UserID = user })
+	if _, err := e.svc.Cancel(ctx, cancelledAfter.ID, user); err != nil {
+		t.Fatal(err)
+	}
+
+	e.payments.set(returns(domain.PaymentPending), voidReturns(domain.PaymentVoided))
+	waiting, err := e.svc.Create(ctx, input(user))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cancelledBefore, err := e.svc.Create(ctx, input(user))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := e.svc.Cancel(ctx, cancelledBefore.ID, user); err != nil {
+		t.Fatal(err)
+	}
+
+	list, err := e.svc.List(ctx, ListQuery{Staff: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]bool{}
+	for _, o := range list {
+		got[o.ID] = true
+	}
+	if !got[paid.ID] || !got[cancelledAfter.ID] || got[waiting.ID] || got[cancelledBefore.ID] || len(list) != 2 {
+		t.Fatalf("florist list: %v", got)
+	}
+	if _, err := e.svc.Get(ctx, waiting.ID, "florist", true); !errors.Is(err, ErrNotFound) {
+		t.Fatalf("florist opens an unpaid order: %v", err)
+	}
+	if _, err := e.svc.Get(ctx, paid.ID, "florist", true); err != nil {
+		t.Fatal(err)
+	}
+	// the buyer still sees all of their own orders
+	if mine, _ := e.svc.List(ctx, ListQuery{UserID: user}); len(mine) != 4 {
+		t.Fatalf("the buyer sees %d orders, want 4", len(mine))
+	}
+}

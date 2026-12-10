@@ -108,7 +108,7 @@ func (s *Service) Get(ctx context.Context, id, userID string, staff bool) (Detai
 	if err != nil {
 		return Detail{}, err
 	}
-	if !found || (!staff && o.UserID != userID) {
+	if !found || (!staff && o.UserID != userID) || (staff && !paidBefore(o)) {
 		return Detail{}, ErrNotFound
 	}
 	h, err := store.History(ctx, s.pool, id)
@@ -116,6 +116,12 @@ func (s *Service) Get(ctx context.Context, id, userID string, staff bool) (Detai
 		return Detail{}, err
 	}
 	return Detail{Order: o, History: h}, nil
+}
+
+// paidBefore says whether the order was ever paid: it is paid or later, or it was
+// cancelled after the payment (then there is a refund).
+func paidBefore(o store.Order) bool {
+	return IsPaidStatus(o.Status) || (o.Status == domain.OrderCancelled && o.RefundStatus != domain.RefundNone)
 }
 
 // ListQuery selects orders.
@@ -139,7 +145,9 @@ func (s *Service) List(ctx context.Context, q ListQuery) ([]store.Order, error) 
 	q.Limit = min(q.Limit, 200)
 	q.Offset = max(q.Offset, 0)
 	f := store.ListFilter{Status: q.Status, Limit: q.Limit, Offset: q.Offset}
-	if !q.Staff {
+	if q.Staff {
+		f.PaidOnly = true // the florist works only with orders that were paid
+	} else {
 		f.UserID = q.UserID
 	}
 	return store.ListOrders(ctx, s.pool, f)

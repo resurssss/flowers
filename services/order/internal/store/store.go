@@ -85,8 +85,11 @@ type Promo struct {
 type ListFilter struct {
 	UserID string // empty: all users (the florist)
 	Status string // empty: any
-	Limit  int
-	Offset int
+	// PaidOnly hides orders that were never paid: waiting for payment, payment
+	// timeout, cancelled before payment. A paid order cancelled later stays (refund_status is not none).
+	PaidOnly bool
+	Limit    int
+	Offset   int
 }
 
 // Reader is the part of a pool or a transaction that reads.
@@ -221,8 +224,10 @@ func ListOrders(ctx context.Context, q Reader, f ListFilter) ([]Order, error) {
 		WHERE ($1 = '' OR user_id = NULLIF($1, '')::uuid)
 		  AND ($2 = '' OR status = $2)
 		  AND status <> 'reserving'
+		  AND (NOT $5 OR status IN ('paid', 'assembling', 'assembled', 'handed_over', 'delivered', 'picked_up')
+		       OR (status = 'cancelled' AND refund_status <> 'none'))
 		ORDER BY created_at DESC, id
-		LIMIT $3 OFFSET $4`, f.UserID, f.Status, f.Limit, f.Offset)
+		LIMIT $3 OFFSET $4`, f.UserID, f.Status, f.Limit, f.Offset, f.PaidOnly)
 	if err != nil {
 		return nil, err
 	}
