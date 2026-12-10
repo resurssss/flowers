@@ -975,7 +975,7 @@ function show() {
   const si = STEPS.indexOf(v);
   if (si >= 0 && si + 1 > S.maxStep && !isStaff()) { location.hash = STEPS[S.maxStep - 1]; return; }
   if ((ACC.includes(v) || v === 'done' || v === 'bank' || v === 'florist' || v === 'admin') && !AUTH.token) { RET = v; location.hash = 'login'; return; }
-  if (isStaff() && (si >= 0 || ['orders', 'addresses', 'done', 'bank'].includes(v))) { location.hash = AUTH.role; return; }
+  if (isStaff() && (si >= 0 || ['home', 'orders', 'addresses', 'done', 'bank'].includes(v))) { location.hash = AUTH.role; return; }
   if ((v === 'florist' || v === 'admin') && AUTH.role !== v) { location.hash = 'home'; return; }
   if (v === 'done' && !ORDERS[0]) { location.hash = 'orders'; return; }
   if (v === 'bank' && !ORDERS.find(o => o.id === BANK && o.raw === 'awaiting_payment')) { location.hash = 'orders'; return; }
@@ -1438,7 +1438,7 @@ function askLogout() {
 }
 
 /* ---------- вход ---------- */
-function afterAuth(msg) { const r = RET && RET !== 'login' && RET !== 'register' ? RET : isStaff() ? AUTH.role : 'account'; RET = null; save(); toast(msg); go(r); }
+function afterAuth(msg) { FL.tab = 'orders'; FL.status = ''; const r = RET && RET !== 'login' && RET !== 'register' ? RET : isStaff() ? AUTH.role : 'account'; RET = null; save(); toast(msg); go(r); }
 $('#lgMail').addEventListener('input', () => { $('#lgM').classList.remove('err'); $('#loginErr').classList.remove('on'); });
 $('#lgPass').addEventListener('input', () => { $('#lgP').classList.remove('err'); $('#loginErr').classList.remove('on'); });
 $('#lgForgot').addEventListener('click', () => forgot($('#lgMail').value.trim()));
