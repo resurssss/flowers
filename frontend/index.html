@@ -58,6 +58,8 @@ button{cursor:pointer}
   <nav class="nav" aria-label="Основное меню">
     <button data-go="flowers" data-nav="build">Собрать букет</button>
     <button data-go="orders" data-nav="orders">Мои заказы<span class="cnt" id="ordCnt" hidden></span></button>
+    <button data-go="florist" data-nav="florist" hidden>Заказы и склад</button>
+    <button data-go="admin" data-nav="admin" hidden>Товары и оплата</button>
     <button data-go="home" data-anchor="info">Доставка и оплата</button>
     <button data-go="home" data-anchor="about">О нас</button>
   </nav>
@@ -503,9 +505,9 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
       <h3>Контакты</h3><p class="lead">Подставим эти данные при оформлении, чтобы не вводить их заново</p>
       <div class="two">
         <label class="fld" id="pFirst"><span>Имя</span><div class="inp"><input id="pf_first" autocomplete="given-name"></div><small class="em">Введите имя</small></label>
-        <label class="fld"><span>Фамилия</span><div class="inp"><input id="pf_last" autocomplete="family-name" placeholder="Необязательно"></div></label>
+        <label class="fld" hidden><span>Фамилия</span><div class="inp"><input id="pf_last" autocomplete="family-name" placeholder="Необязательно"></div></label>
         <label class="fld" id="pPhone"><span>Телефон</span><div class="inp"><input id="pf_phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></div><small class="em">Нужен номер из 11 цифр</small></label>
-        <label class="fld"><span>Дата рождения</span><div class="inp"><input id="pf_birth" type="date"></div></label>
+        <label class="fld" hidden><span>Дата рождения</span><div class="inp"><input id="pf_birth" type="date"></div></label>
       </div>
       <div class="fld"><span>Почта</span><div class="inp ro"><input id="pf_mail" readonly aria-label="Почта"><button type="button" class="link" data-go="security" style="flex:none">Изменить</button></div></div>
       <div class="row"><button class="btn" id="profSave" disabled>Сохранить изменения</button><span class="muted" style="font-size:14px" id="profHint"></span></div>
@@ -525,7 +527,7 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
   <div class="sect">
     <div class="card" id="mailCard"></div>
     <form class="card" id="passForm" novalidate>
-      <h3>Смена пароля</h3><p class="lead">Если вы помните текущий пароль. Для подтверждения пришлём код на почту</p>
+      <h3>Смена пароля</h3><p class="lead">Если вы помните текущий пароль</p>
       <label class="fld" id="fCur"><span>Текущий пароль</span><div class="inp"><input id="pw_cur" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye="pw_cur">Показать</button></div><small class="em">Введите текущий пароль</small></label>
       <div class="two">
         <label class="fld" id="fNew"><span>Новый пароль</span><div class="inp"><input id="pw_new" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="pw_new">Показать</button></div><small class="em">Пароль не подходит под требования</small></label>
@@ -536,6 +538,29 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
     </form>
   </div>
 </div></div></div></section>
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.pc{display:flex;flex-direction:column;gap:6px}.pc .h{display:flex;justify-content:space-between;align-items:center;gap:10px}.pc p{margin:0;font-size:14px}
+.flrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.pwrap{overflow-x:auto;padding:8px 12px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{font-size:13px;color:var(--mu);font-weight:600}
+.tbl td,.tbl th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.tbl tr:last-child td{border-bottom:0}
+.tbl img{width:44px;height:44px;object-fit:cover;border-radius:10px;background:var(--mint);display:block}
+.tbl input[type=number]{width:96px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.tbl .acts{white-space:nowrap}.tbl .acts .link{margin-right:12px}
+.inp select{width:100%;border:0;background:none;outline:0;min-height:44px}
+#dlgBox input[type=file]{padding:10px 0}
+</style>
+<section class="view" id="v-florist"><div class="wrap">
+  <h1 style="margin-bottom:18px">Панель флориста</h1>
+  <div class="tabs" id="flTabs"></div>
+  <div id="flBody" style="margin-top:18px"></div>
+</div></section>
+<section class="view" id="v-admin"><div class="wrap">
+  <h1 style="margin-bottom:18px">Панель администратора</h1>
+  <div class="tabs" id="adTabs"></div>
+  <div id="adBody" style="margin-top:18px"></div>
+</div></section>
 </main>
 
 <style>
@@ -581,6 +606,7 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
 const IMG = {"rose": "assets/img/rose.jpg","hydr": "assets/img/hydr.jpg","lily": "assets/img/lily.jpg","alst": "assets/img/alst.jpg","ranun": "assets/img/ranun.jpg","peony": "assets/img/peony.jpg","eust": "assets/img/eust.jpg","tulip": "assets/img/tulip.jpg","vase": "assets/img/vase.jpg","choc": "assets/img/choc.jpg","candles": "assets/img/candles.jpg","balloons": "assets/img/balloons.jpg","bear": "assets/img/bear.jpg","lilyok": "assets/img/lilyok.jpg","bouqthumb": "assets/img/bouqthumb.jpg","hero": "assets/img/hero.jpg","bouquet": "assets/img/bouquet.jpg","L_rose": "assets/img/L_rose.webp","L_hydr": "assets/img/L_hydr.webp","L_lily": "assets/img/L_lily.webp","L_alst": "assets/img/L_alst.webp","L_ranun": "assets/img/L_ranun.webp","L_peony": "assets/img/L_peony.webp","L_eust": "assets/img/L_eust.webp","L_tulip": "assets/img/L_tulip.webp","L_bow_pink": "assets/img/L_bow_pink.webp","L_bow_coral": "assets/img/L_bow_coral.webp","L_bow_cream": "assets/img/L_bow_cream.webp","L_bow_blue": "assets/img/L_bow_blue.webp","L_bow_green": "assets/img/L_bow_green.webp","L_bow_lilac": "assets/img/L_bow_lilac.webp","L_vase": "assets/img/L_vase.webp","L_choc": "assets/img/L_choc.webp","L_candles": "assets/img/L_candles.webp","L_balloons": "assets/img/L_balloons.webp","L_bear": "assets/img/L_bear.webp","L_w_clear": "assets/img/L_w_clear.webp","L_w_fabric": "assets/img/L_w_fabric.webp","L_w_kraft": "assets/img/L_w_kraft.webp","L_w_matte": "assets/img/L_w_matte.webp","L_w_kraft_m": "assets/img/L_w_kraft_m.webp","L_w_kraft_l": "assets/img/L_w_kraft_l.webp","L_w_matte_m": "assets/img/L_w_matte_m.webp","L_w_matte_l": "assets/img/L_w_matte_l.webp","L_w_clear_m": "assets/img/L_w_clear_m.webp","L_w_clear_l": "assets/img/L_w_clear_l.webp","L_w_fabric_m": "assets/img/L_w_fabric_m.webp","L_w_fabric_l": "assets/img/L_w_fabric_l.webp"};
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const imgOf = (x, p = '') => x.photo || IMG[p + x.id] || IMG.bouquet;
 const rub = n => n.toLocaleString('ru-RU') + ' ₽';
 for (const im of $$('img[data-img]')) im.src = IMG[im.dataset.img];
 
@@ -646,7 +672,7 @@ function bqStage(o) { // o: {q:{id:n}, wrap, rib, adds:[]}
 IMG.L_card = 'data:image/svg+xml,' + '%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20160%22%3E%3Cg%20transform%3D%22rotate%28-6%20100%2080%29%22%3E%3Crect%20x%3D%2252%22%20y%3D%2222%22%20width%3D%2296%22%20height%3D%22120%22%20rx%3D%226%22%20fill%3D%22%23FFFDF8%22%20stroke%3D%22%23E7DCCB%22%20stroke-width%3D%222%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2230%22%20width%3D%2280%22%20height%3D%22104%22%20rx%3D%223%22%20fill%3D%22none%22%20stroke%3D%22%238FAF92%22%20stroke-width%3D%221.5%22%20stroke-dasharray%3D%223%203%22/%3E%3Cpath%20d%3D%22M100%2070c-6-10-22-8-22%204%200%2010%2014%2018%2022%2026%208-8%2022-16%2022-26%200-12-16-14-22-4z%22%20fill%3D%22%23F2B8BC%22/%3E%3Cpath%20d%3D%22M76%20112h48M84%20120h32%22%20stroke%3D%22%23C9B9A3%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E';
 const liveBq = step => bqStage({q:S.q, wrap:S.wrap, rib:S.rib, bow:step >= 2, adds:[]});
 
-const FLOWERS = [
+let FLOWERS = [
   {id:'rose',stock:300,name:'Роза Pink',price:250,tags:['Розы','Пастельные']},
   {id:'hydr',stock:25,name:'Гортензия',price:780,tags:['Пастельные']},
   {id:'lily',stock:60,name:'Лилия',price:650,tags:['Лилии']},
@@ -655,48 +681,35 @@ const FLOWERS = [
   {id:'peony',stock:40,name:'Пион',price:590,tags:['Сезонные','Пастельные']},
   {id:'eust',stock:90,name:'Эустома',price:320,tags:['Пастельные']},
   {id:'tulip',stock:150,name:'Тюльпан',price:180,tags:['Сезонные']}];
-const WRAPS = [{id:'kraft',name:'Крафт',price:0,col:'#C9A27A'},{id:'matte',name:'Матовая',price:300,col:'#F2C4C6'},{id:'clear',name:'Прозрачная',price:300,col:'linear-gradient(135deg,#F4F6F8,#E4E9EE 50%,#F7F8FA)'},{id:'fabric',name:'Тканевая',price:500,col:'#E6D9C3'}];
-const RIBS = [{n:'коралловая',c:'#E88265'},{n:'нежно-розовая',c:'#F7B3B8'},{n:'кремовая',c:'#F6D08F'},{n:'голубая',c:'#A9D3F5'},{n:'зелёная',c:'#5E8162'},{n:'сиреневая',c:'#BF73C9'}];
-const ADDS = [{id:'card',name:'Открытка',price:0},{id:'vase',name:'Ваза',price:1290},{id:'choc',name:'Шоколад, 100 г',price:590},{id:'candles',name:'Свечи, 7 шт.',price:450},{id:'balloons',name:'Шары, 7 шт.',price:690},{id:'bear',name:'Мягкая игрушка',price:990}];
+let WRAPS = [{id:'kraft',name:'Крафт',price:0,col:'#C9A27A'},{id:'matte',name:'Матовая',price:300,col:'#F2C4C6'},{id:'clear',name:'Прозрачная',price:300,col:'linear-gradient(135deg,#F4F6F8,#E4E9EE 50%,#F7F8FA)'},{id:'fabric',name:'Тканевая',price:500,col:'#E6D9C3'}];
+let RIBS = [{n:'коралловая',c:'#E88265'},{n:'нежно-розовая',c:'#F7B3B8'},{n:'кремовая',c:'#F6D08F'},{n:'голубая',c:'#A9D3F5'},{n:'зелёная',c:'#5E8162'},{n:'сиреневая',c:'#BF73C9'}];
+let ADDS = [{id:'card',name:'Открытка',price:0},{id:'vase',name:'Ваза',price:1290},{id:'choc',name:'Шоколад, 100 г',price:590},{id:'candles',name:'Свечи, 7 шт.',price:450},{id:'balloons',name:'Шары, 7 шт.',price:690},{id:'bear',name:'Мягкая игрушка',price:990}];
 const STEPS = ['flowers','wrap','card','delivery','checkout'], STEPN = ['Цветы','Упаковка','Дополнения','Доставка','Оформление'];
-const ST_C = ['Оформлен','Оплачен','Собирается','Собран','В пути','Доставлен'], ST_P = ['Оформлен','Оплачен','Собирается','Собран','Выдан'];
-const BADGE = {'Оформлен':'gray','Оплачен':'blue','Собирается':'yellow','Собран':'yellow','В пути':'blue','Доставлен':'green','Выдан':'green','Отменён':'red'};
-const SLOTS = ['09:00–12:00','12:00–15:00','15:00–18:00','18:00–21:00'];
+const ST_C = ['Ожидает оплаты','Принят','Собирается','Собран','Передан в доставку','Доставлен'], ST_P = ['Ожидает оплаты','Принят','Собирается','Собран','Выдан'];
+const BADGE = {'Ожидает оплаты':'gray','Принят':'blue','Собирается':'yellow','Собран':'yellow','Передан в доставку':'blue','Доставлен':'green','Выдан':'green','Отменён':'red'};
+const SLOTS = ['10:00–13:00','13:00–16:00','16:00–19:00','19:00–22:00'], SLOT_CODES = ['10-13','13-16','16-19','19-22'];
 
 const day = off => { const d = new Date(); d.setDate(d.getDate() + off); return d; };
 const dLong = d => d.toLocaleDateString('ru-RU', {day:'numeric', month:'long'});
-const blank = () => ({q:{}, wrap:'matte', rib:1, text:'', adds:[], type:'courier', addr:'', day:1, slot:1, rname:'', phone:'', comment:'', promo:'', promoOk:false, filter:'Все', maxStep:1});
+const blank = () => ({q:{}, wrap:'matte', rib:1, text:'', adds:[], type:'courier', addr:'', day:1, slot:1, rname:'', phone:'', comment:'', promo:'', promoOk:false, promoPct:10, idem:'', filter:'Все', maxStep:1});
 let S = blank(), ORDERS = [], sel = null, tab = 'all';
-const seed = () => [
-  {num:'584911',status:'В пути',type:'courier',date:dLong(day(0)),slot:'15:00–18:00',addr:'г. Санкт-Петербург, Невский пр., д. 12, кв. 4',rname:'Мария',phone:'+7 921 000-00-00',items:['Пион × 3, эустома × 4','Упаковка тканевая, лента кремовая'],bouquet:3140,delivery:300,discount:300,live:true,img:'bouqthumb',created:Date.now()-3600e3},
-  {num:'364734',status:'Доставлен',type:'courier',date:dLong(day(-7)),slot:'12:00–15:00',addr:'г. Санкт-Петербург, ул. Лесная, д. 10, кв. 25',rname:'Анна',phone:'+7 912 345-67-89',items:['Роза Pink × 5, гортензия × 1','Упаковка матовая, лента нежно-розовая'],bouquet:2680,delivery:300,discount:0,live:false,img:'bouquet',created:Date.now()-8*864e5}];
-/* Аккаунты: в демо живут в браузере. DB.cur — почта вошедшего пользователя, null — гость. */
-const GUEST = () => ({first:'', last:'', phone:'', birth:'', email:''});
-const demoAcc = () => ({P:{first:'Виктория', last:'', phone:'', birth:'', email:'viktoria@example.com'}, A:[{id:'a1', title:'Дом', addr:'г. Санкт-Петербург, ул. Лесная, д. 10', flat:'25', entr:'2', floor:'4', note:'Домофон 25', def:true}], O:seed()});
-let DB = {accounts:{}, cur:null}, PROF = GUEST(), ADDR = [];
-try {
-  const d2 = JSON.parse(localStorage.getItem('bloomy-v2') || 'null');
-  if (d2) { DB = d2.DB || DB; S = Object.assign(blank(), d2.S); }
-  else { const d = JSON.parse(localStorage.getItem('bloomy-v1') || 'null'); if (d) { S = Object.assign(blank(), d.S); const acc = demoAcc(); if (d.P) Object.assign(acc.P, d.P); if (d.A) acc.A = d.A; if (d.O && d.O.length) acc.O = d.O; DB.accounts[acc.P.email] = acc; } }
-} catch (e) {}
-if (!DB.accounts['viktoria@example.com'] && !Object.keys(DB.accounts).length) DB.accounts['viktoria@example.com'] = demoAcc();
-function bind() { const a = DB.cur && DB.accounts[DB.cur]; if (a) { PROF = a.P; ADDR = a.A; ORDERS = a.O; } else { DB.cur = null; PROF = GUEST(); ADDR = []; ORDERS = []; } }
-bind();
-const save = () => {
-  if (DB.cur) { if (PROF.email !== DB.cur) { delete DB.accounts[DB.cur]; DB.cur = PROF.email; } DB.accounts[DB.cur] = {P:PROF, A:ADDR, O:ORDERS}; }
-  try { localStorage.setItem('bloomy-v2', JSON.stringify({DB: DB.remember === false ? {...DB, cur:null} : DB, S})); } catch (e) {}
-};
+/* Аккаунт, адреса и заказы живут на сервере (Account, Order). Здесь только то, что сайт показывает вошедшему,
+   и собираемый букет (он хранится в браузере, пока заказ не оформлен). */
+const GUEST = () => ({first:'', last:'', phone:'', birth:'', email:'', role:'', id:''});
+let PROF = GUEST(), ADDR = [];
+try { const d = JSON.parse(localStorage.getItem('bloomy-v3') || 'null'); if (d) S = Object.assign(blank(), d.S); } catch (e) {}
+const save = () => { try { localStorage.setItem('bloomy-v3', JSON.stringify({S})); } catch (e) {} };
 let RET = null;
 const fullAddr = a => [a.addr, a.flat && 'кв. ' + a.flat].filter(Boolean).join(', ');
 
 const calc = () => {
   const fl = FLOWERS.filter(f => S.q[f.id] > 0).map(f => ({...f, n:S.q[f.id]}));
   const flSum = fl.reduce((a, f) => a + f.price * f.n, 0);
-  const w = WRAPS.find(x => x.id === S.wrap);
+  const w = WRAPS.find(x => x.id === S.wrap) || WRAPS[0] || {id:'', name:'', price:0, col:'#eee'};
   const ad = ADDS.filter(a => S.adds.includes(a.id));
   const bouquet = flSum + w.price + ad.reduce((a, x) => a + x.price, 0);
   const delivery = S.type === 'courier' ? 300 : 0;
-  const discount = S.promoOk ? Math.round(bouquet * 0.1) : 0;
+  const discount = S.promoOk ? Math.floor(Math.round(bouquet * 100) * (S.promoPct || 10) / 100) / 100 : 0;
   return {fl, flSum, w, ad, bouquet, delivery, discount, total: bouquet + delivery - discount, count: fl.reduce((a, f) => a + f.n, 0)};
 };
 const MAX_FL = 121;
@@ -745,7 +758,7 @@ function aside(step) {
 function rFlowers() {
   $('#chips').innerHTML = ['Все', 'Розы', 'Лилии', 'Сезонные', 'Пастельные'].map(t => `<button class="chip ${S.filter === t ? 'on' : ''}" data-filter="${t}">${t}</button>`).join('');
   $('#flGrid').innerHTML = FLOWERS.filter(f => S.filter === 'Все' || f.tags.includes(S.filter)).map(f => { const n = S.q[f.id] || 0; return `
-    <div class="fl ${n ? 'sel' : ''}"><img src="${IMG[f.id]}" alt="${esc(f.name)}"><div><b>${esc(f.name)}</b><small>${rub(f.price)} / шт.</small><small class="stk ${f.stock - n ? 'warn' : 'out'}">${f.stock - n > 20 ? '&nbsp;' : f.stock - n ? 'в наличии ещё ' + (f.stock - n) : 'все в букете'}</small></div>
+    <div class="fl ${n ? 'sel' : ''}"><img src="${imgOf(f)}" alt="${esc(f.name)}"><div><b>${esc(f.name)}</b><small>${rub(f.price)} / шт.</small><small class="stk ${f.stock - n ? 'warn' : 'out'}">${f.stock - n > 20 ? '&nbsp;' : f.stock - n ? 'в наличии ещё ' + (f.stock - n) : 'все в букете'}</small></div>
     <div class="ctr"><button class="rnd minus" data-dec="${f.id}" ${n ? '' : 'disabled'} aria-label="Убрать ${esc(f.name)}">−</button><input class="qty" type="number" inputmode="numeric" min="0" max="${n + room(f.id)}" value="${n}" data-qty="${f.id}" aria-label="Количество: ${esc(f.name)}"><button class="rnd" data-inc="${f.id}" ${room(f.id) ? '' : 'disabled'} aria-label="Добавить ${esc(f.name)}">+</button></div></div>`; }).join('');
   aside(1);
 }
@@ -759,7 +772,7 @@ function rCard() {
   const ta = $('#cardText'); if (document.activeElement !== ta) ta.value = S.text;
   $('#cardBox').hidden = !S.adds.includes('card');
   $('#cardCnt').textContent = `${S.text.length} / 200`;
-  $('#adds').innerHTML = ADDS.map(a => { const on = S.adds.includes(a.id); return `<button class="ad ${on ? 'sel' : ''}" data-add="${a.id}" aria-pressed="${on}"><img class="adL" src="${IMG['L_' + a.id]}" alt=""><b>${a.name}</b><span class="ctr"><small>${rub(a.price)}</small><i aria-hidden="true">${on ? '✓' : '+'}</i></span></button>`; }).join('');
+  $('#adds').innerHTML = ADDS.map(a => { const on = S.adds.includes(a.id); return `<button class="ad ${on ? 'sel' : ''}" data-add="${a.id}" aria-pressed="${on}"><img class="adL" src="${imgOf(a, 'L_')}" alt=""><b>${a.name}</b><span class="ctr"><small>${rub(a.price)}</small><i aria-hidden="true">${on ? '✓' : '+'}</i></span></button>`; }).join('');
   aside(3);
 }
 function rDelivery() {
@@ -772,11 +785,28 @@ function rDelivery() {
   $('#savedAddr').innerHTML = ADDR.map(a => `<button type="button" class="chip ${S.addr === fullAddr(a) ? 'on' : ''}" data-pick="${a.id}">${esc(a.title)}</button>`).join('') + '<button type="button" class="chip" data-go="addresses">+ Адрес</button>';
   for (const [id, k] of [['#addr', 'addr'], ['#rname', 'rname'], ['#phone', 'phone'], ['#comment', 'comment']]) if (document.activeElement !== $(id)) $(id).value = S[k];
   $('#days').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(o => { const d = day(o); const t = o === 0 ? 'Сегодня' : o === 1 ? 'Завтра' : d.toLocaleDateString('ru-RU', {weekday:'short'}); return `<button type="button" class="pill ${S.day === o ? 'on' : ''}" data-day="${o}">${d.getDate()}<small>${t}</small></button>`; }).join('');
-  const h = new Date().getHours();
-  $('#slots').innerHTML = SLOTS.map((s, i) => { const past = S.day === 0 && h >= 9 + i * 3; const busy = (S.day === 0 && i === 3) || (S.day === 1 && i === 3); const dis = past || busy; return `<button type="button" class="pill ${S.slot === i && !dis ? 'on' : ''}" data-slot="${i}" ${dis ? 'disabled' : ''}>${s}${dis ? `<small>${past ? 'уже прошло' : 'мест нет'}</small>` : ''}</button>`; }).join('');
+  $('#slots').innerHTML = SLOTS.map((t, i) => { const ok = slotAvail(S.day, i); return `<button type="button" class="pill ${S.slot === i && ok ? 'on' : ''}" data-slot="${i}" ${ok ? '' : 'disabled'}>${t}${ok ? '' : '<small>недоступно</small>'}</button>`; }).join('');
+  loadSlots(S.day);
   aside(4);
 }
-function slotOk() { const h = new Date().getHours(); return !((S.day === 0 && h >= 9 + S.slot * 3) || (S.day <= 1 && S.slot === 3)); }
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const SLOT_AV = {};   // date -> [true/false x4] from GET /orders/slots (needs a signed-in buyer)
+// Without an answer from Order (a guest, or before it arrives): a slot is free if it starts in 2+ hours.
+const slotAvail = (off, i) => {
+  const a = SLOT_AV[ymd(day(off))]; if (a) return a[i];
+  if (off > 0) return true;
+  const n = new Date(); return [10, 13, 16, 19][i] * 60 >= n.getHours() * 60 + n.getMinutes() + 120;
+};
+const slotOk = () => slotAvail(S.day, S.slot);
+async function loadSlots(off) {
+  const date = ymd(day(off)); if (!AUTH.token || SLOT_AV[date] || SLOT_AV.busy === date) return;
+  SLOT_AV.busy = date;
+  try {
+    const r = await http('GET', '/orders/slots?date=' + date);
+    SLOT_AV[date] = SLOT_CODES.map(c => !!r.find(x => x.slot === c)?.available);
+    if (current() === 'delivery') rDelivery();
+  } catch (e) { /* the fallback above stays */ } finally { SLOT_AV.busy = ''; }
+}
 function validDelivery() {
   const r = {fAddr: S.type === 'courier' && S.addr.trim().length < 5, fSlot: !slotOk(), fName: !S.rname.trim(), fPhone: S.phone.replace(/\D/g, '').length !== 11};
   for (const [k, v] of Object.entries(r)) $('#' + k).classList.toggle('err', v);
@@ -791,28 +821,29 @@ function rCheckout() {
       <div style="font-weight:500">${dLong(day(S.day))}, ${SLOTS[S.slot]}</div>${S.type === 'courier' ? `<p class="muted" style="margin:4px 0 0;font-size:14px">${esc(S.addr)}</p>` : ''}<p class="muted" style="margin:2px 0 0;font-size:14px">Получатель: ${esc(S.rname)}, ${esc(S.phone)}</p></div>
     <div class="card"><div class="hd"><b>Оплата</b></div><div class="pay"><span class="radio"></span><div><b style="font-weight:600">СБП</b><div class="muted" style="font-size:14px">Оплата в приложении вашего банка по QR-коду или ссылке</div></div></div></div>`;
   $('#coAside').innerHTML = `<h3>Итого к оплате</h3>
-    <div><b style="font-size:15px">Промокод</b><form class="promo" id="promoF" style="margin-top:8px"><div class="inp ${S.promoOk ? 'ok' : ''}"><input id="promo" value="${esc(S.promo)}" placeholder="Например, LOVE10" aria-label="Промокод" ${S.promoOk ? 'readonly' : ''}></div><button>${S.promoOk ? 'Убрать' : 'Применить'}</button></form><div class="msg" id="promoMsg">${S.promoOk ? '<span class="msg ok">Скидка 10% на букет применена</span>' : ''}</div></div>
+    <div><b style="font-size:15px">Промокод</b><form class="promo" id="promoF" style="margin-top:8px"><div class="inp ${S.promoOk ? 'ok' : ''}"><input id="promo" value="${esc(S.promo)}" placeholder="Например, LOVE10" aria-label="Промокод" ${S.promoOk ? 'readonly' : ''}></div><button>${S.promoOk ? 'Убрать' : 'Применить'}</button></form><div class="msg" id="promoMsg">${S.promoOk ? `<span class="msg ok">Скидка ${S.promoPct}% на букет применена</span>` : ''}</div></div>
     <div class="ln"><span>Букет и дополнения</span><b>${rub(c.bouquet)}</b></div>
     <div class="ln"><span>${S.type === 'courier' ? 'Доставка' : 'Самовывоз'}</span><b>${rub(c.delivery)}</b></div>
-    ${c.discount ? `<div class="ln green"><span>Скидка 10%</span><b>−${rub(c.discount)}</b></div>` : ''}
+    ${c.discount ? `<div class="ln green"><span>Скидка ${S.promoPct}%</span><b>−${rub(c.discount)}</b></div>` : ''}
     <div class="hr"></div><div class="tot"><small>Итого</small><b>${rub(c.total)}</b></div>
-    <button class="btn wide" id="pay">${DB.cur ? 'Оформить заказ' : 'Войти и оформить'} <span aria-hidden="true">›</span></button>${DB.cur ? '' : '<div class="center">Чтобы следить за заказом, нужен аккаунт</div>'}
+    <button class="btn wide" id="pay">${AUTH.token ? 'Оформить заказ' : 'Войти и оформить'} <span aria-hidden="true">›</span></button>${AUTH.token ? '' : '<div class="center">Чтобы следить за заказом, нужен аккаунт</div>'}
     <div class="center">Цветы и время доставки резервируются, пока идёт оплата</div>
     <button class="link" data-go="delivery" style="color:var(--mu)">Назад</button><div class="center">Шаг 5 из 5</div>`;
 }
 
 const steps = o => o.type === 'courier' ? ST_C : ST_P;
-const tl = o => { const list = steps(o); if (o.status === 'Отменён') { const k = list.indexOf(o.cancelAt || 'Оплачен'); return `<div class="tl cancel">${list.slice(0, k + 1).map((s, i) => `<div class="${i < k ? 'pass' : ''}"><i>${i < k ? '✓' : ''}</i>${s}</div>`).join('')}<div class="cur"><i></i>Отменён</div></div>`; }
+const tl = o => { const list = steps(o); if (o.status === 'Отменён') { const k = list.indexOf(o.cancelAt || 'Принят'); return `<div class="tl cancel">${list.slice(0, k + 1).map((s, i) => `<div class="${i < k ? 'pass' : ''}"><i>${i < k ? '✓' : ''}</i>${s}</div>`).join('')}<div class="cur"><i></i>Отменён</div></div>`; }
   const k = list.indexOf(o.status); return `<div class="tl">${list.map((s, i) => `<div class="${i < k ? 'pass' : i === k ? 'cur' : ''}"><i>${i < k ? '✓' : ''}</i>${s}</div>`).join('')}</div>`; };
 const fin = o => ['Доставлен', 'Выдан', 'Отменён'].includes(o.status);
-const canCancel = o => ['Оформлен', 'Оплачен', 'Собирается', 'Собран'].includes(o.status);
+const canCancel = o => ['Ожидает оплаты', 'Принят', 'Собирается', 'Собран'].includes(o.status);
 const total = o => o.bouquet + o.delivery - o.discount;
 
 function rDone() {
-  const o = ORDERS[0];
+  const o = ORDERS[0]; if (!o) return;
+  const wait = o.raw === 'awaiting_payment' || o.raw === 'payment_timeout';
   $('#doneBox').innerHTML = `<img src="${IMG.lilyok}" alt="Розовая лилия"><h1>Заказ оформлен</h1>
-    <p class="muted" style="max-width:520px;margin:0 auto">Оплата прошла успешно. Флорист скоро начнёт собирать ваш букет, а статус можно отслеживать в «Моих заказах».</p>
-    <div class="facts"><div><small>Номер заказа</small><b>№ ${o.num}</b></div><div><small>${o.type === 'courier' ? 'Дата доставки' : 'Самовывоз'}</small><b>${o.date}, ${o.slot}</b></div><div><small>Оплачено</small><b>${rub(total(o))}</b></div></div>
+    <p class="muted" style="max-width:520px;margin:0 auto">${wait ? 'Ждём подтверждение оплаты от банка. Статус обновится сам, как только оплата пройдёт.' : 'Оплата прошла успешно. Флорист скоро начнёт собирать ваш букет, а статус можно отслеживать в «Моих заказах».'}</p>
+    <div class="facts"><div><small>Номер заказа</small><b>№ ${o.num}</b></div><div><small>${o.type === 'courier' ? 'Дата доставки' : 'Самовывоз'}</small><b>${o.date}, ${o.slot}</b></div><div><small>${wait ? 'К оплате' : 'Оплачено'}</small><b>${rub(total(o))}</b></div></div>
     ${tl(o)}<span class="live">Статус обновляется автоматически</span>
     <div class="row" style="justify-content:center;margin-top:26px"><button class="btn" data-go="orders" data-sel="${o.num}">К моим заказам <span aria-hidden="true">›</span></button>${canCancel(o) ? `<button class="btn out" data-cancel="${o.num}">Отменить заказ</button>` : ''}</div>`;
 }
@@ -825,9 +856,9 @@ function rOrders() {
   const o = ORDERS.find(x => x.num === sel);
   $('#odet').innerHTML = !o ? '' : `<div class="card det">
     <div class="h"><b>Заказ № ${o.num}</b><span class="badge st-${BADGE[o.status]}">${o.status}</span></div>
-    <p>Оформлен ${new Date(o.created).toLocaleString('ru-RU', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'})} · оплачен по СБП</p>
+    <p>Оформлен ${new Date(o.created).toLocaleString('ru-RU', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'})}${o.paid ? ' · оплачен по СБП' : ''}</p>
     ${tl(o)}${fin(o) ? '' : '<span class="live">Статус обновляется автоматически, обновлять страницу не нужно</span>'}
-    ${o.reason ? `<div class="note">Причина отмены: ${esc(o.reason)}. Возврат ${rub(total(o))} оформлен.</div>` : ''}
+    ${o.note ? `<div class="note">${esc(o.note)}</div>` : ''}
     <div class="hr"></div>
     <div class="comp"><img src="${IMG[o.img]}" alt=""><div><div class="sub">Авторский букет</div>${o.items.map(i => `<p>${esc(i)}</p>`).join('')}</div></div>
     <div><div class="sub">${o.type === 'courier' ? 'Доставка' : 'Самовывоз'}</div><div style="font-weight:500">${o.date}, ${o.slot}</div>${o.type === 'courier' ? `<p>${esc(o.addr)}</p>` : '<p>Мастерская Bloomy</p>'}<p>Получатель: ${esc(o.rname)}, ${esc(o.phone)}</p></div>
@@ -841,25 +872,31 @@ function rOrders() {
 function render() {
   const v = current();
   stepper();
-  ({flowers: rFlowers, wrap: rWrap, card: rCard, delivery: rDelivery, checkout: rCheckout, done: rDone, orders: rOrders, account: rAccount, addresses: rAddr, security: rSec})[v]?.();
+  ({flowers: rFlowers, wrap: rWrap, card: rCard, delivery: rDelivery, checkout: rCheckout, done: rDone, orders: rOrders, account: rAccount, addresses: rAddr, security: rSec, florist: rFlorist, admin: rAdmin})[v]?.();
   if (v !== 'orders') { const n = ORDERS.filter(o => !fin(o)).length; $('#ordCnt').hidden = !n; $('#ordCnt').textContent = n; }
   if (ACC.includes(v)) rSide(v);
   if (v === 'register') $('#rgRules').innerHTML = rulesHtml($('#rgPass').value);
-  $('#authArea').innerHTML = DB.cur
+  $('#authArea').innerHTML = AUTH.token
     ? `<button class="prof ${ACC.includes(v) && v !== 'orders' ? 'on' : ''}" data-go="account" aria-label="Личный кабинет"><i>${esc((PROF.first || 'Г')[0].toUpperCase())}</i><span>${esc(PROF.first || 'Профиль')}</span></button>`
     : `<button class="hlink ${v === 'login' ? 'on' : ''}" data-go="login">Войти</button><button class="btn sm ${v === 'register' ? '' : 'out'}" data-go="register">Регистрация</button>`;
-  $$('.nav [data-nav]').forEach(b => b.classList.toggle('on', (b.dataset.nav === 'orders' && v === 'orders') || (b.dataset.nav === 'build' && STEPS.includes(v))));
+  const staff = isStaff();
+  $$('.nav [data-nav]').forEach(b => { const k = b.dataset.nav;
+    b.hidden = (staff && (k === 'build' || k === 'orders')) || (k === 'florist' && AUTH.role !== 'florist') || (k === 'admin' && AUTH.role !== 'admin');
+    b.classList.toggle('on', (k === 'orders' && v === 'orders') || (k === 'build' && STEPS.includes(v)) || k === v); });
 }
 const ACC = ['account', 'orders', 'addresses', 'security'];
-const VIEWS = ['home', ...STEPS, 'done', ...ACC, 'login', 'register'];
+const VIEWS = ['home', ...STEPS, 'done', ...ACC, 'login', 'register', 'florist', 'admin'];
+const isStaff = () => AUTH.role === 'florist' || AUTH.role === 'admin';
 const current = () => { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : 'home'; };
 function show() {
   let v = current();
   const si = STEPS.indexOf(v);
-  if (si >= 0 && si + 1 > S.maxStep) { location.hash = STEPS[S.maxStep - 1]; return; }
+  if (si >= 0 && si + 1 > S.maxStep && !isStaff()) { location.hash = STEPS[S.maxStep - 1]; return; }
+  if ((ACC.includes(v) || v === 'done' || v === 'florist' || v === 'admin') && !AUTH.token) { RET = v; location.hash = 'login'; return; }
+  if (isStaff() && (si >= 0 || ['orders', 'addresses', 'done'].includes(v))) { location.hash = AUTH.role; return; }
+  if ((v === 'florist' || v === 'admin') && AUTH.role !== v) { location.hash = 'home'; return; }
   if (v === 'done' && !ORDERS[0]) { location.hash = 'orders'; return; }
-  if ((ACC.includes(v) || v === 'done') && !DB.cur) { RET = v; location.hash = 'login'; return; }
-  if ((v === 'login' || v === 'register') && DB.cur) { location.hash = 'account'; return; }
+  if ((v === 'login' || v === 'register') && AUTH.token) { location.hash = isStaff() ? AUTH.role : 'account'; return; }
   $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   render(); window.scrollTo(0, 0);
 }
@@ -876,7 +913,7 @@ document.addEventListener('click', e => {
   if (d.rib) { S.rib = +d.rib; save(); rWrap(); return; }
   if (d.add) { S.adds = S.adds.includes(d.add) ? S.adds.filter(x => x !== d.add) : [...S.adds, d.add]; save(); rCard(); return; }
   if (d.type) { S.type = d.type; save(); rDelivery(); return; }
-  if (d.day) { S.day = +d.day; if (!slotOk()) { const h = new Date().getHours(); S.slot = [0, 1, 2, 3].find(i => !((S.day === 0 && h >= 9 + i * 3) || (S.day <= 1 && i === 3))) ?? 1; } save(); rDelivery(); return; }
+  if (d.day) { S.day = +d.day; if (!slotOk()) S.slot = [0, 1, 2, 3].find(i => slotAvail(S.day, i)) ?? 1; save(); rDelivery(); return; }
   if (d.slot) { S.slot = +d.slot; save(); rDelivery(); $('#fSlot').classList.remove('err'); return; }
   if (d.next) { const n = +d.next; if (n === 4 && !validDelivery()) { toast('Проверьте поля доставки'); return; } S.maxStep = Math.max(S.maxStep, n + 1); save(); go(STEPS[n]); return; }
   if (d.tab) { tab = d.tab; rOrders(); return; }
@@ -887,29 +924,58 @@ document.addEventListener('click', e => {
   if (d.logout !== undefined) { askLogout(); return; }
   if (d.addAddr !== undefined) { addrForm(); return; }
   if (d.editAddr) { addrForm(ADDR.find(a => a.id === d.editAddr)); return; }
-  if (d.defAddr) { ADDR.forEach(a => a.def = a.id === d.defAddr); save(); rAddr(); toast('Основной адрес изменён'); return; }
+  if (d.defAddr) { localStorage.setItem(defAddrKey(), d.defAddr); ADDR.forEach(a => a.def = a.id === d.defAddr); rAddr(); toast('Основной адрес изменён'); return; }
   if (d.delAddr) { delAddr(d.delAddr); return; }
   if (d.changeMail !== undefined) { mailFlow(); return; }
 });
 $('#cardText').addEventListener('input', e => { S.text = e.target.value; save(); $('#cardCnt').textContent = `${S.text.length} / 200`; });
 for (const [id, k] of [['#addr', 'addr'], ['#rname', 'rname'], ['#phone', 'phone'], ['#comment', 'comment']]) $(id).addEventListener('input', e => { S[k] = e.target.value; save(); });
 $('#delForm').addEventListener('submit', e => e.preventDefault());
-$('#coAside').addEventListener('submit', e => { e.preventDefault();
+$('#coAside').addEventListener('submit', async e => { e.preventDefault();
   if (S.promoOk) { S.promoOk = false; S.promo = ''; save(); rCheckout(); return; }
   S.promo = $('#promo').value.trim().toUpperCase();
-  if (S.promo === 'LOVE10') { S.promoOk = true; save(); rCheckout(); toast('Промокод применён: −10% на букет'); }
-  else { $('#promoMsg').innerHTML = `<span class="msg bad">${S.promo ? 'Такого промокода нет или он истёк' : 'Введите промокод'}</span>`; } });
-$('#coAside').addEventListener('click', e => { if (!e.target.closest('#pay')) return; if (!DB.cur) { RET = 'checkout'; toast('Войдите или зарегистрируйтесь, чтобы оформить заказ'); go('login'); return; } pay(e.target.closest('#pay')); });
+  if (!S.promo) { $('#promoMsg').innerHTML = '<span class="msg bad">Введите промокод</span>'; return; }
+  if (!AUTH.token) { $('#promoMsg').innerHTML = '<span class="msg bad">Войдите, чтобы применить промокод</span>'; return; }
+  try { const r = await http('POST', '/orders/promo/check', {code: S.promo}); S.promoOk = true; S.promoPct = r.percent; save(); rCheckout(); toast(`Промокод применён: −${r.percent}% на букет`); }
+  catch (err) { S.promoOk = false; $('#promoMsg').innerHTML = `<span class="msg bad">${esc(errText(err))}</span>`; } });
+$('#coAside').addEventListener('click', e => { if (!e.target.closest('#pay')) return; if (!AUTH.token) { RET = 'checkout'; toast('Войдите или зарегистрируйтесь, чтобы оформить заказ'); go('login'); return; } pay(e.target.closest('#pay')); });
 
-function pay(btn) {
+// POST /orders: the saga runs inside the request (reserve, pay, confirm). The Idempotency-Key stays the
+// same only while the answer is unknown (no network, a gateway timeout): then a repeat cannot make a
+// second order. After any definite answer the next try is a new order with a new key.
+async function pay(btn) {
   btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Обрабатываем оплату…';
-  setTimeout(() => {
-    const c = calc();
-    const o = {num: String(100000 + Math.floor(Math.random() * 900000)), status:'Оплачен', type:S.type, date:dLong(day(S.day)), slot:SLOTS[S.slot], addr:S.addr, rname:S.rname, phone:S.phone,
-      items:[c.fl.map(f => `${f.name} × ${f.n}`).join(', '), `Упаковка ${c.w.name.toLowerCase()}, лента ${RIBS[S.rib].n}`, ...(c.ad.length ? ['Дополнения: ' + c.ad.map(a => a.name.toLowerCase()).join(', ')] : [])],
-      bouquet:c.bouquet, delivery:c.delivery, discount:c.discount, live:true, img:'bouquet', created:Date.now()};
-    ORDERS.unshift(o); sel = o.num; S = blank(); save(); go('done');
-  }, 1600);
+  let body;
+  try { body = orderBody(calc()); } catch (e) { return payFail(e); }
+  S.idem = S.idem || uuid(); save();
+  try {
+    const o = await http('POST', '/orders', body, {'Idempotency-Key': S.idem});
+    const m = mapOrder(o); ORDERS.unshift(m); sel = m.num; S = blank(); save(); go('done');
+  } catch (e) { payFail(e); }
+}
+function payFail(e) {
+  if (e.status && e.status !== 502 && e.status !== 504) { S.idem = ''; save(); }
+  if (e.code === 'out_of_stock') { toast('Не хватило цветов: наличие обновлено, измените состав букета'); loadCatalog().then(() => go('flowers')); }
+  else { toast(errText(e)); rCheckout(); }
+  if (e.data?.order_id) loadOrders().then(() => render()).catch(() => {});
+}
+function orderBody(c) {
+  const rib = RIBS[S.rib];
+  if ([...c.fl, c.w, rib, ...c.ad].some(x => !x?.uid)) throw new ApiError(0, 'catalog_offline', 'Каталог не загрузился. Обновите страницу');
+  const size = c.count <= 15 ? 'S' : c.count <= 50 ? 'M' : 'L';   // the size follows the number of flowers (board, O1)
+  const comment = S.comment.trim();
+  return {
+    flowers: c.fl.map(f => ({item_id: f.uid, qty: f.n})),
+    wrapping: {item_id: c.w.uid, size},
+    ribbon: {item_id: rib.uid},
+    addons: c.ad.map(a => ({item_id: a.uid, qty: 1})),
+    card_text: S.adds.includes('card') ? S.text.trim() : '',
+    fulfillment: S.type === 'courier' ? 'delivery' : 'pickup',
+    address_text: S.type === 'courier' ? [S.addr.trim(), comment && `(${comment})`].filter(Boolean).join(' ') : '',
+    recipient_name: S.rname.trim(), recipient_phone: S.phone.trim(),
+    delivery_date: ymd(day(S.day)), slot: SLOT_CODES[S.slot],
+    ...(S.promoOk ? {promo_code: S.promo} : {})
+  };
 }
 
 let cancelNum = null;
@@ -923,65 +989,194 @@ const closeM = () => { $('#modal').classList.remove('on'); cancelNum = null; };
 $('#mBack').addEventListener('click', closeM);
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeM(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#modal').classList.contains('on')) closeM(); });
-$('#mCancel').addEventListener('click', () => {
-  const o = ORDERS.find(x => x.num === cancelNum);
-  if (o && canCancel(o)) { o.cancelAt = o.status; o.status = 'Отменён'; o.live = false; o.reason = $('input[name=rs]:checked').value; save(); toast(`Заказ № ${o.num} отменён, возврат оформлен`); }
-  else toast('Курьер уже выехал, отменить заказ нельзя');
-  closeM(); sel = o?.num; if (current() !== 'orders') go('orders'); else rOrders();
+$('#mCancel').addEventListener('click', async () => {
+  const o = ORDERS.find(x => x.num === cancelNum); if (!o) { closeM(); return; }
+  const b = $('#mCancel'); busy(b, 'Отменяем…');
+  const reason = $('input[name=rs]:checked')?.value || '';
+  try {
+    const n = mapOrder(await http('POST', `/orders/${o.id}/cancel`));
+    n.cancelAt = o.status; ORDERS[ORDERS.indexOf(o)] = n;
+    toast(`Заказ № ${n.num} отменён${n.refund === 'pending' ? ', возврат оформлен' : ''}`);
+    void reason; // the API has no field for the reason: it is only a question to the buyer
+  } catch (err) { toast(errText(err)); await refreshOrder(o.id); }
+  idle(b); closeM(); sel = o.num; if (current() !== 'orders') go('orders'); else rOrders();
 });
 
-/* ---------- API: заглушка под будущий бэкенд ----------
-   Сейчас каждый метод имитирует ответ сервера с задержкой. Когда появится бэкенд,
-   достаточно заменить тело fake(...) на fetch к API Gateway, интерфейс останется тем же.
-   Планируемые эндпоинты (проверка кода и паролей на стороне Keycloak / сервиса аккаунтов):
-   PATCH  /api/account/profile             {first,last,phone,birth}            -> профиль
-   POST   /api/account/password/change     {currentPassword,newPassword}       -> {challengeId, sentTo}
-   POST   /api/account/password/confirm    {challengeId, code}                 -> 204
-   POST   /api/auth/password/forgot        {email}                             -> {challengeId, sentTo}
-   POST   /api/auth/password/verify        {challengeId, code}                 -> {resetToken}
-   POST   /api/auth/password/reset         {resetToken, newPassword}           -> 204
-   POST   /api/account/email/change        {newEmail, password}                -> {challengeId, sentTo}
-   POST   /api/account/email/confirm       {challengeId, code}                 -> {email}
-   POST   /api/auth/code/resend            {challengeId}                       -> {sentTo, retryAfter}
-   GET/POST/PATCH/DELETE /api/account/addresses[/{id}]                         -> адреса
-   POST   /api/auth/login                  {email, password, remember}         -> {accessToken, refreshToken}
-   POST   /api/auth/register               {name, phone, email, password}      -> {challengeId, sentTo}  (аккаунт ещё не создан)
-   POST   /api/auth/register/confirm       {challengeId, code}                 -> {accessToken}          (аккаунт создаётся здесь)
-   POST   /api/auth/logout                                                     -> 204
-   Коды: 6 цифр, живут 10 минут, повторная отправка не чаще раза в 60 секунд. */
+/* ---------- API: настоящий бэкенд через шлюз (/api/...) ---------- */
 const mask = e => { const [u, d] = e.split('@'); return (u.length > 2 ? u[0] + '•'.repeat(Math.min(u.length - 2, 6)) + u.slice(-1) : u) + '@' + d; };
-const fake = (ok, ms = 700) => new Promise((res, rej) => setTimeout(() => ok instanceof Error ? rej(ok) : res(ok), ms));
-const challenge = to => ({challengeId: 'ch_' + Math.random().toString(36).slice(2, 10), sentTo: to, retryAfter: 60});
-const codeCheck = code => /^\d{6}$/.test(code) && code !== '000000' ? fake({}) : fake(new Error('Неверный или просроченный код'));
-// --- Backend switch -------------------------------------------------------
-// false: the site works without a backend (demo data, statuses are simulated).
-// true: real API through the gateway (/api/...), live statuses over SSE.
-const API_LIVE = false;
-const AUTH = {token: null}; // access JWT from Account (POST /api/account/login), kept in memory only
+const AUTH = {token: null, role: ''};
+let BOOTED = false;
+
+class ApiError extends Error {
+  constructor(status, code, message, data) { super(message); this.status = status; this.code = code; this.data = data; }
+}
+// What the services answer in English (Order) or by code is shown in Russian.
+const ERR_RU = {
+  bad_promo: 'Такого промокода нет или он истёк', no_flowers: 'Добавьте хотя бы один цветок',
+  too_many_flowers: `В одном букете максимум ${MAX_FL} цветок`, wrap_size_mismatch: 'Размер упаковки не подходит к числу цветов',
+  slot_too_soon: 'Это время уже недоступно, выберите слот позже', bad_slot: 'Выберите время доставки',
+  bad_date: 'Выберите дату доставки: от сегодняшней до недели вперёд', date_too_far: 'Доставка возможна не дальше чем на неделю вперёд',
+  bad_address: 'Укажите адрес доставки', bad_phone: 'Проверьте телефон получателя', bad_recipient: 'Укажите имя получателя',
+  card_too_long: 'Текст открытки: не больше 200 символов', bad_qty: 'Проверьте количество', bad_item: 'Такого товара больше нет, обновите страницу',
+  item_rejected: 'Каталог не принял часть состава, обновите страницу', duplicate_item: 'Один товар указан дважды',
+  out_of_stock: 'Не хватило цветов в наличии', payment_failed: 'Оплата отклонена. Попробуйте ещё раз',
+  payment_unavailable: 'Платёжный сервис временно недоступен, заказ отменён. Попробуйте позже',
+  catalog_unavailable: 'Каталог временно недоступен, заказ отменён. Попробуйте позже',
+  cancel_not_allowed: 'Этот заказ уже нельзя отменить', advance_not_allowed: 'Этот заказ нельзя перевести дальше',
+  not_found: 'Не найдено', order_cancelled: 'Заказ отменён', idempotency_key_required: 'Не удалось оформить заказ, обновите страницу'};
+const STATUS_ERR = {0: 'Нет связи с сервером. Проверьте интернет и попробуйте ещё раз', 401: 'Войдите в аккаунт', 403: 'Для этого действия нет прав',
+  429: 'Слишком много запросов. Подождите немного и попробуйте снова', 502: 'Сервис временно недоступен, попробуйте позже',
+  503: 'Сервис временно недоступен, попробуйте позже', 504: 'Сервис долго не отвечает, попробуйте позже'};
+const errText = e => ERR_RU[e.code] || (/[а-яё]/i.test(e.message || '') ? e.message : STATUS_ERR[e.status] || 'Что-то пошло не так. Попробуйте ещё раз');
+
+async function http(method, path, body, headers = {}) {
+  const h = {Accept: 'application/json', ...headers};
+  if (body !== undefined) h['Content-Type'] = 'application/json';
+  if (AUTH.token) h.Authorization = 'Bearer ' + AUTH.token;
+  let res;
+  try { res = await fetch('/api' + path, {method, headers: h, body: body === undefined ? undefined : JSON.stringify(body)}); }
+  catch { throw new ApiError(0, 'network', STATUS_ERR[0]); }
+  const text = await res.text(); let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { /* not JSON (a gateway page) */ }
+  if (!res.ok) {
+    if (res.status === 401 && AUTH.token) expired();
+    throw new ApiError(res.status, data?.error?.code || '', data?.error?.message || res.statusText, data);
+  }
+  return data;
+}
+
+/* The token lives 1 hour (board, A2). It is kept in the browser: localStorage with "remember me", else sessionStorage. */
+const TOKEN_KEY = 'bloomy-token';
+const claims = t => { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch { return {}; } };
+function setSession(token, remember) {
+  AUTH.token = token; AUTH.role = claims(token).role || '';
+  (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, token);
+  (remember ? sessionStorage : localStorage).removeItem(TOKEN_KEY);
+}
+function clearSession() {
+  AUTH.token = null; AUTH.role = ''; sseStop();
+  localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
+  PROF = GUEST(); ADDR = []; ORDERS = []; sel = null;
+}
+function restoreSession() {
+  const t = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY); if (!t) return;
+  const c = claims(t);
+  if (!c.exp || c.exp * 1000 < Date.now() + 30e3) { localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); return; }
+  AUTH.token = t; AUTH.role = c.role || '';
+}
+function expired() {
+  if (!AUTH.token) return;
+  clearSession(); toast('Сессия истекла, войдите снова');
+  if (BOOTED) { RET = ['account', 'orders', 'florist', 'admin'].includes(current()) ? current() : null; go('login'); }
+}
+
+const normPhone = p => { const d = String(p).replace(/\D/g, ''); return d.length === 11 ? '+7' + d.slice(1) : d.length === 10 ? '+7' + d : String(p).trim(); };
+const uuid = () => crypto.randomUUID ? crypto.randomUUID() : ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
 
 const api = {
-  saveProfile: p => fake(p, 500),
-  changePassword: () => fake(challenge(PROF.email)),
-  confirmPassword: (id, code) => codeCheck(code),
-  forgotPassword: email => fake(challenge(email)),
-  verifyReset: (id, code) => codeCheck(code).then(() => ({resetToken: 'rt_' + id})),
-  resetPassword: () => fake({}),
-  changeEmail: email => email.toLowerCase() === PROF.email.toLowerCase() ? fake(new Error('Это ваша текущая почта')) : DB.accounts[email.toLowerCase()] ? fake(new Error('Эта почта уже занята другим аккаунтом')) : fake(challenge(email)),
-  confirmEmail: (id, code, email) => codeCheck(code).then(() => ({email})),
-  resend: (id, to) => fake({sentTo: to, retryAfter: 60}, 400),
-  login: (email, pass) => DB.accounts[email.toLowerCase()] ? fake({accessToken: 'demo'}) : fake(new Error('Неверная почта или пароль')),
-  register: d => DB.accounts[d.email.toLowerCase()] ? fake(new Error('Эта почта уже зарегистрирована. Войдите или восстановите пароль')) : fake({...challenge(d.email), pending: d}),
-  confirmRegister: (ch, code) => codeCheck(code).then(() => ({accessToken: 'demo'})),
+  register: async d => {
+    const go = () => http('POST', '/account/register', {name: d.name, phone: d.phone, email: d.email, password: d.password});
+    await go(); return {sentTo: d.email, retryAfter: 60, resend: go};
+  },
+  confirmRegister: (ch, code) => http('POST', '/account/register/confirm', {email: ch.sentTo, code}),
+  login: (email, password) => http('POST', '/account/login', {email, password}),
+  forgotPassword: async email => {
+    const go = () => http('POST', '/account/password/forgot', {email});
+    await go(); return {sentTo: email, retryAfter: 60, resend: go};
+  },
+  resetPassword: (email, code, new_password) => http('POST', '/account/password/reset', {email, code, new_password}),
+  changePassword: (old_password, new_password) => http('PUT', '/account/password', {old_password, new_password}),
+  changeEmail: async (new_email, password) => {
+    const go = () => http('POST', '/account/email/change', {new_email, password});
+    await go(); return {sentTo: new_email, retryAfter: 60, resend: go};
+  },
+  confirmEmail: code => http('POST', '/account/email/confirm', {code}),
+  saveProfile: p => http('PUT', '/account/me', {name: p.first, phone: p.phone ? normPhone(p.phone) : ''}),
 };
+
+/* ---------- data from the services ---------- */
+const defAddrKey = () => 'bloomy-defaddr-' + PROF.id;
+async function loadMe() {
+  const p = await http('GET', '/account/me');
+  PROF = {first: p.name, last: '', phone: p.phone || '', birth: '', email: p.email, role: p.role, id: p.id};
+  AUTH.role = p.role;
+  if (p.role === 'buyer') { await Promise.all([loadAddr(), loadOrders()]); sseStart(); }
+}
+async function loadAddr() {
+  const l = await http('GET', '/account/addresses');
+  ADDR = l.map(a => ({id: a.id, title: a.label || 'Адрес', addr: a.address_text, flat: '', entr: '', floor: '', note: a.comment || '', def: false}));
+  const d = ADDR.find(a => a.id === localStorage.getItem(defAddrKey())) || ADDR[0]; if (d) d.def = true;
+}
+async function loadOrders() {
+  const l = await http('GET', '/orders?limit=200');
+  // a cancelled order needs its history: from which status it was cancelled
+  ORDERS = await Promise.all(l.map(o => o.status === 'cancelled' ? http('GET', '/orders/' + o.id).then(mapOrder, () => mapOrder(o)) : mapOrder(o)));
+}
+async function refreshOrder(id) {
+  let d; try { d = await http('GET', '/orders/' + id); } catch { return; }
+  const n = mapOrder(d), i = ORDERS.findIndex(x => x.id === id);
+  if (i < 0) ORDERS.unshift(n);
+  else { if (ORDERS[i].status !== n.status) toast(`Заказ № ${n.num}: ${n.status.toLowerCase()}`); ORDERS[i] = n; }
+  const v = current(); if (v === 'orders') rOrders(); else if (v === 'done') rDone(); else render();
+}
+
+// Order codes (pkg/domain) -> names of the board (5b) shown to the buyer.
+const ST = {reserving: 'Ожидает оплаты', awaiting_payment: 'Ожидает оплаты', payment_timeout: 'Ожидает оплаты', paid: 'Принят', assembling: 'Собирается',
+  assembled: 'Собран', handed_over: 'Передан в доставку', delivered: 'Доставлен', picked_up: 'Выдан', cancelled: 'Отменён'};
+const REASON_RU = {buyer_cancelled: 'заказ отменён вами', out_of_stock: 'не хватило цветов в наличии', payment_failed: 'оплата отклонена',
+  payment_timeout: 'оплата не подтвердилась вовремя', payment_unavailable: 'платёжный сервис был недоступен', catalog_unavailable: 'каталог был недоступен', catalog_rejected: 'каталог не принял состав'};
+const SLOT_LABEL = Object.fromEntries(SLOT_CODES.map((c, i) => [c, SLOTS[i]]));
+
+function mapOrder(o) {
+  const by = t => o.items.filter(i => i.type === t), low = i => (i?.name || '').toLowerCase();
+  const adds = by('addon').filter(i => i.name !== 'Открытка');
+  const items = [by('flower').map(i => `${i.name} × ${i.qty}`).join(', '), `Упаковка ${low(by('wrapping')[0])}, лента ${low(by('ribbon')[0])}`];
+  if (adds.length) items.push('Дополнения: ' + adds.map(low).join(', '));
+  if (o.card_text) items.push(`Открытка: «${o.card_text}»`);
+  const wasPaid = !['reserving', 'awaiting_payment', 'payment_timeout'].includes(o.status) && !(o.status === 'cancelled' && o.refund_status === 'none');
+  const toCancel = [...(o.history || [])].reverse().find(h => h.to === 'cancelled');
+  const reason = o.status === 'cancelled' ? REASON_RU[o.cancel_reason] : '';
+  const refund = o.refund_status === 'pending' ? `Возврат ${rub(o.total / 100)} оформлен, деньги вернутся тем же способом оплаты.` : o.refund_status === 'refunded' ? `Деньги (${rub(o.total / 100)}) возвращены.` : '';
+  return {id: o.id, num: o.id.slice(0, 8).toUpperCase(), status: ST[o.status], raw: o.status, refund: o.refund_status,
+    type: o.fulfillment === 'delivery' ? 'courier' : 'pickup', date: dLong(new Date(o.delivery_date + 'T12:00:00')), slot: SLOT_LABEL[o.slot] || o.slot,
+    addr: o.address_text, rname: o.recipient_name, phone: o.recipient_phone, items, bouquet: o.items_total / 100, delivery: o.delivery_price / 100,
+    discount: o.discount / 100, live: !['delivered', 'picked_up', 'cancelled'].includes(o.status), img: 'bouquet', created: Date.parse(o.created_at),
+    paid: wasPaid, cancelAt: toCancel ? ST[toCancel.from] : undefined,
+    note: [reason && `Причина отмены: ${reason}.`, refund].filter(Boolean).join(' ')};
+}
+
+async function loadCatalog() {
+  let items;
+  try { items = await http('GET', '/catalog/items'); } catch (e) { toast(errText(e)); return; }
+  const code = i => i.attributes?.code || 'i' + i.id.slice(0, 8), of = t => items.filter(i => i.type === t);
+  const base = i => ({id: code(i), uid: i.id, name: i.name, price: i.price / 100, photo: i.photo_url || '', stock: Math.max(0, i.stock - i.reserved)});
+  FLOWERS = of('flower').map(i => ({...base(i), tags: i.attributes?.tags || []}));
+  WRAPS = of('wrapping').map(i => ({...base(i), col: i.attributes?.code === 'clear' ? 'linear-gradient(135deg,#F4F6F8,#E4E9EE 50%,#F7F8FA)' : i.attributes?.color || '#eee'}));
+  RIBS = of('ribbon').map(i => ({...base(i), n: i.name.toLowerCase(), c: i.attributes?.color || '#ccc'}));
+  ADDS = of('addon').map(base);
+  if (!WRAPS.some(w => w.id === S.wrap)) S.wrap = WRAPS[0]?.id || '';
+  S.rib = Math.min(S.rib, Math.max(0, RIBS.length - 1));
+  S.adds = S.adds.filter(id => ADDS.some(a => a.id === id));
+  for (const f of FLOWERS) if (S.q[f.id] > f.stock) S.q[f.id] = f.stock;
+  save(); if (BOOTED) render();
+}
+
+async function boot() {
+  restoreSession();
+  await Promise.allSettled([loadCatalog(), AUTH.token ? loadMe() : null]);
+  BOOTED = true;
+}
+
 const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 const RULES = [['8+ символов', p => p.length >= 8], ['Есть буква', p => /[a-zа-яё]/i.test(p)], ['Есть цифра', p => /\d/.test(p)], ['Без пробелов', p => p.length > 0 && !/\s/.test(p)]];
 const passOk = p => RULES.every(([, f]) => f(p));
 const rulesHtml = p => RULES.map(([t, f]) => `<li class="${f(p) ? 'ok' : ''}">${t}</li>`).join('');
 
 function rSide(v) {
+  const staff = isStaff();
   const act = ORDERS.filter(o => !fin(o)).length;
   for (const s of $$('.side')) s.innerHTML = `<div class="who"><div class="ava">${esc((PROF.first || 'Г')[0].toUpperCase())}</div><div><b>${esc([PROF.first, PROF.last].filter(Boolean).join(' ') || 'Гость')}</b><small>${esc(PROF.email)}</small></div></div>
-    ${[['account', 'Личные данные'], ['orders', 'Мои заказы'], ['addresses', 'Адреса'], ['security', 'Настройки и безопасность']].map(([k, t]) => `<button class="${v === k ? 'on' : ''}" data-go="${k}">${t}${k === 'orders' && act ? `<span class="cnt">${act}</span>` : ''}</button>`).join('')}
+    ${[['account', 'Личные данные'], ['orders', 'Мои заказы'], ['addresses', 'Адреса'], ['security', 'Настройки и безопасность']].filter(([k]) => !staff || k === 'account' || k === 'security').map(([k, t]) => `<button class="${v === k ? 'on' : ''}" data-go="${k}">${t}${k === 'orders' && act ? `<span class="cnt">${act}</span>` : ''}</button>`).join('')}
     <button class="out" data-logout>Выйти</button>`;
 }
 function rAccount() {
@@ -1000,9 +1195,11 @@ $('#profForm').addEventListener('submit', async e => {
   for (const [k, b] of Object.entries(bad)) $('#' + k).classList.toggle('err', !!b);
   if (Object.values(bad).some(Boolean)) return;
   const b = $('#profSave'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Сохраняем…';
-  await api.saveProfile({first: v('first'), last: v('last'), phone: v('phone'), birth: v('birth')});
-  Object.assign(PROF, {first: v('first'), last: v('last'), phone: v('phone'), birth: v('birth')}); save();
-  b.textContent = 'Сохранить изменения'; render(); toast('Данные сохранены');
+  try {
+    await api.saveProfile({first: v('first'), phone: v('phone')});
+    Object.assign(PROF, {first: v('first'), phone: v('phone') ? normPhone(v('phone')) : ''});
+    b.textContent = 'Сохранить изменения'; render(); toast('Данные сохранены');
+  } catch (err) { b.textContent = 'Сохранить изменения'; b.disabled = false; toast(errText(err)); }
 });
 
 function rAddr() {
@@ -1040,8 +1237,8 @@ function codeStep({title, step, of, ch, onOk, back}) {
   let left = ch.retryAfter; const rs = $('#resend');
   const tick = () => { rs.disabled = left > 0; rs.textContent = left > 0 ? `Отправить снова через ${left} с` : 'Отправить код снова'; left--; };
   clearInterval(timer); tick(); timer = setInterval(() => { if (left >= 0) tick(); else clearInterval(timer); }, 1000);
-  rs.addEventListener('click', async () => { busy(rs, 'Отправляем…'); const r = await api.resend(ch.challengeId, ch.sentTo); idle(rs); left = r.retryAfter; tick(); clearInterval(timer); timer = setInterval(() => { if (left >= 0) tick(); else clearInterval(timer); }, 1000); toast('Новый код отправлен'); });
-  ok.addEventListener('click', async () => { busy(ok, 'Проверяем…'); try { await onOk(val()); } catch (err) { idle(ok); $('#code').classList.add('bad'); $('#codeMsg').textContent = err.message; ins.forEach(i => i.value = ''); ins[0].focus(); ok.disabled = true; } });
+  rs.addEventListener('click', async () => { busy(rs, 'Отправляем…'); try { await ch.resend(); } catch (err) { idle(rs); toast(errText(err)); return; } idle(rs); left = ch.retryAfter; tick(); clearInterval(timer); timer = setInterval(() => { if (left >= 0) tick(); else clearInterval(timer); }, 1000); toast('Новый код отправлен'); });
+  ok.addEventListener('click', async () => { busy(ok, 'Проверяем…'); try { await onOk(val()); } catch (err) { idle(ok); $('#code').classList.add('bad'); $('#codeMsg').textContent = errText(err); ins.forEach(i => i.value = ''); ins[0].focus(); ok.disabled = true; } });
   if (back) $('#codeBack').addEventListener('click', back);
 }
 const doneStep = (title, text) => { clearInterval(timer); dlg(`<div class="num" style="width:56px;height:56px;font-size:24px">✓</div><h2 id="dlgT" style="font-size:44px">${title}</h2><p class="muted" style="margin:0">${text}</p><button class="btn wide" id="dlgDone">Готово</button>`); $('#dlgDone').addEventListener('click', closeDlg); };
@@ -1062,9 +1259,9 @@ $('#passForm').addEventListener('submit', async e => {
   $('#fNew .em').textContent = nw && nw === cur ? 'Новый пароль совпадает с текущим' : 'Пароль не подходит под требования';
   for (const [k, b] of Object.entries(bad)) $('#' + k).classList.toggle('err', b);
   if (Object.values(bad).some(Boolean)) return;
-  const b = $('#passBtn'); busy(b, 'Отправляем код…');
-  const ch = await api.changePassword(cur, nw); idle(b);
-  codeStep({title: 'Подтвердите смену пароля', step: 1, of: 1, ch, onOk: async code => { await api.confirmPassword(ch.challengeId, code); $('#passForm').reset(); rSec(); doneStep('Пароль изменён', 'Используйте новый пароль при следующем входе. На других устройствах потребуется войти заново.'); }});
+  const b = $('#passBtn'); busy(b, 'Меняем пароль…'); $('#fCur .em').textContent = 'Введите текущий пароль';
+  try { await api.changePassword(cur, nw); idle(b); $('#passForm').reset(); rSec(); doneStep('Пароль изменён', 'Используйте новый пароль при следующем входе.'); }
+  catch (err) { idle(b); $('#fCur .em').textContent = errText(err); $('#fCur').classList.add('err'); }
 });
 
 /* восстановление: почта → код → новый пароль */
@@ -1075,11 +1272,12 @@ function forgot(email) {
     <button class="btn wide" id="fgGo">Получить код</button>`);
   $('#fgGo').addEventListener('click', async e => {
     const m = $('#fgMail').value.trim(); if (!emailOk(m)) { $('#fgM').classList.add('err'); return; }
-    busy(e.currentTarget, 'Отправляем…'); const ch = await api.forgotPassword(m);
-    codeStep({title: 'Введите код', step: 2, of: 3, ch, back: () => forgot(m), onOk: async code => { const {resetToken} = await api.verifyReset(ch.challengeId, code); newPass(resetToken); }});
+    const b = e.currentTarget; busy(b, 'Отправляем…');
+    let ch; try { ch = await api.forgotPassword(m); } catch (err) { idle(b); toast(errText(err)); return; }
+    codeStep({title: 'Введите код', step: 2, of: 3, ch, back: () => forgot(m), onOk: async code => newPass(m, code)});
   });
 }
-function newPass(token) {
+function newPass(email, code) {
   clearInterval(timer);
   dlg(`${steps3(3, 3)}<h2 id="dlgT" style="font-size:44px">Новый пароль</h2><p class="muted" style="margin:0">Придумайте пароль, которого вы ещё не использовали</p>
     <label class="fld" id="npA" style="margin:0"><span>Новый пароль</span><div class="inp"><input id="npNew" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="npNew">Показать</button></div><small class="em">Пароль не подходит под требования</small></label>
@@ -1088,8 +1286,9 @@ function newPass(token) {
   $('#npNew').addEventListener('input', e => { $('#npRules').innerHTML = rulesHtml(e.target.value); $('#npA').classList.remove('err'); });
   $('#npGo').addEventListener('click', async e => {
     const a = $('#npNew').value, b = $('#npRep').value; $('#npA').classList.toggle('err', !passOk(a)); $('#npB').classList.toggle('err', a !== b);
-    if (!passOk(a) || a !== b) return; busy(e.currentTarget, 'Сохраняем…'); await api.resetPassword(token, a);
-    doneStep('Пароль обновлён', 'Теперь можно войти с новым паролем. Все прошлые сеансы завершены.');
+    if (!passOk(a) || a !== b) return; const btn = e.currentTarget; busy(btn, 'Сохраняем…');
+    try { await api.resetPassword(email, code, a); } catch (err) { toast(errText(err)); forgot(email); return; }
+    doneStep('Пароль обновлён', 'Теперь можно войти с новым паролем.');
   });
 }
 
@@ -1103,47 +1302,52 @@ function mailFlow(val = '') {
     const m = $('#emNew').value.trim(), p = $('#emPass').value; $('#emErr').textContent = 'Проверьте адрес почты';
     $('#emA').classList.toggle('err', !emailOk(m)); $('#emB').classList.toggle('err', !p); if (!emailOk(m) || !p) return;
     const b = e.currentTarget; busy(b, 'Отправляем…');
-    try { const ch = await api.changeEmail(m, p);
-      codeStep({title: 'Подтвердите новую почту', step: 2, of: 2, ch, back: () => mailFlow(m), onOk: async code => { const r = await api.confirmEmail(ch.challengeId, code, m); PROF.email = r.email; save(); render(); doneStep('Почта изменена', `Теперь коды и чеки будут приходить на ${esc(r.email)}.`); }});
-    } catch (err) { idle(b); $('#emErr').textContent = err.message; $('#emA').classList.add('err'); }
+    try { const ch = await api.changeEmail(m, p); idle(b);
+      codeStep({title: 'Подтвердите новую почту', step: 2, of: 2, ch, back: () => mailFlow(m), onOk: async code => { await api.confirmEmail(code); PROF.email = m; render(); doneStep('Почта изменена', `Теперь коды и чеки будут приходить на ${esc(m)}.`); }});
+    } catch (err) { idle(b); $('#emErr').textContent = errText(err); $('#emA').classList.add('err'); }
   });
 }
 
 /* адреса */
 function addrForm(a) {
-  const isNew = !a; a = a || {title: 'Дом', addr: '', flat: '', entr: '', floor: '', note: '', def: !ADDR.length};
+  const isNew = !a; a = a || {title: 'Дом', addr: '', note: '', def: !ADDR.length};
   dlg(`<h2 id="dlgT" style="font-size:44px">${isNew ? 'Новый адрес' : 'Изменить адрес'}</h2>
     <div class="fld" style="margin:0"><span>Название</span><div class="ttlchips" id="ttlChips">${['Дом', 'Работа', 'Родителям', 'Другое'].map(t => `<button type="button" class="chip ${a.title === t ? 'on' : ''}" data-t="${t}">${t}</button>`).join('')}</div>
       <div class="inp" style="margin-top:4px"><input id="adTitle" value="${esc(a.title)}" maxlength="30" aria-label="Своё название"></div></div>
-    <label class="fld" id="adA" style="margin:0"><span>Город, улица, дом</span><div class="inp"><input id="adAddr" value="${esc(a.addr)}" autocomplete="street-address" placeholder="г. Санкт-Петербург, ул. Лесная, д. 10"></div><small class="em">Укажите адрес полностью</small></label>
-    <div class="two" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">${[['adFlat', 'Квартира', a.flat], ['adEntr', 'Подъезд', a.entr], ['adFloor', 'Этаж', a.floor]].map(([id, l, v]) => `<label class="fld" style="margin:0"><span>${l}</span><div class="inp"><input id="${id}" value="${esc(v)}" inputmode="numeric"></div></label>`).join('')}</div>
+    <label class="fld" id="adA" style="margin:0"><span>Адрес: город, улица, дом, квартира</span><div class="inp"><input id="adAddr" value="${esc(a.addr)}" autocomplete="street-address" placeholder="г. Санкт-Петербург, ул. Лесная, д. 10, кв. 25"></div><small class="em">Укажите адрес полностью</small></label>
     <label class="fld" style="margin:0"><span>Комментарий для курьера</span><div class="inp"><input id="adNote" value="${esc(a.note)}" placeholder="Домофон, ориентиры"></div></label>
     <label class="chk"><input type="checkbox" id="adDef" ${a.def ? 'checked' : ''}> Сделать основным адресом</label>
     <button class="btn wide" id="adSave">${isNew ? 'Добавить адрес' : 'Сохранить'}</button>`);
   $('#ttlChips').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; $('#adTitle').value = b.dataset.t; $$('#ttlChips .chip').forEach(c => c.classList.toggle('on', c === b)); });
-  $('#adSave').addEventListener('click', () => {
+  $('#adSave').addEventListener('click', async e => {
     const g = id => $('#' + id).value.trim(); if (g('adAddr').length < 8) { $('#adA').classList.add('err'); return; }
-    const rec = {id: isNew ? 'a' + Date.now() : a.id, title: g('adTitle') || 'Адрес', addr: g('adAddr'), flat: g('adFlat'), entr: g('adEntr'), floor: g('adFloor'), note: g('adNote'), def: $('#adDef').checked || ADDR.length === 0};
-    if (rec.def) ADDR.forEach(x => x.def = false);
-    if (isNew) ADDR.push(rec); else ADDR[ADDR.findIndex(x => x.id === a.id)] = rec;
-    if (!ADDR.some(x => x.def)) ADDR[0].def = true;
-    save(); closeDlg(); render(); toast(isNew ? 'Адрес добавлен' : 'Адрес сохранён');
+    const body = {label: g('adTitle') || 'Адрес', address_text: g('adAddr'), recipient_name: PROF.first, recipient_phone: PROF.phone, comment: g('adNote')};
+    const b = e.currentTarget; busy(b, 'Сохраняем…');
+    try {
+      const r = isNew ? await http('POST', '/account/addresses', body) : await http('PUT', '/account/addresses/' + a.id, body);
+      if ($('#adDef').checked || !ADDR.length) localStorage.setItem(defAddrKey(), r.id);
+      await loadAddr(); closeDlg(); render(); toast(isNew ? 'Адрес добавлен' : 'Адрес сохранён');
+    } catch (err) { idle(b); toast(errText(err)); }
   });
 }
 function delAddr(id) {
   const a = ADDR.find(x => x.id === id);
   dlg(`<h2 id="dlgT" style="font-size:44px">Удалить адрес?</h2><p class="muted" style="margin:0">«${esc(a.title)}»: ${esc(fullAddr(a))}</p><div class="mbtns"><button class="btn out" id="daYes">Удалить</button><button class="btn" id="daNo">Оставить</button></div>`);
   $('#daNo').addEventListener('click', closeDlg);
-  $('#daYes').addEventListener('click', () => { ADDR = ADDR.filter(x => x.id !== id); if (ADDR.length && !ADDR.some(x => x.def)) ADDR[0].def = true; if (S.addr === fullAddr(a)) S.addr = ''; save(); closeDlg(); render(); toast('Адрес удалён'); });
+  $('#daYes').addEventListener('click', async () => {
+    try { await http('DELETE', '/account/addresses/' + id); } catch (err) { toast(errText(err)); return; }
+    if (S.addr === fullAddr(a)) S.addr = '';
+    await loadAddr(); save(); closeDlg(); render(); toast('Адрес удалён');
+  });
 }
 function askLogout() {
-  dlg(`<h2 id="dlgT" style="font-size:44px">Выйти из аккаунта?</h2><p class="muted" style="margin:0">Собранный букет и адреса сохранятся на этом устройстве</p><div class="mbtns"><button class="btn out" id="loYes">Выйти</button><button class="btn" id="loNo">Остаться</button></div>`);
+  dlg(`<h2 id="dlgT" style="font-size:44px">Выйти из аккаунта?</h2><p class="muted" style="margin:0">Собранный букет сохранится на этом устройстве</p><div class="mbtns"><button class="btn out" id="loYes">Выйти</button><button class="btn" id="loNo">Остаться</button></div>`);
   $('#loNo').addEventListener('click', closeDlg);
-  $('#loYes').addEventListener('click', () => { closeDlg(); AUTH.token = null; DB.cur = null; bind(); save(); go('home'); toast('Вы вышли из аккаунта'); });
+  $('#loYes').addEventListener('click', () => { closeDlg(); clearSession(); go('home'); toast('Вы вышли из аккаунта'); });
 }
 
 /* ---------- вход ---------- */
-function afterAuth(msg) { const r = RET && RET !== 'login' && RET !== 'register' ? RET : 'account'; RET = null; save(); toast(msg); go(r); }
+function afterAuth(msg) { const r = RET && RET !== 'login' && RET !== 'register' ? RET : isStaff() ? AUTH.role : 'account'; RET = null; save(); toast(msg); go(r); }
 $('#lgMail').addEventListener('input', () => { $('#lgM').classList.remove('err'); $('#loginErr').classList.remove('on'); });
 $('#lgPass').addEventListener('input', () => { $('#lgP').classList.remove('err'); $('#loginErr').classList.remove('on'); });
 $('#lgForgot').addEventListener('click', () => forgot($('#lgMail').value.trim()));
@@ -1152,8 +1356,8 @@ $('#loginForm').addEventListener('submit', async e => {
   const m = $('#lgMail').value.trim().toLowerCase(), p = $('#lgPass').value;
   $('#lgM').classList.toggle('err', !emailOk(m)); $('#lgP').classList.toggle('err', !p); if (!emailOk(m) || !p) return;
   const b = $('#lgBtn'); busy(b, 'Входим…');
-  try { const r = await api.login(m, p, $('#lgRem').checked); AUTH.token = r.accessToken; idle(b); DB.cur = m; DB.remember = $('#lgRem').checked; bind(); $('#loginForm').reset(); afterAuth(`Здравствуйте, ${PROF.first || 'рады вас видеть'}!`); }
-  catch (err) { idle(b); const a = $('#loginErr'); a.innerHTML = `${esc(err.message)}. <button type="button" class="link" data-go="register" style="padding:0;color:inherit;text-decoration:underline">Зарегистрироваться?</button>`; a.classList.add('on'); }
+  try { const r = await api.login(m, p); setSession(r.token, $('#lgRem').checked); await loadMe(); idle(b); $('#loginForm').reset(); afterAuth(`Здравствуйте, ${PROF.first || 'рады вас видеть'}!`); }
+  catch (err) { idle(b); const a = $('#loginErr'); a.innerHTML = err.status === 401 ? `Неверная почта или пароль. <button type="button" class="link" data-go="register" style="padding:0;color:inherit;text-decoration:underline">Зарегистрироваться?</button>` : esc(errText(err)); a.classList.add('on'); }
 });
 
 /* ---------- регистрация: данные → код на почту → аккаунт создан ---------- */
@@ -1169,40 +1373,37 @@ $('#regForm').addEventListener('submit', async e => {
   if (Object.values(bad).some(Boolean) || !agree) return;
   const b = $('#rgBtn'); busy(b, 'Отправляем код…');
   try {
-    const ch = await api.register(d); idle(b);
+    const ch = await api.register({...d, phone: normPhone(d.phone)}); idle(b);
     codeStep({title: 'Подтвердите почту', step: 1, of: 1, ch, onOk: async code => {
-      const r = await api.confirmRegister(ch, code); AUTH.token = r.accessToken;
-      DB.accounts[d.email] = {P:{first:d.name, last:'', phone:d.phone, birth:'', email:d.email}, A:[], O:[]};
-      DB.cur = d.email; DB.remember = true; bind(); clearInterval(timer); $('#dlg').classList.remove('on'); $('#regForm').reset();
+      const r = await api.confirmRegister(ch, code); setSession(r.token, true); await loadMe();
+      clearInterval(timer); $('#dlg').classList.remove('on'); $('#regForm').reset();
       afterAuth(`Аккаунт создан. Добро пожаловать, ${d.name}!`);
     }});
-  } catch (err) { idle(b); $('#regErr').textContent = err.message; $('#regErr').classList.add('on'); }
+  } catch (err) { idle(b); $('#regErr').textContent = errText(err); $('#regErr').classList.add('on'); }
 });
 
 const howEl = $('#how');
 howEl.innerHTML = [['Цветы', 'Выберите сорта и количество'], ['Упаковка', 'Бумага и цвет ленты'], ['Дополнения', 'Открытка, шары, мишка и другое'], ['Доставка', 'Адрес, дата и удобное время'], ['Оформление', 'Промокод и оплата по СБП']].map(([a, b], i) => `<div class="card"><div class="num">${i + 1}</div><b>${a}</b><span>${b}</span></div>`).join('');
 
-// --- Live order statuses -------------------------------------------------
-// Order codes (pkg/domain) -> what the buyer sees.
-const STATUS_RU = {reserving: 'Оформлен', awaiting_payment: 'Оформлен', payment_timeout: 'Оформлен', paid: 'Оплачен',
-  assembling: 'Собирается', assembled: 'Собран', handed_over: 'В пути', delivered: 'Доставлен', picked_up: 'Выдан', cancelled: 'Отменён'};
-
-function applyStatus(o, status) {
-  if (!o || o.status === status) return;
-  o.status = status; if (fin(o)) o.live = false; save();
-  toast(`Заказ № ${o.num}: ${status.toLowerCase()}`);
-  const v = current(); if (v === 'orders') rOrders(); else if (v === 'done') rDone(); else render();
-}
-
+// --- Live order statuses (Order -> SSE) -----------------------------------
 // SSE over fetch, not EventSource: EventSource cannot send the Authorization
 // header, and a token in the URL would end up in the gateway logs (lectures 6, 7).
 // Reconnects by itself; after every (re)connect it re-reads the order list, so
 // no status is lost while the stream was down. 401 means the 1-hour token expired.
-async function listenStatuses(onEvent, onConnect, onExpired) {
+let sseGen = 0, sseCtl = null;
+function sseStop() { sseGen++; sseCtl?.abort(); sseCtl = null; }
+function sseStart() {
+  sseStop(); const gen = sseGen; sseCtl = new AbortController();
+  listenStatuses(gen, sseCtl.signal, p => refreshOrder(p.order_id), async () => {
+    try { await loadOrders(); } catch { /* the list stays as it was */ }
+    if (BOOTED) { const v = current(); if (v === 'orders') rOrders(); else render(); }
+  }, expired);
+}
+async function listenStatuses(gen, signal, onEvent, onConnect, onExpired) {
   for (;;) {
-    if (!AUTH.token) return;
+    if (gen !== sseGen || !AUTH.token) return;
     try {
-      const res = await fetch('/api/orders/stream', {headers: {Authorization: `Bearer ${AUTH.token}`, Accept: 'text/event-stream'}});
+      const res = await fetch('/api/orders/stream', {headers: {Authorization: `Bearer ${AUTH.token}`, Accept: 'text/event-stream'}, signal});
       if (res.status === 401) { onExpired(); return; }
       if (res.ok && res.body) {
         await onConnect();
@@ -1220,30 +1421,143 @@ async function listenStatuses(onEvent, onConnect, onExpired) {
           }
         }
       }
-    } catch { /* network error: reconnect below */ }
+    } catch { /* network error or stopped: reconnect below */ }
+    if (gen !== sseGen) return;
     await new Promise(r => setTimeout(r, 3000));
   }
 }
 
-if (API_LIVE) {
-  // started after login; reloadOrders = GET /api/orders, wired when the API is connected
-  window.startStatusStream = () => listenStatuses(
-    p => applyStatus(ORDERS.find(o => o.id === p.order_id), STATUS_RU[p.status] || p.status),
-    async () => { /* await reloadOrders(); */ },
-    () => { AUTH.token = null; toast('Сессия истекла, войдите снова'); go('login'); });
-} else {
-  // demo without a backend: statuses move on their own every 7 s
-  setInterval(() => {
-    for (const o of ORDERS) {
-      if (!o.live || fin(o)) continue;
-      const list = steps(o), k = list.indexOf(o.status);
-      if (k < list.length - 1 && Math.random() < 0.5) { applyStatus(o, list[k + 1]); break; }
-    }
-  }, 7000);
+/* ---------- панель флориста: заказы и остатки ---------- */
+const TYPE_RU = {flower: 'Цветы', wrapping: 'Упаковка', ribbon: 'Ленты', addon: 'Дополнения'};
+const FL = {tab: 'orders', status: '', orders: [], items: []};
+const FL_ST = [['', 'Все'], ['paid', 'Принят'], ['assembling', 'Собирается'], ['assembled', 'Собран'], ['handed_over', 'Передан в доставку'], ['delivered', 'Доставлен'], ['picked_up', 'Выдан'], ['cancelled', 'Отменён']];
+const nextLabel = o => o.raw === 'assembled' ? (o.type === 'courier' ? 'Передан в доставку' : 'Выдан') : ({paid: 'Собирается', assembling: 'Собран', handed_over: 'Доставлен'})[o.raw];
+const tabsHtml = (list, cur, attr) => list.map(([k, t]) => `<button class="${cur === k ? 'on' : ''}" data-${attr}="${k}">${t}</button>`).join('');
+
+async function rFlorist(silent) {
+  $('#flTabs').innerHTML = tabsHtml([['orders', 'Заказы'], ['stock', 'Остатки']], FL.tab, 'fltab');
+  try {
+    if (FL.tab === 'orders') FL.orders = (await http('GET', '/orders?limit=200' + (FL.status ? '&status=' + FL.status : ''))).map(mapOrder);
+    else FL.items = await http('GET', '/catalog/items');
+  } catch (e) { if (!silent) toast(errText(e)); }
+  if (current() !== 'florist') return;
+  $('#flBody').innerHTML = FL.tab === 'orders' ? flOrdersHtml() : flStockHtml();
+}
+function flOrdersHtml() {
+  const chips = `<div class="flrow">${FL_ST.map(([k, t]) => `<button class="chip ${FL.status === k ? 'on' : ''}" data-flst="${k}">${t}</button>`).join('')}</div>`;
+  if (!FL.orders.length) return chips + '<div class="card noo">Заказов с таким статусом нет</div>';
+  return chips + `<div class="pgrid">${FL.orders.map(o => `<div class="card pc"><div class="h"><b>№ ${o.num}</b><span class="badge st-${BADGE[o.status]}">${o.status}</span></div>
+    <small class="muted">${new Date(o.created).toLocaleString('ru-RU', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'})}</small>
+    ${o.items.map(i => `<p>${esc(i)}</p>`).join('')}
+    <p><b>${o.type === 'courier' ? 'Доставка' : 'Самовывоз'}:</b> ${o.date}, ${o.slot}${o.type === 'courier' ? ' · ' + esc(o.addr) : ''}</p>
+    <p>Получатель: ${esc(o.rname)}, ${esc(o.phone)}</p>
+    <div class="ln"><span>Итого</span><b>${rub(total(o))}</b></div>
+    ${nextLabel(o) ? `<button class="btn" data-advance="${o.id}">Следующий статус: ${nextLabel(o).toLowerCase()} <span aria-hidden="true">›</span></button>` : ''}</div>`).join('')}</div>`;
+}
+function flStockHtml() {
+  return ['flower', 'wrapping', 'ribbon', 'addon'].map(t => { const l = FL.items.filter(i => i.type === t); return l.length ? `<h3 style="margin:24px 0 10px">${TYPE_RU[t]}</h3>
+    <div class="card pwrap"><table class="tbl"><tr><th>Товар</th><th>В резерве</th><th>Остаток</th><th></th></tr>${l.map(i => `<tr><td>${esc(i.name)}</td><td>${i.reserved}</td>
+    <td><input type="number" min="0" value="${i.stock}" id="st_${i.id}" aria-label="Остаток: ${esc(i.name)}"></td><td><button class="btn sm out" data-stock-save="${i.id}">Сохранить</button></td></tr>`).join('')}</table></div>` : ''; }).join('');
 }
 
-window.addEventListener('hashchange', show);
-show();
+/* ---------- панель админа: товары, фото и флаги оплаты ---------- */
+const AD = {tab: 'items', items: [], flags: null};
+async function rAdmin() {
+  $('#adTabs').innerHTML = tabsHtml([['items', 'Товары'], ['pay', 'Оплата (для демо)']], AD.tab, 'adtab');
+  try {
+    if (AD.tab === 'items') AD.items = await http('GET', '/catalog/admin/items'); else AD.flags = await http('GET', '/payment/flags');
+  } catch (e) { toast(errText(e)); }
+  if (current() !== 'admin') return;
+  $('#adBody').innerHTML = AD.tab === 'items' ? adItemsHtml() : adPayHtml();
+}
+function adItemsHtml() {
+  return `<div class="row" style="margin-bottom:16px"><button class="btn" data-ad-new>+ Добавить товар</button><span class="muted" style="font-size:14px">Остаток задаёт флорист, фото загружается в WebP до 1 МБ</span></div>
+    <div class="card pwrap"><table class="tbl"><tr><th></th><th>Товар</th><th>Тип</th><th>Цена</th><th>Остаток</th><th>Статус</th><th></th></tr>${AD.items.map(i => `<tr>
+    <td>${i.photo_url ? `<img src="${esc(i.photo_url)}" alt="">` : '<span class="muted">нет</span>'}</td><td><b>${esc(i.name)}</b><br><small class="muted">${esc(i.description || '')}</small></td>
+    <td>${TYPE_RU[i.type]}</td><td>${rub(i.price / 100)}</td><td>${i.stock}${i.reserved ? ` <small class="muted">(резерв ${i.reserved})</small>` : ''}</td>
+    <td><span class="badge st-${i.is_active ? 'green' : 'gray'}">${i.is_active ? 'на витрине' : 'снят'}</span></td>
+    <td class="acts"><button class="link" data-ad-edit="${i.id}">Изменить</button><button class="link" data-ad-photo="${i.id}">Фото</button><button class="link" data-ad-toggle="${i.id}">${i.is_active ? 'Снять' : 'Вернуть'}</button></td></tr>`).join('')}</table></div>`;
+}
+function adPayHtml() {
+  const f = AD.flags || {};
+  return `<div class="card" style="max-width:640px;display:flex;flex-direction:column;gap:18px"><p class="lead" style="margin:0">Флаги для показа на защите: влияют на оплату новых заказов.</p>
+    <label class="chk"><input type="checkbox" data-flag="payment_fail" ${f.payment_fail ? 'checked' : ''}> <span><b>Оплата отклоняется</b><br><small class="muted">payment_fail: заказ отменяется, покупатель видит отказ</small></span></label>
+    <label class="chk"><input type="checkbox" data-flag="payment_slow" ${f.payment_slow ? 'checked' : ''}> <span><b>Оплата зависает</b><br><small class="muted">payment_slow: платёж остаётся в ожидании, через 5 минут заказ отменяется</small></span></label></div>`;
+}
+function itemForm(it) {
+  const isNew = !it; it = it || {type: 'flower', name: '', description: '', price: 0, attributes: {}};
+  const at = it.attributes || {};
+  dlg(`<h2 id="dlgT" style="font-size:44px">${isNew ? 'Новый товар' : 'Изменить товар'}</h2>
+    <label class="fld" style="margin:0"><span>Тип</span><div class="inp"><select id="itType">${Object.entries(TYPE_RU).map(([k, v]) => `<option value="${k}" ${it.type === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div></label>
+    <label class="fld" style="margin:0"><span>Название</span><div class="inp"><input id="itName" value="${esc(it.name)}" maxlength="80"></div></label>
+    <label class="fld" style="margin:0"><span>Описание</span><div class="inp"><input id="itDesc" value="${esc(it.description || '')}"></div></label>
+    <label class="fld" style="margin:0"><span>Цена, ₽</span><div class="inp"><input id="itPrice" type="number" min="0" step="1" value="${it.price / 100}"></div></label>
+    <label class="fld" style="margin:0"><span>Теги через запятую (для цветов) или цвет #RRGGBB (для упаковки и лент)</span><div class="inp"><input id="itAttr" value="${esc(at.tags ? at.tags.join(', ') : at.color || '')}"></div></label>
+    <div class="msg bad" id="itErr" role="alert"></div><button class="btn wide" id="itSave">${isNew ? 'Добавить' : 'Сохранить'}</button>`);
+  $('#itSave').addEventListener('click', async e => {
+    const g = id => $('#' + id).value.trim(), type = g('itType'), raw = g('itAttr');
+    const attributes = {...at}; delete attributes.tags; delete attributes.color;
+    if (type === 'flower' && raw) attributes.tags = raw.split(',').map(x => x.trim()).filter(Boolean);
+    if ((type === 'wrapping' || type === 'ribbon') && raw) attributes.color = raw;
+    const price = Math.round(parseFloat(g('itPrice')) * 100);
+    if (!g('itName') || !(price >= 0)) { $('#itErr').textContent = 'Укажите название и цену'; return; }
+    const b = e.currentTarget; busy(b, 'Сохраняем…');
+    try {
+      const body = {type, name: g('itName'), description: g('itDesc'), price, attributes};
+      if (isNew) await http('POST', '/catalog/items', body); else await http('PUT', '/catalog/items/' + it.id, body);
+      closeDlg(); toast(isNew ? 'Товар добавлен' : 'Товар сохранён'); rAdmin(); loadCatalog();
+    } catch (err) { idle(b); $('#itErr').textContent = errText(err); }
+  });
+}
+function photoForm(it) {
+  dlg(`<h2 id="dlgT" style="font-size:44px">Фото: ${esc(it.name)}</h2><p class="muted" style="margin:0">Только WebP, до 1 МБ, не больше 2000×2000 пикселей</p>
+    <input type="file" id="phFile" accept="image/webp"><div class="msg bad" id="phErr" role="alert"></div><button class="btn wide" id="phGo">Загрузить</button>`);
+  $('#phGo').addEventListener('click', async e => {
+    const f = $('#phFile').files[0]; if (!f) { $('#phErr').textContent = 'Выберите файл'; return; }
+    if (f.type !== 'image/webp' || f.size > 1 << 20) { $('#phErr').textContent = 'Фото: только WebP до 1 МБ'; return; }
+    const b = e.currentTarget; busy(b, 'Загружаем…');
+    try {
+      // the browser puts the file straight into MinIO by a signed address (through the gateway /media), then Catalog checks and attaches it
+      const {upload_url, key} = await http('POST', `/catalog/items/${it.id}/photo-upload`, {content_type: 'image/webp', size: f.size});
+      const put = await fetch(upload_url, {method: 'PUT', headers: {'Content-Type': 'image/webp'}, body: f});
+      if (!put.ok) throw new ApiError(put.status, 'upload_failed', 'Не удалось загрузить файл. Попробуйте ещё раз');
+      await http('POST', `/catalog/items/${it.id}/photo-uploaded`, {key});
+      closeDlg(); toast('Фото загружено'); rAdmin(); loadCatalog();
+    } catch (err) { idle(b); $('#phErr').textContent = errText(err); }
+  });
+}
+
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  try {
+    if (d.fltab) { FL.tab = d.fltab; rFlorist(); }
+    else if (d.flst !== undefined) { FL.status = d.flst; rFlorist(); }
+    else if (d.advance) { busy(t, 'Меняем…'); try { await http('POST', `/orders/${d.advance}/advance`); } finally { await rFlorist(); } }
+    else if (d.stockSave) {
+      const n = Math.floor(+$('#st_' + d.stockSave).value);
+      if (!(n >= 0)) { toast('Остаток должен быть числом от нуля'); return; }
+      await http('PUT', `/catalog/items/${d.stockSave}/stock`, {stock: n}); toast('Остаток сохранён'); rFlorist();
+    }
+    else if (d.adtab) { AD.tab = d.adtab; rAdmin(); }
+    else if (d.adNew !== undefined) itemForm();
+    else if (d.adEdit) itemForm(AD.items.find(i => i.id === d.adEdit));
+    else if (d.adPhoto) photoForm(AD.items.find(i => i.id === d.adPhoto));
+    else if (d.adToggle) {
+      const i = AD.items.find(x => x.id === d.adToggle);
+      if (i.is_active) await http('DELETE', '/catalog/items/' + i.id); else await http('POST', `/catalog/items/${i.id}/restore`);
+      toast(i.is_active ? 'Товар снят с продажи' : 'Товар возвращён на витрину'); rAdmin(); loadCatalog();
+    }
+  } catch (err) { toast(errText(err)); if (d.advance) rFlorist(); }
+});
+document.addEventListener('change', async e => {
+  const f = e.target.closest('[data-flag]'); if (!f) return;
+  try { AD.flags = await http('PUT', '/payment/flags', {[f.dataset.flag]: f.checked}); toast('Флаг сохранён'); }
+  catch (err) { f.checked = !f.checked; toast(errText(err)); }
+});
+// the florist panel has no push channel (the stream is for buyers): look for new orders every few seconds
+setInterval(() => { if (current() === 'florist' && FL.tab === 'orders' && !document.hidden && !$('#dlg').classList.contains('on')) rFlorist(true); }, 8000);
+
+boot().then(() => { window.addEventListener('hashchange', show); show(); });
 }
 </script>
 </body>
