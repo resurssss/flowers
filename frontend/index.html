@@ -59,8 +59,8 @@ button{cursor:pointer}
     <button data-go="orders" data-nav="orders">Мои заказы<span class="cnt" id="ordCnt" hidden></span></button>
     <button data-go="florist" data-nav="florist" hidden>Заказы и склад</button>
     <button data-go="admin" data-nav="admin" hidden>Товары и оплата</button>
-    <button data-go="home" data-anchor="info">Доставка и оплата</button>
-    <button data-go="home" data-anchor="about">О нас</button>
+    <button data-go="home" data-anchor="info" data-nav="info">Доставка и оплата</button>
+    <button data-go="home" data-anchor="about" data-nav="about">О нас</button>
   </nav>
   <div id="authArea" class="row" style="gap:8px"></div>
 </div></header>
@@ -544,7 +544,7 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
 .pwrap{overflow-x:auto;padding:8px 12px}
 .tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{font-size:13px;color:var(--mu);font-weight:600}
 .tbl td,.tbl th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.tbl tr:last-child td{border-bottom:0}
-.tbl img{width:44px;height:44px;object-fit:cover;border-radius:10px;background:var(--mint);display:block}
+.tbl img,.tbl .ph{width:44px;height:44px;object-fit:cover;border-radius:10px;background:var(--mint);display:block}
 .tbl input[type=number]{width:96px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
 .tbl .acts{white-space:nowrap}.tbl .acts .link{margin-right:12px}
 .inp select{width:100%;border:0;background:none;outline:0;min-height:44px}
@@ -880,7 +880,7 @@ function render() {
     : `<button class="hlink ${v === 'login' ? 'on' : ''}" data-go="login">Войти</button><button class="btn sm ${v === 'register' ? '' : 'out'}" data-go="register">Регистрация</button>`;
   const staff = isStaff();
   $$('.nav [data-nav]').forEach(b => { const k = b.dataset.nav;
-    b.hidden = (staff && (k === 'build' || k === 'orders')) || (k === 'florist' && AUTH.role !== 'florist') || (k === 'admin' && AUTH.role !== 'admin');
+    b.hidden = (staff && ['build', 'orders', 'info', 'about'].includes(k)) || (k === 'florist' && AUTH.role !== 'florist') || (k === 'admin' && AUTH.role !== 'admin');
     b.classList.toggle('on', (k === 'orders' && v === 'orders') || (k === 'build' && STEPS.includes(v)) || k === v); });
 }
 const ACC = ['account', 'orders', 'addresses', 'security'];
@@ -1470,9 +1470,9 @@ async function rAdmin() {
   $('#adBody').innerHTML = AD.tab === 'items' ? adItemsHtml() : adPayHtml();
 }
 function adItemsHtml() {
-  return `<div class="row" style="margin-bottom:16px"><button class="btn" data-ad-new>+ Добавить товар</button><span class="muted" style="font-size:14px">Остаток задаёт флорист, фото загружается в WebP до 1 МБ</span></div>
+  return `<div class="row" style="margin-bottom:16px"><button class="btn" data-ad-new>+ Добавить товар</button></div>
     <div class="card pwrap"><table class="tbl"><tr><th></th><th>Товар</th><th>Тип</th><th>Цена</th><th>Остаток</th><th>Статус</th><th></th></tr>${AD.items.map(i => `<tr>
-    <td>${i.photo_url ? `<img src="${esc(i.photo_url)}" alt="">` : '<span class="muted">нет</span>'}</td><td><b>${esc(i.name)}</b><br><small class="muted">${esc(i.description || '')}</small></td>
+    <td>${(src => src ? `<img src="${esc(src)}" alt="">` : '<span class="ph" aria-hidden="true"></span>')(i.photo_url || IMG[i.attributes?.code] || IMG['L_' + i.attributes?.code])}</td><td><b>${esc(i.name)}</b><br><small class="muted">${esc(i.description || '')}</small></td>
     <td>${TYPE_RU[i.type]}</td><td>${rub(i.price / 100)}</td><td>${i.stock}${i.reserved ? ` <small class="muted">(резерв ${i.reserved})</small>` : ''}</td>
     <td><span class="badge st-${i.is_active ? 'green' : 'gray'}">${i.is_active ? 'на витрине' : 'снят'}</span></td>
     <td class="acts"><button class="link" data-ad-edit="${i.id}">Изменить</button><button class="link" data-ad-photo="${i.id}">Фото</button><button class="link" data-ad-toggle="${i.id}">${i.is_active ? 'Снять' : 'Вернуть'}</button></td></tr>`).join('')}</table></div>`;
