@@ -74,7 +74,7 @@ Order считает ответ `pending` нормальным ответом (�
 |---|---|
 | 201 заказ | оплачен, статус `paid` («Принят») |
 | 202 заказ | платёж `pending` или проверяется (`awaiting_payment`, `payment_timeout`): итог придёт по SSE |
-| 400 | нарушено правило: `too_many_flowers`, `wrap_size_mismatch`, `card_too_long`, `bad_slot`, `slot_too_soon`, `date_too_far`, `bad_promo`, `idempotency_key_required` и т.д. |
+| 400 | нарушено правило: `too_many_flowers`, `wrap_size_mismatch`, `card_too_long`, `bad_slot`, `slot_too_soon`, `date_too_far`, `promo_invalid`, `idempotency_key_required` и т.д. |
 | 402 `payment_failed` | платёж отклонён; заказ создан и отменён |
 | 409 `out_of_stock` | цветов не хватает; в ответе `items` от Catalog (только в первом ответе, при повторе с тем же ключом их нет) |
 | 503 `catalog_unavailable`, `payment_unavailable` | зависимость не отвечает; заказ отменён |

@@ -1012,7 +1012,7 @@ class ApiError extends Error {
 }
 // What the services answer in English (Order) or by code is shown in Russian.
 const ERR_RU = {
-  bad_promo: 'Такого промокода нет или он истёк', no_flowers: 'Добавьте хотя бы один цветок',
+  promo_invalid: 'Такого промокода нет или он истёк', no_flowers: 'Добавьте хотя бы один цветок',
   too_many_flowers: `В одном букете максимум ${MAX_FL} цветок`, wrap_size_mismatch: 'Размер упаковки не подходит к числу цветов',
   slot_too_soon: 'Это время уже недоступно, выберите слот позже', bad_slot: 'Выберите время доставки',
   bad_date: 'Выберите дату доставки: от сегодняшней до недели вперёд', date_too_far: 'Доставка возможна не дальше чем на неделю вперёд',

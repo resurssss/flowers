@@ -76,7 +76,7 @@ type rejectBody struct {
 //
 //	@Summary		Place an order
 //	@Description	Runs the checkout saga: reserves the flowers, takes the payment by SBP, confirms. Needs the header Idempotency-Key (any unique string, for example a UUID): a repeat with the same key returns the same result and creates no second order.
-//	@Description	201: paid, status paid ("Принят"). 202: the payment is pending or being checked, the result comes by SSE. 400: a rule is broken (code: too_many_flowers, wrap_size_mismatch, slot_too_soon, bad_promo ...). 402: the payment was declined. 409: not enough flowers (the answer lists them in items). 503: Catalog or Payment does not answer. In 402, 409 and 503 the order exists as cancelled, its id is in order_id.
+//	@Description	201: paid, status paid ("Принят"). 202: the payment is pending or being checked, the result comes by SSE. 400: a rule is broken (code: too_many_flowers, wrap_size_mismatch, slot_too_soon, promo_invalid ...). 402: the payment was declined. 409: not enough flowers (the answer lists them in items). 503: Catalog or Payment does not answer. In 402, 409 and 503 the order exists as cancelled, its id is in order_id.
 //	@Tags			orders
 //	@Security		BearerAuth
 //	@Accept			json
@@ -144,7 +144,7 @@ func (h *handler) promoCheck(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if app.NormalizePromo(req.Code) == "" {
-		httpx.Error(w, http.StatusBadRequest, "bad_promo", "enter a promo code")
+		httpx.Error(w, http.StatusBadRequest, "promo_invalid", "enter a promo code")
 		return
 	}
 	percent, err := h.svc.PromoPercent(r.Context(), req.Code)
