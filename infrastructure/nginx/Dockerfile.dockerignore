@@ -1,0 +1,7 @@
+# Used instead of the root .dockerignore when building nginx/Dockerfile:
+# the root one skips infrastructure/ and frontend/, this image needs them.
+.git
+.env
+services
+pkg
+docs

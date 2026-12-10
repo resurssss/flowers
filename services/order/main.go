@@ -13,9 +13,12 @@ package main
 import (
 	"context"
 	"embed"
+	"fmt"
 	"log/slog"
 	"os"
 	"time"
+
+	"github.com/prometheus/client_golang/prometheus"
 
 	"bloomy.local/pkg/apidocs"
 	"bloomy.local/pkg/auth"
@@ -30,6 +33,8 @@ import (
 	"bloomy.local/pkg/sse"
 
 	"bloomy.local/services/order/internal/api"
+	"bloomy.local/services/order/internal/app"
+	"bloomy.local/services/order/internal/clients"
 	"bloomy.local/services/order/internal/consumer"
 )
 
@@ -46,8 +51,15 @@ func main() {
 	issuer := cfg.Required("JWT_ISSUER")
 	jwksURL := cfg.Required("JWKS_URL") // Account, internal port 8081
 	rabbitURL := cfg.Required("RABBITMQ_URL")
+	catalogURL := cfg.Required("CATALOG_URL")
+	paymentURL := cfg.Required("PAYMENT_URL")
+	tz := cfg.String("STORE_TZ", "Europe/Moscow")
 	if err := cfg.Err(); err != nil {
 		fail(log, "bad configuration", err)
+	}
+	loc, err := time.LoadLocation(tz)
+	if err != nil {
+		fail(log, "bad configuration", fmt.Errorf("STORE_TZ: %w", err))
 	}
 
 	ctx := context.Background()
@@ -77,18 +89,34 @@ func main() {
 	apidocs.Register(s.Public, "/orders", spec)
 	hub := sse.NewHub()
 	s.OnDrain("sse", func(context.Context) error { hub.Close(); return nil })
-	api.Register(s, verifier, hub)
+	s.Registry.MustRegister(prometheus.NewGaugeFunc(prometheus.GaugeOpts{
+		Name: "bloomy_sse_connections", Help: "Open SSE streams on this replica.",
+	}, func() float64 { return float64(hub.Connections()) }))
+
+	catalog, err := clients.NewCatalog(log, catalogURL, s.Registry)
+	if err != nil {
+		fail(log, "catalog client", err)
+	}
+	payment, err := clients.NewPayment(log, paymentURL, s.Registry)
+	if err != nil {
+		fail(log, "payment client", err)
+	}
+	svc := app.New(pool, catalog, payment, app.NewMetrics(s.Registry), log, app.Options{Location: loc})
+	api.Register(s, verifier, hub, svc, log)
 
 	mq := rabbitmq.NewManager(rabbitURL, log)
-	if err := mq.Consume(rabbitmq.QueueOrder, consumer.Handler(log)); err != nil {
+	if err := mq.Consume(rabbitmq.QueueOrder, consumer.Handler(log, svc)); err != nil {
 		fail(log, "rabbitmq consumer", err)
 	}
 	mq.ConsumeTemporary([]string{events.OrderStatusChanged}, consumer.StatusToSSE(hub))
 	mq.Start(ctx)
 	worker := outbox.NewWorker(pool, mq, log)
 	worker.Start(ctx)
+	sagas := app.NewWorker(svc, log)
+	sagas.Start(ctx)
 
-	// Stop order = registration order: outbox, broker, database.
+	// Stop order = registration order: saga worker, outbox, broker, database.
+	s.OnShutdown("saga", sagas.Shutdown)
 	s.OnShutdown("outbox", worker.Shutdown)
 	s.OnShutdown("rabbitmq", mq.Shutdown)
 	s.OnShutdown("db", func(context.Context) error { pool.Close(); return nil })

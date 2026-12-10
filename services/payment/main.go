@@ -28,6 +28,7 @@ import (
 	"bloomy.local/pkg/server"
 
 	"bloomy.local/services/payment/internal/api"
+	"bloomy.local/services/payment/internal/app"
 	"bloomy.local/services/payment/internal/consumer"
 )
 
@@ -44,6 +45,9 @@ func main() {
 	issuer := cfg.Required("JWT_ISSUER")
 	jwksURL := cfg.Required("JWKS_URL") // Account, internal port 8081
 	rabbitURL := cfg.Required("RABBITMQ_URL")
+	// How long a payment hung by payment_slow stays pending before it succeeds
+	// on its own. 0 (default): never, Order voids it after its five-minute timeout.
+	slowSettle := cfg.Duration("PAYMENT_SLOW_SETTLE", 0)
 	if err := cfg.Err(); err != nil {
 		fail(log, "bad configuration", err)
 	}
@@ -73,17 +77,21 @@ func main() {
 	s := server.New(log, server.Options{Service: "payment"})
 	s.AddReadyCheck("postgres", pool.Ping) // not RabbitMQ: the service keeps working while the broker is down
 	apidocs.Register(s.Public, "/payment", spec)
-	api.Register(s, verifier)
+	svc := app.New(pool, app.NewMetrics(s.Registry), slowSettle)
+	api.Register(s, verifier, svc, log)
 
 	mq := rabbitmq.NewManager(rabbitURL, log)
-	if err := mq.Consume(rabbitmq.QueuePayment, consumer.Handler(log)); err != nil {
+	if err := mq.Consume(rabbitmq.QueuePayment, consumer.Handler(log, svc)); err != nil {
 		fail(log, "rabbitmq consumer", err)
 	}
 	mq.Start(ctx)
 	worker := outbox.NewWorker(pool, mq, log)
 	worker.Start(ctx)
+	settler := app.NewSettler(svc, log)
+	settler.Start(ctx)
 
-	// Stop order = registration order: outbox, broker, database.
+	// Stop order = registration order: settler, outbox, broker, database.
+	s.OnShutdown("settler", settler.Shutdown)
 	s.OnShutdown("outbox", worker.Shutdown)
 	s.OnShutdown("rabbitmq", mq.Shutdown)
 	s.OnShutdown("db", func(context.Context) error { pool.Close(); return nil })

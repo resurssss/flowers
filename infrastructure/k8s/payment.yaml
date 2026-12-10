@@ -1,0 +1,72 @@
+# payment: the service, its Deployment and probes. Image: bloomy-payment:dev, built from
+# the Dockerfile in infrastructure/ (see infrastructure/k8s/README.md).
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment
+  labels: { app: payment }
+spec:
+  selector: { app: payment }
+  ports:
+    - { name: http, port: 8080 }
+    - { name: internal, port: 8081 } # calls between services, never published by the gateway
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment
+  labels: { app: payment }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: payment }
+  template:
+    metadata:
+      labels: { app: payment }
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8081"
+        prometheus.io/path: /metrics
+    spec:
+      containers:
+        - name: payment
+          image: bloomy-payment:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: http, containerPort: 8080 }
+            - { name: internal, containerPort: 8081 }
+          env:
+            - name: DATABASE_URL
+              valueFrom: { secretKeyRef: { name: bloomy-secrets, key: PAYMENT_DATABASE_URL } }
+            - name: JWT_ISSUER
+              valueFrom: { configMapKeyRef: { name: bloomy-config, key: JWT_ISSUER } }
+            - name: JWKS_URL
+              valueFrom: { configMapKeyRef: { name: bloomy-config, key: JWKS_URL } }
+            - name: RABBITMQ_URL
+              valueFrom: { secretKeyRef: { name: bloomy-secrets, key: RABBITMQ_URL } }
+            - name: LOG_LEVEL
+              valueFrom: { configMapKeyRef: { name: bloomy-config, key: LOG_LEVEL } }
+            - name: PAYMENT_SLOW_SETTLE
+              valueFrom: { configMapKeyRef: { name: bloomy-config, key: PAYMENT_SLOW_SETTLE } }
+          # The service may start before its database, broker or Account is ready:
+          # it retries by itself, the startup probe gives it up to 3 minutes.
+          startupProbe:
+            httpGet: { path: /health, port: internal }
+            periodSeconds: 5
+            failureThreshold: 36
+          # alive: the process answers
+          livenessProbe:
+            httpGet: { path: /health, port: internal }
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          # ready for traffic: the database answers (RabbitMQ is not checked on
+          # purpose: the system keeps working while the broker is down)
+          readinessProbe:
+            httpGet: { path: /ready, port: internal }
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 2
+          resources:
+            requests: { cpu: 50m, memory: 48Mi }
+            limits: { memory: 256Mi }

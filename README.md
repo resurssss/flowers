@@ -38,6 +38,11 @@ docker compose up -d     # или: make up
 Остановить: `docker compose down`. Стереть все данные (базы, очереди, фото): `docker compose down -v`.
 Скрипт создания баз применяется только на пустых томах, после его изменения нужен `down -v`.
 
+## Kubernetes (Minikube)
+
+Тот же стек в кластере: `make k8s-start`, `make k8s-deploy`, `make k8s-url` (сайт на http://localhost:8080).
+Подробности и принятые решения: [infrastructure/k8s/README.md](infrastructure/k8s/README.md).
+
 ## Устройство репозитория
 
 ```
@@ -74,6 +79,7 @@ make test               # модульные тесты pkg и сервисов
 make docs               # пересобрать Swagger сервисов из комментариев в обработчиках
 make test-integration   # тесты на настоящих PostgreSQL и RabbitMQ (сначала docker compose up -d)
 make vet fmt tidy
+make k8s-start k8s-deploy k8s-url k8s-status   # Kubernetes в Minikube
 make help
 ```
 

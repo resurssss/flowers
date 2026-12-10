@@ -7,10 +7,250 @@
         "version": "1.0"
     },
     "basePath": "/api",
-    "paths": {},
+    "paths": {
+        "/payment/flags": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "payment"
+                ],
+                "summary": "Demo flags of the payment",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.FlagsBody"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            },
+            "put": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "payment_fail: new payments are declined. payment_slow: new payments hang in pending. Only payments created after the switch are affected.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "payment"
+                ],
+                "summary": "Switch the demo flags",
+                "parameters": [
+                    {
+                        "description": "flags to change",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/api.FlagsPatch"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.FlagsBody"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/payments": {
+            "post": {
+                "description": "Imitation of an SBP payment. Idempotent by order_id: a repeated call returns the stored status. The flags payment_fail and payment_slow affect only a new payment. The result of a pending payment comes later as the event payment.succeeded.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "internal"
+                ],
+                "summary": "Take the payment of an order (internal port 8081)",
+                "parameters": [
+                    {
+                        "description": "order and amount in kopecks",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/api.ChargeRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.StatusBody"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "409": {
+                        "description": "the order has a payment of another amount",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/payments/{order_id}/void": {
+            "post": {
+                "description": "Returns voided (also for an order Payment has not seen yet: a late payment for it will not be taken) or failed. If the payment already succeeded, 409 with status succeeded: Order then treats the order as paid.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "internal"
+                ],
+                "summary": "Cancel a payment that has not gone through (internal port 8081)",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "order id",
+                        "name": "order_id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/api.StatusBody"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/api.StatusBody"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "api.ChargeRequest": {
+            "type": "object",
+            "properties": {
+                "amount": {
+                    "description": "kopecks",
+                    "type": "integer",
+                    "example": 284000
+                },
+                "order_id": {
+                    "type": "string",
+                    "example": "2f0f9a7e-3c1a-4a43-9a52-0d7d7a1c9b11"
+                }
+            }
+        },
+        "api.FlagsBody": {
+            "type": "object",
+            "properties": {
+                "payment_fail": {
+                    "type": "boolean"
+                },
+                "payment_slow": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "api.FlagsPatch": {
+            "type": "object",
+            "properties": {
+                "payment_fail": {
+                    "type": "boolean"
+                },
+                "payment_slow": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "api.StatusBody": {
+            "type": "object",
+            "properties": {
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "pending",
+                        "succeeded",
+                        "failed",
+                        "voided",
+                        "refunded"
+                    ]
+                }
+            }
+        }
+    },
     "securityDefinitions": {
         "BearerAuth": {
-            "description": "Токен из POST /api/account/login. Формат: Bearer <токен>",
+            "description": "Токен из POST /api/account/login. Формат: Bearer \u003cтокен\u003e",
             "type": "apiKey",
             "name": "Authorization",
             "in": "header"
