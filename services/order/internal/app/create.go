@@ -78,7 +78,7 @@ func (s *Service) PromoPercent(ctx context.Context, code string) (int, error) {
 		return 0, err
 	}
 	if !found || !p.Active || (p.ValidUntil != nil && !p.ValidUntil.After(s.now())) {
-		return 0, invalid("bad_promo", "there is no such promo code or it has expired")
+		return 0, invalid("promo_invalid", "there is no such promo code or it has expired")
 	}
 	return p.Percent, nil
 }

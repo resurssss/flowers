@@ -98,8 +98,8 @@ func TestCreateValidatesBeforeTouchingAnyone(t *testing.T) {
 	in.PromoCode = "NOPE"
 	_, err := e.svc.Create(context.Background(), in)
 	var v *ValidationError
-	if !errors.As(err, &v) || v.Code != "bad_promo" {
-		t.Fatalf("want bad_promo, got %v", err)
+	if !errors.As(err, &v) || v.Code != "promo_invalid" {
+		t.Fatalf("want promo_invalid, got %v", err)
 	}
 	if e.count(t, "orders") != 0 || e.catalog.calls != 0 {
 		t.Fatal("a rejected request must leave no trace")
