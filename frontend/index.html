@@ -640,6 +640,10 @@ function bqStage(o) { // o: {q:{id:n}, wrap, rib, adds:[]}
     const w = Math.min(32 * g, cell * 2.05) * L.size[it.id];
     return {id:it.id, x:cx + rx * r * Math.cos(t), y:cy + ry * r * Math.sin(t) - (1 - r * r) * 5 * (g - 1), w};
   }).sort((a, b) => a.y - b.y);
+  // The mask below cuts flowers by the wrap's outline, so a bloom that hangs below the rim is cut in half
+  // (a big hydrangea at the edge). Lift the whole cluster until every bloom (the top 2/3 of its picture) sits above the rim.
+  const rimW = wTop + T.rim * wH, drop = Math.max(0, ...fl.map(f => f.y + .33 * f.w - rimW));
+  for (const f of fl) f.y -= drop;
   const ad = new Set(o.adds), vase = ad.has('vase'), wrap = 'L_w_' + o.wrap + (T.id === 's' ? '' : '_' + T.id);
   const p = (k, x, y, w, z, cls = '', st = '') => `<img class="ly ${cls}" src="${IMG[k]}" alt="" style="left:${x}cqw;top:${y}cqw;width:${w}cqw;z-index:${z};${st}">`;
   const box = {x0:wL, x1:wL + wW, y0:wTop}, grow = (x0, x1, y0) => { box.x0 = Math.min(box.x0, x0); box.x1 = Math.max(box.x1, x1); box.y0 = Math.min(box.y0, y0); };
@@ -690,7 +694,7 @@ const SLOTS = ['10:00–13:00','13:00–16:00','16:00–19:00','19:00–22:00'],
 
 const day = off => { const d = new Date(); d.setDate(d.getDate() + off); return d; };
 const dLong = d => d.toLocaleDateString('ru-RU', {day:'numeric', month:'long'});
-const blank = () => ({q:{}, wrap:'matte', rib:1, text:'', adds:[], type:'courier', addr:'', day:1, slot:1, rname:'', phone:'', comment:'', promo:'', promoOk:false, promoPct:10, idem:'', filter:'Все', maxStep:1});
+const blank = () => ({q:{}, wrap:'kraft', rib:1, text:'', adds:[], type:'courier', addr:'', day:1, slot:1, rname:'', phone:'', comment:'', promo:'', promoOk:false, promoPct:10, idem:'', filter:'Все', maxStep:1});
 let S = blank(), ORDERS = [], sel = null, tab = 'all';
 /* Аккаунт, адреса и заказы живут на сервере (Account, Order). Здесь только то, что сайт показывает вошедшему,
    и собираемый букет (он хранится в браузере, пока заказ не оформлен). */
@@ -1153,7 +1157,9 @@ async function loadCatalog() {
   WRAPS = of('wrapping').map(i => ({...base(i), col: i.attributes?.code === 'clear' ? 'linear-gradient(135deg,#F4F6F8,#E4E9EE 50%,#F7F8FA)' : i.attributes?.color || '#eee'}));
   RIBS = of('ribbon').map(i => ({...base(i), n: i.name.toLowerCase(), c: i.attributes?.color || '#ccc'}));
   ADDS = of('addon').map(base);
-  if (!WRAPS.some(w => w.id === S.wrap)) S.wrap = WRAPS[0]?.id || '';
+  // the free wrap is the default, so the price starts at 0; an empty draft always starts from it
+  const free = WRAPS.find(w => w.price === 0) || WRAPS[0];
+  if (!WRAPS.some(w => w.id === S.wrap) || !Object.values(S.q).some(n => n > 0)) S.wrap = free?.id || '';
   S.rib = Math.min(S.rib, Math.max(0, RIBS.length - 1));
   S.adds = S.adds.filter(id => ADDS.some(a => a.id === id));
   for (const f of FLOWERS) if (S.q[f.id] > f.stock) S.q[f.id] = f.stock;

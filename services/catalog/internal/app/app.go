@@ -258,6 +258,15 @@ func (s *Service) update(ctx context.Context, id string, change func(*Item) erro
 	if errors.Is(err, ErrNotFound) {
 		return Item{}, errNoItem
 	}
+	if err == nil {
+		// Drop the cached shop window right after the commit, so whoever made the change (the florist
+		// who sets a stock, the admin) reads the new value at once. The catalog.item_changed event drops it
+		// again for the other copies and covers a failure here; without this the first read after a save
+		// returned the old stock until the event was processed.
+		if derr := s.InvalidateItem(ctx, id); derr != nil {
+			s.log.WarnContext(ctx, "cannot drop the cache after a change", "item", id, "error", derr)
+		}
+	}
 	return s.withURL(it), err
 }
 
