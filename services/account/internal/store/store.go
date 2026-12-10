@@ -117,9 +117,9 @@ func insertCode(ctx context.Context, tx pgx.Tx, c app.Code) error {
 		return err
 	}
 	_, err := tx.Exec(ctx,
-		`INSERT INTO email_codes (id, user_id, purpose, code_hash, new_email, expires_at)
-		 VALUES ($1, $2, $3, $4, NULLIF($5, ''), $6)`,
-		c.ID, c.UserID, c.Purpose, c.Hash, c.NewEmail, c.ExpiresAt)
+		`INSERT INTO email_codes (id, user_id, purpose, code_hash, new_email, created_at, expires_at)
+		 VALUES ($1, $2, $3, $4, NULLIF($5, ''), $6, $7)`,
+		c.ID, c.UserID, c.Purpose, c.Hash, c.NewEmail, c.CreatedAt, c.ExpiresAt)
 	return err
 }
 
@@ -130,11 +130,11 @@ func (s *Store) SaveCode(ctx context.Context, c app.Code) error {
 func (s *Store) ActiveCode(ctx context.Context, userID, purpose string, now time.Time) (app.Code, error) {
 	var c app.Code
 	err := s.pool.QueryRow(ctx,
-		`SELECT id, user_id, purpose, code_hash, COALESCE(new_email, ''), expires_at
+		`SELECT id, user_id, purpose, code_hash, COALESCE(new_email, ''), created_at, expires_at
 		 FROM email_codes
 		 WHERE user_id = $1 AND purpose = $2 AND used_at IS NULL AND expires_at > $3
 		 ORDER BY expires_at DESC LIMIT 1`,
-		userID, purpose, now).Scan(&c.ID, &c.UserID, &c.Purpose, &c.Hash, &c.NewEmail, &c.ExpiresAt)
+		userID, purpose, now).Scan(&c.ID, &c.UserID, &c.Purpose, &c.Hash, &c.NewEmail, &c.CreatedAt, &c.ExpiresAt)
 	return c, mapErr(err)
 }
 

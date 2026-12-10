@@ -64,6 +64,7 @@ func (h handler) changePassword(w http.ResponseWriter, r *http.Request) {
 // @Failure      400  {object}  ErrorResponse
 // @Failure      401  {object}  ErrorResponse
 // @Failure      409  {object}  ErrorResponse  "почта занята"
+// @Failure      429  {object}  ErrorResponse  "код уже отправлен меньше минуты назад (code_too_soon)"
 // @Router       /account/email/change [post]
 func (h handler) changeEmail(w http.ResponseWriter, r *http.Request) {
 	var in ChangeEmailRequest

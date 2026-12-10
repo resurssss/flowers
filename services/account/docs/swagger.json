@@ -236,6 +236,12 @@
                         "schema": {
                             "$ref": "#/definitions/api.ErrorResponse"
                         }
+                    },
+                    "429": {
+                        "description": "код уже отправлен меньше минуты назад (code_too_soon)",
+                        "schema": {
+                            "$ref": "#/definitions/api.ErrorResponse"
+                        }
                     }
                 }
             }
@@ -558,6 +564,12 @@
                     },
                     "409": {
                         "description": "почта или телефон уже заняты",
+                        "schema": {
+                            "$ref": "#/definitions/api.ErrorResponse"
+                        }
+                    },
+                    "429": {
+                        "description": "код уже отправлен меньше минуты назад (code_too_soon)",
                         "schema": {
                             "$ref": "#/definitions/api.ErrorResponse"
                         }

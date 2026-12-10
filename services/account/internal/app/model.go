@@ -32,6 +32,7 @@ type Code struct {
 	Purpose   string
 	Hash      string
 	NewEmail  string // only for PurposeEmailChange
+	CreatedAt time.Time
 	ExpiresAt time.Time
 }
 
