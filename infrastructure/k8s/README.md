@@ -62,3 +62,7 @@ kubectl -n bloomy port-forward svc/rabbitmq 15672:15672   # bloomy / bloomy
 - **Data.** PostgreSQL, RabbitMQ and MinIO have volumes (survive `minikube stop`).
   The databases and users are made by `postgres/init-db.sh` on the first start
   of an empty volume, as in compose.
+- **Old volumes.** Volumes live as long as the cluster. If the database schema or
+  the MinIO image changes under an existing cluster (a migration was edited, an
+  image was swapped), the services can fail to start on the old data. In dev
+  start clean: `make k8s-delete`, then `make k8s-start` and `make k8s-deploy`.

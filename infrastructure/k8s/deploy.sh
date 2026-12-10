@@ -25,6 +25,9 @@ build() {
 }
 
 apply() {
+  # the pod template of a Job cannot be changed: a repeated deploy would fail
+  # when it changed (the job is safe to run again, it only creates the bucket)
+  kubectl -n "$ns" delete job/minio-init --ignore-not-found >/dev/null
   kubectl kustomize --load-restrictor=LoadRestrictionsNone infrastructure/k8s | kubectl apply -f -
   # the images are rebuilt under the same tag: new pods are needed to pick them up
   kubectl -n "$ns" rollout restart deployment/account deployment/catalog deployment/order \
