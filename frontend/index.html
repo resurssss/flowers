@@ -634,9 +634,9 @@ const LAYOUT = {
   size:{rose:1,hydr:1.25,lily:1.15,alst:1.05,ranun:.95,peony:1.2,eust:1,tulip:.85},
   big:['hydr','peony','lily','rose','eust','alst','ranun','tulip'],
   tiers:{
-    s:{id:'s', rim:.34, ar:1.46, cy:.055, ry:1, tip:102, bow:.42, knot:.75, vase:.53, clip:'0 21%,9% 33%,26% 41%,59% 45%,78% 37%,88% 30%,100% 20%,100% 100%,0 100%'},
-    m:{id:'m', rim:.27, ar:.85, cy:.22, ry:.95, k:.43, tip:99, bow:.28, knot:.86, vase:.62, clip:'0 25%,11% 40%,24% 50%,51% 57%,74% 51%,90% 40%,100% 25%,100% 100%,0 100%'},
-    l:{id:'l', rim:.33, ar:.56, cy:.36, ry:.72, k:.37, tip:95, bow:.23, knot:.87, vase:.66, clip:'0 24%,13% 47%,28% 57%,53% 63%,74% 55%,90% 40%,100% 24%,100% 100%,0 100%'}},
+    s:{id:'s', rim:.2, ar:1.46, cy:.055, ry:1, tip:102, bow:.42, knot:.75, vase:.53, clip:'0 21%,9% 33%,26% 41%,59% 45%,78% 37%,88% 30%,100% 20%,100% 100%,0 100%'},
+    m:{id:'m', rim:.24, ar:.85, cy:.22, ry:.95, k:.43, tip:99, bow:.28, knot:.86, vase:.62, clip:'0 25%,11% 40%,24% 50%,51% 57%,74% 51%,90% 40%,100% 25%,100% 100%,0 100%'},
+    l:{id:'l', rim:.24, ar:.56, cy:.36, ry:.72, k:.37, tip:95, bow:.23, knot:.87, vase:.66, clip:'0 24%,13% 47%,28% 57%,53% 63%,74% 55%,90% 40%,100% 24%,100% 100%,0 100%'}},
   bow:['coral','pink','cream','blue','green','lilac'], max:121};
 function bqHash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return ((h >>> 0) % 10000) / 10000; }
 function bqStage(o) { // o: {q:{id:n}, wrap, rib, adds:[]}
