@@ -1484,7 +1484,7 @@ function flStockHtml() {
 /* ---------- панель админа: товары, фото и флаги оплаты ---------- */
 const AD = {tab: 'items', items: [], flags: null};
 async function rAdmin() {
-  $('#adTabs').innerHTML = tabsHtml([['items', 'Товары'], ['pay', 'Оплата (для демо)']], AD.tab, 'adtab');
+  $('#adTabs').innerHTML = tabsHtml([['items', 'Товары'], ['pay', 'Оплата']], AD.tab, 'adtab');
   try {
     if (AD.tab === 'items') AD.items = await http('GET', '/catalog/admin/items'); else AD.flags = await http('GET', '/payment/flags');
   } catch (e) { toast(errText(e)); }
@@ -1501,7 +1501,7 @@ function adItemsHtml() {
 }
 function adPayHtml() {
   const f = AD.flags || {};
-  return `<div class="card" style="max-width:640px;display:flex;flex-direction:column;gap:18px"><p class="lead" style="margin:0">Флаги для показа на защите: влияют на оплату новых заказов.</p>
+  return `<div class="card" style="max-width:640px;display:flex;flex-direction:column;gap:18px">
     <label class="chk"><input type="checkbox" data-flag="payment_fail" ${f.payment_fail ? 'checked' : ''}> <span><b>Оплата отклоняется</b><br><small class="muted">payment_fail: заказ отменяется, покупатель видит отказ</small></span></label>
     <label class="chk"><input type="checkbox" data-flag="payment_slow" ${f.payment_slow ? 'checked' : ''}> <span><b>Оплата зависает</b><br><small class="muted">payment_slow: платёж остаётся в ожидании, через 5 минут заказ отменяется</small></span></label></div>`;
 }
