@@ -195,7 +195,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .wr.sel{border:2px solid var(--g);padding:11px 11px 13px}
 .wr .sw{width:100%;height:56px;border-radius:12px;margin-bottom:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);display:grid;place-items:center;margin-bottom:6px}
 .wr b{font-weight:600;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wr small{font-size:12px;color:var(--mu)}
-.wr .ck{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;font-size:13px;display:none;place-items:center}
+.wr .ck{position:absolute;z-index:1;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;font-size:13px;display:none;place-items:center}
 .wr.sel .ck{display:grid}
 .ribs{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px}
 .rib{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
@@ -480,6 +480,11 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
 .alt{text-align:center;color:var(--mu);font-size:15px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
 .fine{font-size:13px;color:var(--mu);margin:-4px 0 18px}
 .chk.top{align-items:flex-start}.chk.top input{margin-top:2px;flex:none}
+.flag{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;cursor:pointer}
+.flag b{display:block;font-size:17px;margin-bottom:6px}.flag small{display:block;font-size:14px;line-height:1.5}
+.tgl{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:30px;margin:2px 0 0;border-radius:15px;background:#D9D3D0;position:relative;cursor:pointer;transition:background .2s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.tgl:checked{background:var(--g)}.tgl:checked::after{transform:translateX(22px)}
 @media(max-width:900px){.auth{grid-template-columns:1fr}.authPic{min-height:220px;order:-1}.authPic .script{font-size:32px}.auth form{padding:24px}}
 </style>
 <section class="view" id="v-login"><div class="wrap"><div class="auth">
@@ -1572,7 +1577,7 @@ function adItemsHtml() {
 function adPayHtml() {
   const f = AD.flags || {};
   return `<div class="card" style="max-width:640px;display:flex;flex-direction:column;gap:18px">
-    <label class="chk"><input type="checkbox" data-flag="payment_fail" ${f.payment_fail ? 'checked' : ''}> <span><b>Банк отклоняет платежи</b><br><small class="muted">Новые заказы сразу отменяются, покупатель видит «Оплата отклонена». Когда флаг выключен, платёж ждёт, пока покупатель оплатит или отклонит его на странице банка; через 5 минут без ответа заказ отменяется сам</small></span></label></div>`;
+    <label class="flag"><span><b>Банк отклоняет платежи</b><small class="muted">Новые заказы сразу отменяются, покупатель видит «Оплата отклонена». Когда флаг выключен, платёж ждёт, пока покупатель оплатит или отклонит его на странице банка; через 5 минут без ответа заказ отменяется сам</small></span><input type="checkbox" role="switch" class="tgl" data-flag="payment_fail" ${f.payment_fail ? 'checked' : ''}></label></div>`;
 }
 function itemForm(it) {
   const isNew = !it; it = it || {type: 'flower', name: '', description: '', price: 0, attributes: {}};
