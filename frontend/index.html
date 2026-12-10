@@ -661,6 +661,14 @@ function bqStage(o) { // o: {q:{id:n}, wrap, rib, adds:[]}
     const w = Math.min(32 * g, cell * 2.05) * L.size[it.id];
     return {id:it.id, x:cx + rx * r * Math.cos(t), y:cy + ry * r * Math.sin(t) - (1 - r * r) * 5 * (g - 1), w};
   }).sort((a, b) => a.y - b.y);
+  // Keep every bloom over the wrap: a head may not reach past the wrap's side edges (the picture of a flower
+  // has a transparent margin, so 90% of its width counts; the edges of the wrap picture are thin petal tips,
+  // so 5% on each side is left out). A head wider than the wrap is made smaller.
+  for (const f of fl) {
+    f.w = Math.min(f.w, wW);
+    const half = f.w * .45, lo = wL + wW * .05 + half, hi = wL + wW * .95 - half;
+    f.x = Math.min(Math.max(f.x, lo), hi);
+  }
   const ad = new Set(o.adds), vase = ad.has('vase'), wrap = 'L_w_' + o.wrap + (T.id === 's' ? '' : '_' + T.id);
   const p = (k, x, y, w, z, cls = '', st = '') => `<img class="ly ${cls}" src="${IMG[k]}" alt="" style="left:${x}cqw;top:${y}cqw;width:${w}cqw;z-index:${z};${st}">`;
   const box = {x0:wL, x1:wL + wW, y0:wTop}, grow = (x0, x1, y0) => { box.x0 = Math.min(box.x0, x0); box.x1 = Math.max(box.x1, x1); box.y0 = Math.min(box.y0, y0); };
