@@ -330,8 +330,8 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
 .stack{display:flex;flex-direction:column;gap:20px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .hd b{font-size:17px;font-weight:600}
-.bq{display:flex;gap:24px}
-.bq img{width:150px;height:170px;object-fit:cover;border-radius:16px;background:var(--pink);flex:none}
+.bq{display:flex;gap:24px}.bq .pic{width:150px;flex:none}
+.bq>img{width:150px;height:170px;object-fit:cover;border-radius:16px;background:var(--pink);flex:none}
 .bq p{margin:0 0 4px;font-size:14px;color:var(--mu)}
 .price{font-size:22px;font-weight:700;color:var(--g)}
 .pay{display:flex;gap:14px;align-items:center;background:var(--gs);border-radius:14px;padding:14px 16px}
@@ -343,7 +343,7 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
 .msg{font-size:13px;margin-top:6px}.msg.ok{color:var(--g)}.msg.bad{color:var(--warn)}
 .spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:rot .8s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
-@media(max-width:520px){.bq{flex-direction:column}.bq img{width:100%;height:220px}}
+@media(max-width:520px){.bq{flex-direction:column}.bq>img{width:100%;height:220px}.bq .pic{width:100%;max-width:240px}}
 </style>
 <section class="view" id="v-checkout"><div class="wrap">
   <nav class="stepper" data-step="5"></nav>
@@ -418,8 +418,9 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
 .addNew{border:1.5px dashed #d8cfcb;background:transparent;border-radius:20px;min-height:150px;font-weight:600;color:var(--g);display:grid;place-items:center}
 .addNew:hover{background:var(--sf)}
 .minis{display:flex;flex-direction:column;gap:10px}
+.pic{display:block;flex:none;border-radius:12px;overflow:hidden}.pic .bqStage{border-radius:inherit}.mini .pic{width:56px}.oi .pic{width:96px}.det .comp .pic{width:120px}
 .mini{display:flex;gap:14px;align-items:center;background:var(--bg);border:0;border-radius:16px;padding:10px;text-align:left;width:100%}
-.mini img{width:56px;height:64px;border-radius:10px;object-fit:cover;flex:none}
+.mini>img{width:56px;height:64px;border-radius:10px;object-fit:cover;flex:none}
 .mini div{flex:1}.mini b{display:block;font-weight:600}.mini small{color:var(--mu);font-size:13px}
 .savedAddr{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 22px}
 @media(max-width:1180px){.olay{grid-template-columns:1fr}}
@@ -428,7 +429,7 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
 .olist{display:flex;flex-direction:column;gap:14px}
 .oi{display:flex;gap:16px;background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;width:100%}
 .oi.sel{border:2px solid var(--g);padding:15px}
-.oi img{width:96px;height:112px;border-radius:12px;object-fit:cover;background:var(--pink);flex:none}
+.oi>img{width:96px;height:112px;border-radius:12px;object-fit:cover;background:var(--pink);flex:none}
 .oi .top{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .oi b{font-size:17px;font-weight:600}.oi p{margin:2px 0;font-size:14px;color:var(--mu)}
 .badge{display:inline-block;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;white-space:nowrap}
@@ -436,7 +437,7 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
 .det{display:flex;flex-direction:column;gap:18px;padding:32px}
 .det .h{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .det .h b{font-size:22px}
-.det .comp{display:flex;gap:20px}.det .comp img{width:120px;height:136px;border-radius:16px;object-fit:cover;background:var(--pink);flex:none}
+.det .comp{display:flex;gap:20px}.det .comp>img{width:120px;height:136px;border-radius:16px;object-fit:cover;background:var(--pink);flex:none}
 .det p{margin:0 0 3px;font-size:14px;color:var(--mu)}
 .det .sub{font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px}
 .noo{padding:40px;text-align:center;color:var(--mu)}
@@ -673,6 +674,19 @@ function bqStage(o) { // o: {q:{id:n}, wrap, rib, adds:[]}
 
 // preview shows only the bouquet: bow from step 2; add-ons are listed in the receipt, not drawn
 IMG.L_card = 'data:image/svg+xml,' + '%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20160%22%3E%3Cg%20transform%3D%22rotate%28-6%20100%2080%29%22%3E%3Crect%20x%3D%2252%22%20y%3D%2222%22%20width%3D%2296%22%20height%3D%22120%22%20rx%3D%226%22%20fill%3D%22%23FFFDF8%22%20stroke%3D%22%23E7DCCB%22%20stroke-width%3D%222%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2230%22%20width%3D%2280%22%20height%3D%22104%22%20rx%3D%223%22%20fill%3D%22none%22%20stroke%3D%22%238FAF92%22%20stroke-width%3D%221.5%22%20stroke-dasharray%3D%223%203%22/%3E%3Cpath%20d%3D%22M100%2070c-6-10-22-8-22%204%200%2010%2014%2018%2022%2026%208-8%2022-16%2022-26%200-12-16-14-22-4z%22%20fill%3D%22%23F2B8BC%22/%3E%3Cpath%20d%3D%22M76%20112h48M84%20120h32%22%20stroke%3D%22%23C9B9A3%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E';
+// The picture of a placed order is drawn from its own composition, like the preview. An item that has left the
+// showcase cannot be drawn: then the stock picture stays.
+function orderPic(o) {
+  const by = (list, id) => list.find(x => x.uid === id), q = {}, ad = []; let wrap, rib = -1;
+  for (const i of o.parts || []) {
+    if (i.type === 'flower') { const f = by(FLOWERS, i.id); if (f) q[f.id] = (q[f.id] || 0) + i.qty; }
+    else if (i.type === 'wrapping') wrap = by(WRAPS, i.id)?.id;
+    else if (i.type === 'ribbon') rib = RIBS.findIndex(r => r.uid === i.id);
+    else if (i.type === 'addon') { const a = by(ADDS, i.id); if (a) ad.push(a.id); }
+  }
+  if (!Object.keys(q).length || !wrap) return `<img src="${IMG.bouquet}" alt="">`;
+  return `<span class="pic">${bqStage({q, wrap, rib: Math.max(0, rib), bow: true, adds: ad})}</span>`;
+}
 const liveBq = step => bqStage({q:S.q, wrap:S.wrap, rib:S.rib, bow:step >= 2, adds:[]});
 
 let FLOWERS = [
@@ -819,7 +833,7 @@ function rCheckout() {
   const c = calc();
   const comp = [c.fl.map(f => `${f.name} × ${f.n}`).join(', '), `Упаковка ${c.w.name.toLowerCase()}, лента ${RIBS[S.rib].n}`, ...(() => { const o = c.ad.filter(a => a.id !== 'card'); return o.length ? ['Дополнения: ' + o.map(a => a.name.toLowerCase()).join(', ')] : []; })(), ...(S.adds.includes('card') ? [S.text.trim() ? `Открытка: «${S.text.length > 48 ? S.text.slice(0, 48) + '…' : S.text}»` : 'Открытка без текста'] : [])]; if (comp.length === 2) comp.push('Без дополнений');
   $('#coMain').innerHTML = `
-    <div class="card"><div class="bq"><img src="${IMG.bouquet}" alt=""><div style="flex:1"><div class="hd"><b>Авторский букет</b><button class="link" data-go="flowers">Изменить</button></div>${comp.map(x => `<p>${esc(x)}</p>`).join('')}<div class="price">${rub(c.bouquet)}</div></div></div></div>
+    <div class="card"><div class="bq"><span class="pic">${bqStage({q:S.q, wrap:S.wrap, rib:S.rib, bow:true, adds:S.adds})}</span><div style="flex:1"><div class="hd"><b>Авторский букет</b><button class="link" data-go="flowers">Изменить</button></div>${comp.map(x => `<p>${esc(x)}</p>`).join('')}<div class="price">${rub(c.bouquet)}</div></div></div></div>
     <div class="card"><div class="hd"><b>${S.type === 'courier' ? 'Доставка курьером' : 'Самовывоз из мастерской'}</b><button class="link" data-go="delivery">Изменить</button></div>
       <div style="font-weight:500">${dLong(day(S.day))}, ${SLOTS[S.slot]}</div>${S.type === 'courier' ? `<p class="muted" style="margin:4px 0 0;font-size:14px">${esc(S.addr)}</p>` : ''}<p class="muted" style="margin:2px 0 0;font-size:14px">Получатель: ${esc(S.rname)}, ${esc(S.phone)}</p></div>
     <div class="card"><div class="hd"><b>Оплата</b></div><div class="pay"><span class="radio"></span><div><b style="font-weight:600">СБП</b><div class="muted" style="font-size:14px">Оплата в приложении вашего банка по QR-коду или ссылке</div></div></div></div>`;
@@ -855,7 +869,7 @@ function rOrders() {
   $('#tabs').innerHTML = [['all', 'Все', ORDERS.length], ['act', 'Активные', act.length], ['fin', 'Завершённые', dn.length]].map(([k, t, n]) => `<button class="${tab === k ? 'on' : ''}" data-tab="${k}">${t} · ${n}</button>`).join('');
   const list = tab === 'all' ? ORDERS : tab === 'act' ? act : dn;
   if (!list.find(o => o.num === sel)) sel = list[0]?.num;
-  $('#olist').innerHTML = list.length ? list.map(o => `<button class="oi ${o.num === sel ? 'sel' : ''}" data-order="${o.num}"><img src="${IMG[o.img]}" alt=""><div style="flex:1"><div class="top"><b>№ ${o.num}</b><span class="badge st-${BADGE[o.status]}">${o.status}</span></div><p>Авторский букет</p><p>${o.date}, ${o.slot} · ${o.type === 'courier' ? 'Курьером' : 'Самовывоз'}</p><div class="price" style="font-size:20px">${rub(total(o))}</div></div></button>`).join('') : '<div class="card noo">Здесь пока пусто</div>';
+  $('#olist').innerHTML = list.length ? list.map(o => `<button class="oi ${o.num === sel ? 'sel' : ''}" data-order="${o.num}">${orderPic(o)}<div style="flex:1"><div class="top"><b>№ ${o.num}</b><span class="badge st-${BADGE[o.status]}">${o.status}</span></div><p>Авторский букет</p><p>${o.date}, ${o.slot} · ${o.type === 'courier' ? 'Курьером' : 'Самовывоз'}</p><div class="price" style="font-size:20px">${rub(total(o))}</div></div></button>`).join('') : '<div class="card noo">Здесь пока пусто</div>';
   const o = ORDERS.find(x => x.num === sel);
   $('#odet').innerHTML = !o ? '' : `<div class="card det">
     <div class="h"><b>Заказ № ${o.num}</b><span class="badge st-${BADGE[o.status]}">${o.status}</span></div>
@@ -863,7 +877,7 @@ function rOrders() {
     ${tl(o)}${fin(o) ? '' : '<span class="live">Статус обновляется автоматически, обновлять страницу не нужно</span>'}
     ${o.note ? `<div class="note">${esc(o.note)}</div>` : ''}
     <div class="hr"></div>
-    <div class="comp"><img src="${IMG[o.img]}" alt=""><div><div class="sub">Авторский букет</div>${o.items.map(i => `<p>${esc(i)}</p>`).join('')}</div></div>
+    <div class="comp">${orderPic(o)}<div><div class="sub">Авторский букет</div>${o.items.map(i => `<p>${esc(i)}</p>`).join('')}</div></div>
     <div><div class="sub">${o.type === 'courier' ? 'Доставка' : 'Самовывоз'}</div><div style="font-weight:500">${o.date}, ${o.slot}</div>${o.type === 'courier' ? `<p>${esc(o.addr)}</p>` : '<p>Мастерская Bloomy</p>'}<p>Получатель: ${esc(o.rname)}, ${esc(o.phone)}</p></div>
     <div class="hr"></div>
     <div class="ln"><span>Букет и дополнения</span><b>${rub(o.bouquet)}</b></div><div class="ln"><span>Доставка</span><b>${rub(o.delivery)}</b></div>${o.discount ? `<div class="ln green"><span>Скидка</span><b>−${rub(o.discount)}</b></div>` : ''}
@@ -1143,7 +1157,7 @@ function mapOrder(o) {
   return {id: o.id, num: o.id.slice(0, 8).toUpperCase(), status: ST[o.status], raw: o.status, refund: o.refund_status,
     type: o.fulfillment === 'delivery' ? 'courier' : 'pickup', date: dLong(new Date(o.delivery_date + 'T12:00:00')), slot: SLOT_LABEL[o.slot] || o.slot,
     addr: o.address_text, rname: o.recipient_name, phone: o.recipient_phone, items, bouquet: o.items_total / 100, delivery: o.delivery_price / 100,
-    discount: o.discount / 100, live: !['delivered', 'picked_up', 'cancelled'].includes(o.status), img: 'bouquet', created: Date.parse(o.created_at),
+    parts: o.items.map(i => ({id: i.item_id, type: i.type, qty: i.qty})), discount: o.discount / 100, live: !['delivered', 'picked_up', 'cancelled'].includes(o.status), img: 'bouquet', created: Date.parse(o.created_at),
     paid: wasPaid, cancelAt: toCancel ? ST[toCancel.from] : undefined,
     note: [reason && `Причина отмены: ${reason}.`, refund].filter(Boolean).join(' ')};
 }
@@ -1192,7 +1206,7 @@ function rAccount() {
   $('#accStats').innerHTML = `<div><b>${ORDERS.length}</b><small>${plural(ORDERS.length, 'заказ', 'заказа', 'заказов').split(' ')[1]}</small></div><div><b>${ORDERS.filter(o => !fin(o)).length}</b><small>активных</small></div><div><b>${ADDR.length}</b><small>${plural(ADDR.length, 'адрес', 'адреса', 'адресов').split(' ')[1]}</small></div>`;
   for (const k of ['first', 'last', 'phone', 'birth']) $('#pf_' + k).value = PROF[k] || '';
   $('#pf_mail').value = PROF.email; $('#profSave').disabled = true; $('#profHint').textContent = '';
-  $('#accOrders').innerHTML = ORDERS.slice(0, 2).map(o => `<button class="mini" data-go="orders" data-sel="${o.num}"><img src="${IMG[o.img]}" alt=""><div><b>№ ${o.num} · ${rub(total(o))}</b><small>${o.date}, ${o.slot}</small></div><span class="badge st-${BADGE[o.status]}">${o.status}</span></button>`).join('') || '<div class="empty">Заказов пока нет</div>';
+  $('#accOrders').innerHTML = ORDERS.slice(0, 2).map(o => `<button class="mini" data-go="orders" data-sel="${o.num}">${orderPic(o)}<div><b>№ ${o.num} · ${rub(total(o))}</b><small>${o.date}, ${o.slot}</small></div><span class="badge st-${BADGE[o.status]}">${o.status}</span></button>`).join('') || '<div class="empty">Заказов пока нет</div>';
 }
 $('#profForm').addEventListener('input', () => { $('#profSave').disabled = false; $('#profHint').textContent = 'Есть несохранённые изменения'; });
 $('#profForm').addEventListener('submit', async e => {
