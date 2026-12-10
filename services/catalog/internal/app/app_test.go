@@ -65,17 +65,18 @@ func TestShopWindowIsCachedAndDroppedOnChange(t *testing.T) {
 	if len(e.store.Events) != 1 {
 		t.Fatalf("a change must add catalog.item_changed, got %v", e.store.Events)
 	}
-	// Until the event arrives the cache keeps the old value (eventual consistency).
+	// The change drops the cache at once: the florist reads the new stock right after saving.
 	list, _ = e.svc.Items(ctx, "flower")
-	if list[0].Stock != 300 {
-		t.Fatalf("expected the cached stock before the event, got %d", list[0].Stock)
+	if list[0].Stock != 120 {
+		t.Fatalf("the new stock must be visible right after the change, got %d", list[0].Stock)
 	}
+	// The event drops it again (other copies, a failed first attempt): harmless.
 	if err := e.svc.InvalidateItem(ctx, roseID); err != nil {
 		t.Fatal(err)
 	}
 	list, _ = e.svc.Items(ctx, "flower")
 	if list[0].Stock != 120 {
-		t.Fatalf("after the event the new stock must be visible, got %d", list[0].Stock)
+		t.Fatalf("after the event the stock stays 120, got %d", list[0].Stock)
 	}
 }
 
