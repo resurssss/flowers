@@ -101,6 +101,14 @@ func (f *fakePayments) Void(_ context.Context, orderID string) (string, error) {
 	return domain.PaymentVoided, nil
 }
 
+func (f *fakePayments) Confirm(context.Context, string) (string, error) {
+	return domain.PaymentSucceeded, nil
+}
+
+func (f *fakePayments) Decline(context.Context, string) (string, error) {
+	return domain.PaymentFailed, nil
+}
+
 func (f *fakePayments) set(charge func(string, int64) (string, error), void func(string) (string, error)) {
 	f.mu.Lock()
 	defer f.mu.Unlock()

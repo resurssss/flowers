@@ -48,6 +48,9 @@ func main() {
 	// How long a payment hung by payment_slow stays pending before it succeeds
 	// on its own. 0 (default): never, Order voids it after its five-minute timeout.
 	slowSettle := cfg.Duration("PAYMENT_SLOW_SETTLE", 0)
+	// true: a new payment waits for the buyer on the bank page (confirm or
+	// refuse). false: it succeeds at once (the old behaviour).
+	confirm := cfg.Bool("PAYMENT_CONFIRM", false)
 	if err := cfg.Err(); err != nil {
 		fail(log, "bad configuration", err)
 	}
@@ -78,6 +81,7 @@ func main() {
 	s.AddReadyCheck("postgres", pool.Ping) // not RabbitMQ: the service keeps working while the broker is down
 	apidocs.Register(s.Public, "/payment", spec)
 	svc := app.New(pool, app.NewMetrics(s.Registry), slowSettle)
+	svc.RequireConfirmation(confirm)
 	api.Register(s, verifier, svc, log)
 
 	mq := rabbitmq.NewManager(rabbitURL, log)

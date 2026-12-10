@@ -242,3 +242,64 @@ func TestSettleDisabledByDefault(t *testing.T) {
 		t.Fatalf("got %d, %v", n, err)
 	}
 }
+
+// With confirmation on, a new payment waits for the buyer on the bank page.
+func TestBankPageConfirmAndDecline(t *testing.T) {
+	svc, pool := setup(t, 0)
+	svc.RequireConfirmation(true)
+	ctx := context.Background()
+	paid, refused, failed := uuid.NewString(), uuid.NewString(), uuid.NewString()
+
+	for _, id := range []string{paid, refused} {
+		if st, err := svc.Charge(ctx, id, 50000); err != nil || st != domain.PaymentPending {
+			t.Fatalf("a new payment waits for the buyer: %s, %v", st, err)
+		}
+	}
+	// the demo flag still declines at once
+	flags(t, svc, true, false)
+	if st, _ := svc.Charge(ctx, failed, 50000); st != domain.PaymentFailed {
+		t.Fatalf("payment_fail: %s", st)
+	}
+	flags(t, svc, false, false)
+
+	if st, err := svc.Confirm(ctx, paid); err != nil || st != domain.PaymentSucceeded {
+		t.Fatalf("confirm: %s, %v", st, err)
+	}
+	if st, err := svc.Confirm(ctx, paid); err != nil || st != domain.PaymentSucceeded {
+		t.Fatalf("a second click must be harmless: %s, %v", st, err)
+	}
+	if _, err := svc.Decline(ctx, paid); !errors.Is(err, app.ErrNotPending) {
+		t.Fatalf("decline of a paid payment: %v", err)
+	}
+
+	if st, err := svc.Decline(ctx, refused); err != nil || st != domain.PaymentFailed {
+		t.Fatalf("decline: %s, %v", st, err)
+	}
+	if _, err := svc.Confirm(ctx, refused); !errors.Is(err, app.ErrNotPending) {
+		t.Fatalf("confirm of a refused payment: %v", err)
+	}
+	if _, err := svc.Confirm(ctx, uuid.NewString()); !errors.Is(err, app.ErrNoPayment) {
+		t.Fatalf("no such payment: %v", err)
+	}
+
+	// a voided payment (the five minutes ran out) cannot be confirmed
+	late := uuid.NewString()
+	if _, err := svc.Charge(ctx, late, 1000); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := svc.Void(ctx, late); err != nil {
+		t.Fatal(err)
+	}
+	if st, err := svc.Confirm(ctx, late); !errors.Is(err, app.ErrNotPending) || st != domain.PaymentVoided {
+		t.Fatalf("confirm after void: %s, %v", st, err)
+	}
+
+	// exactly one event per decision, none for repeated clicks
+	got := map[string]int{}
+	for _, ty := range outboxTypes(t, pool) {
+		got[ty]++
+	}
+	if got[events.PaymentSucceeded] != 1 || got[events.PaymentFailed] != 1 {
+		t.Fatalf("events: %v", got)
+	}
+}

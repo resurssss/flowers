@@ -34,6 +34,8 @@ var (
 	ErrNotFound = errors.New("order not found")
 	// ErrCancelNotAllowed: the order is already handed over, done or cancelled (409).
 	ErrCancelNotAllowed = errors.New("the order cannot be cancelled in this status")
+	// ErrPayNotAllowed: the order does not wait for a payment any more, so the bank page has nothing to answer (409).
+	ErrPayNotAllowed = errors.New("the order is not waiting for payment")
 	// ErrAdvanceNotAllowed: the florist cannot move the order from this status (409).
 	ErrAdvanceNotAllowed = errors.New("the order cannot be moved from this status")
 	// ErrPaymentUnavailable: Payment does not answer, so the payment cannot be voided (503).

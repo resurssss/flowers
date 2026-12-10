@@ -43,6 +43,8 @@ func Register(s *server.Server, v *auth.Verifier, hub *sse.Hub, svc *app.Service
 	s.Public.Handle("GET /orders", staffOrBuyer(http.HandlerFunc(h.list)))
 	s.Public.Handle("GET /orders/{id}", staffOrBuyer(http.HandlerFunc(h.get)))
 	s.Public.Handle("POST /orders/{id}/cancel", buyer(http.HandlerFunc(h.cancel)))
+	s.Public.Handle("POST /orders/{id}/pay/confirm", buyer(http.HandlerFunc(h.payConfirm)))
+	s.Public.Handle("POST /orders/{id}/pay/decline", buyer(http.HandlerFunc(h.payDecline)))
 	s.Public.Handle("POST /orders/{id}/advance", florist(http.HandlerFunc(h.advance)))
 }
 
@@ -227,6 +229,46 @@ func (h *handler) get(w http.ResponseWriter, r *http.Request) {
 	h.reply(w, r, err, func() { httpx.WriteJSON(w, http.StatusOK, detailBody(d)) })
 }
 
+// payConfirm godoc
+//
+//	@Summary		Bank page: "I paid" (buyer)
+//	@Description	The buyer confirms the payment of an order that waits for it (awaiting_payment). The order becomes paid. A second call on a paid order answers 200 again.
+//	@Tags			orders
+//	@Security		BearerAuth
+//	@Produce		json
+//	@Param			id	path		string	true	"order id"
+//	@Success		200	{object}	OrderBody
+//	@Failure		404	{object}	map[string]any
+//	@Failure		409	{object}	map[string]any	"pay_not_allowed: the order does not wait for payment (it was cancelled or the five minutes ran out)"
+//	@Failure		503	{object}	map[string]any	"payment service does not answer, nothing changed"
+//	@Router			/orders/{id}/pay/confirm [post]
+func (h *handler) payConfirm(w http.ResponseWriter, r *http.Request) { h.payAnswer(w, r, true) }
+
+// payDecline godoc
+//
+//	@Summary		Bank page: "decline the payment" (buyer)
+//	@Description	The buyer refuses to pay: the payment fails, the order is cancelled (cancel_reason payment_failed) and the reservation is released.
+//	@Tags			orders
+//	@Security		BearerAuth
+//	@Produce		json
+//	@Param			id	path		string	true	"order id"
+//	@Success		200	{object}	OrderBody
+//	@Failure		404	{object}	map[string]any
+//	@Failure		409	{object}	map[string]any	"pay_not_allowed"
+//	@Failure		503	{object}	map[string]any
+//	@Router			/orders/{id}/pay/decline [post]
+func (h *handler) payDecline(w http.ResponseWriter, r *http.Request) { h.payAnswer(w, r, false) }
+
+func (h *handler) payAnswer(w http.ResponseWriter, r *http.Request, confirm bool) {
+	id, _ := auth.FromContext(r.Context())
+	orderID, ok := orderID(w, r)
+	if !ok {
+		return
+	}
+	o, err := h.svc.PayAnswer(r.Context(), orderID, id.UserID, confirm)
+	h.reply(w, r, err, func() { httpx.WriteJSON(w, http.StatusOK, orderBody(o)) })
+}
+
 // cancel godoc
 //
 //	@Summary		Cancel an order (buyer)
@@ -283,6 +325,8 @@ func (h *handler) reply(w http.ResponseWriter, r *http.Request, err error, ok fu
 		httpx.Error(w, http.StatusNotFound, "not_found", "order not found")
 	case errors.Is(err, app.ErrCancelNotAllowed):
 		httpx.Error(w, http.StatusConflict, "cancel_not_allowed", "the order cannot be cancelled in its status")
+	case errors.Is(err, app.ErrPayNotAllowed):
+		httpx.Error(w, http.StatusConflict, "pay_not_allowed", "the order is not waiting for payment")
 	case errors.Is(err, app.ErrAdvanceNotAllowed):
 		httpx.Error(w, http.StatusConflict, "advance_not_allowed", "the order cannot be moved from its status")
 	case errors.Is(err, app.ErrPaymentUnavailable):

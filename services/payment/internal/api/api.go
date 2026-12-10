@@ -5,6 +5,7 @@
 package api
 
 import (
+	"context"
 	"errors"
 	"log/slog"
 	"net/http"
@@ -32,6 +33,8 @@ func Register(s *server.Server, v *auth.Verifier, svc *app.Service, log *slog.Lo
 
 	s.Internal.HandleFunc("POST /payments", h.charge)
 	s.Internal.HandleFunc("POST /payments/{order_id}/void", h.void)
+	s.Internal.HandleFunc("POST /payments/{order_id}/confirm", h.confirm)
+	s.Internal.HandleFunc("POST /payments/{order_id}/decline", h.decline)
 }
 
 // FlagsBody is the state of the demo flags.
@@ -161,6 +164,51 @@ func (h *handler) void(w http.ResponseWriter, r *http.Request) {
 	status, err := h.svc.Void(r.Context(), orderID)
 	switch {
 	case errors.Is(err, app.ErrNotVoidable):
+		httpx.WriteJSON(w, http.StatusConflict, StatusBody{Status: status})
+	case err != nil:
+		h.internal(w, r, err)
+	default:
+		httpx.WriteJSON(w, http.StatusOK, StatusBody{Status: status})
+	}
+}
+
+// confirm godoc
+//
+//	@Summary		The buyer confirms the payment on the bank page (internal port 8081)
+//	@Description	A pending payment becomes succeeded and payment.succeeded goes to Order. Called by Order after it checked that the order is the buyer's. Idempotent.
+//	@Tags			internal
+//	@Produce		json
+//	@Param			order_id	path		string	true	"order id"
+//	@Success		200			{object}	StatusBody
+//	@Failure		404			{object}	map[string]any
+//	@Failure		409			{object}	StatusBody	"the payment is failed, voided or refunded"
+//	@Router			/payments/{order_id}/confirm [post]
+func (h *handler) confirm(w http.ResponseWriter, r *http.Request) { h.settle(w, r, h.svc.Confirm) }
+
+// decline godoc
+//
+//	@Summary		The buyer refuses the payment on the bank page (internal port 8081)
+//	@Description	A pending payment becomes failed and payment.failed goes to Order, which cancels the order. Idempotent.
+//	@Tags			internal
+//	@Produce		json
+//	@Param			order_id	path		string	true	"order id"
+//	@Success		200			{object}	StatusBody
+//	@Failure		404			{object}	map[string]any
+//	@Failure		409			{object}	StatusBody	"the payment is succeeded, voided or refunded"
+//	@Router			/payments/{order_id}/decline [post]
+func (h *handler) decline(w http.ResponseWriter, r *http.Request) { h.settle(w, r, h.svc.Decline) }
+
+func (h *handler) settle(w http.ResponseWriter, r *http.Request, do func(context.Context, string) (string, error)) {
+	orderID := r.PathValue("order_id")
+	if !validID(orderID) {
+		httpx.Error(w, http.StatusBadRequest, "bad_order_id", "order_id must be a UUID")
+		return
+	}
+	status, err := do(r.Context(), orderID)
+	switch {
+	case errors.Is(err, app.ErrNoPayment):
+		httpx.Error(w, http.StatusNotFound, "no_payment", err.Error())
+	case errors.Is(err, app.ErrNotPending):
 		httpx.WriteJSON(w, http.StatusConflict, StatusBody{Status: status})
 	case err != nil:
 		h.internal(w, r, err)

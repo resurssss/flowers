@@ -41,6 +41,8 @@ Nginx отрезает `/api`: `/api/catalog/items` → сервис `catalog:80
 | Вызов | Тело | Ответ |
 |---|---|---|
 | `POST /payments` | `{order_id, amount}` | 200 `{status}`: `pending`, `succeeded` или `failed`. Идемпотентно по `order_id`. Флаги `payment_fail` и `payment_slow` влияют только на этот вызов. Итог платежа из `pending` приходит событием `payment.succeeded` или `payment.failed`. |
+| `POST /payments/{order_id}/confirm` | — | Страница банка: «я оплатил». `pending` → `succeeded`, событие `payment.succeeded`. 200 `{status: succeeded}` (повтор тоже); 409 `{status}`, если платёж уже `failed`, `voided` или `refunded`; 404, если платежа нет. Вызывает Order после проверки, что заказ принадлежит покупателю. |
+| `POST /payments/{order_id}/decline` | — | Страница банка: «отклонить платёж». `pending` → `failed`, событие `payment.failed`, Order отменяет заказ. Ответы как у `confirm`. |
 | `POST /payments/{order_id}/void` | — | 200 `{status: voided}` или `{status: failed}`; 409 `{status: succeeded}`: платёж успел пройти. |
 
 Refund только по событию `order.cancelled` с `restock=true`, результат уходит событием `payment.refunded`.
@@ -81,7 +83,7 @@ Order считает ответ `pending` нормальным ответом (�
 
 В ответах 402, 409 и 503 есть `order_id`. Повтор с тем же `Idempotency-Key` возвращает тот же результат и не создаёт второй заказ.
 
-Остальное: `GET /api/orders` (покупатель свои, флорист все; `?status=&limit=&offset=`), `GET /api/orders/{id}` (с историей статусов), `POST /api/orders/{id}/cancel`, `POST /api/orders/{id}/advance` (флорист), `GET /api/orders/slots?date=`, `POST /api/orders/promo/check`, `GET /api/orders/stream` (SSE, событие `status`). Суммы в копейках. Заказ в статусе `reserving` в списках не показывается.
+Остальное: `GET /api/orders` (покупатель свои, флорист все; `?status=&limit=&offset=`), `GET /api/orders/{id}` (с историей статусов), `POST /api/orders/{id}/cancel`, `POST /api/orders/{id}/pay/confirm` и `/pay/decline` (покупатель отвечает на странице банка: оплатил или отклонил; 409 `pay_not_allowed`, если заказ уже не ждёт оплаты), `POST /api/orders/{id}/advance` (флорист), `GET /api/orders/slots?date=`, `POST /api/orders/promo/check`, `GET /api/orders/stream` (SSE, событие `status`). Суммы в копейках. Заказ в статусе `reserving` в списках не показывается.
 
 ## События RabbitMQ
 
