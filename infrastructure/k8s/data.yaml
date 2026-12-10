@@ -220,12 +220,11 @@ spec:
       labels: { app: minio }
     spec:
       securityContext:
-        fsGroup: 65532 # the user of the Chainguard image
+        fsGroup: 1001 # the user of the Bitnami image
       containers:
         - name: minio
-          # Chainguard gives free images only as :latest, so it is pinned by digest (as in compose).
-          image: cgr.dev/chainguard/minio:latest@sha256:b76ffa2ab2e8ce1e2616995370c6c512c8acca40643f3c4240be6b1a67ae504c
-          args: ["server", "/data", "--console-address", ":9001"]
+          # same image as in compose (minio/minio left Docker Hub, Chainguard needs a login)
+          image: bitnamilegacy/minio:2025.7.23
           ports:
             - { name: s3, containerPort: 9000 }
             - { name: console, containerPort: 9001 }
@@ -234,8 +233,9 @@ spec:
               valueFrom: { secretKeyRef: { name: bloomy-secrets, key: MINIO_ROOT_USER } }
             - name: MINIO_ROOT_PASSWORD
               valueFrom: { secretKeyRef: { name: bloomy-secrets, key: MINIO_ROOT_PASSWORD } }
+            - { name: MINIO_CONSOLE_PORT_NUMBER, value: "9001" }
           volumeMounts:
-            - { name: data, mountPath: /data }
+            - { name: data, mountPath: /bitnami/minio/data }
           readinessProbe:
             httpGet: { path: /minio/health/ready, port: s3 }
             periodSeconds: 10
@@ -265,7 +265,7 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: mc
-          image: cgr.dev/chainguard/minio-client:latest-dev@sha256:cc18fac4761259b11368a15aa10195355a99c8dad205e5e19b4f2ab5b4d15eb8
+          image: bitnamilegacy/minio-client:2025.7.21
           command: ["/bin/sh", "-c"]
           args:
             - |
