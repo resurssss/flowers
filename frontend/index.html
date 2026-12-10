@@ -634,9 +634,9 @@ const LAYOUT = {
   size:{rose:1,hydr:1.25,lily:1.15,alst:1.05,ranun:.95,peony:1.2,eust:1,tulip:.85},
   big:['hydr','peony','lily','rose','eust','alst','ranun','tulip'],
   tiers:{
-    s:{id:'s', rim:.34, ar:1.46, cy:.055, ry:1, tip:102, bow:.42, knot:.75, vase:.53, clip:'0 37%,22% 41%,50% 47%,78% 41%,100% 37%,100% 100%,0 100%'},
-    m:{id:'m', rim:.27, ar:.85, cy:.22, ry:.95, k:.43, tip:99, bow:.28, knot:.86, vase:.62, clip:'0 30%,25% 38%,50% 45%,75% 38%,100% 30%,100% 100%,0 100%'},
-    l:{id:'l', rim:.33, ar:.56, cy:.27, ry:.85, k:.41, tip:95, bow:.23, knot:.87, vase:.66, clip:'0 36%,25% 46%,50% 52%,75% 46%,100% 36%,100% 100%,0 100%'}},
+    s:{id:'s', rim:.2, ar:1.46, cy:.055, ry:1, tip:102, bow:.42, knot:.75, vase:.53, clip:'0 21%,9% 33%,26% 41%,59% 45%,78% 37%,88% 30%,100% 20%,100% 100%,0 100%'},
+    m:{id:'m', rim:.24, ar:.85, cy:.22, ry:.95, k:.43, tip:99, bow:.28, knot:.86, vase:.62, clip:'0 25%,11% 40%,24% 50%,51% 57%,74% 51%,90% 40%,100% 25%,100% 100%,0 100%'},
+    l:{id:'l', rim:.24, ar:.56, cy:.36, ry:.72, k:.37, tip:95, bow:.23, knot:.87, vase:.66, clip:'0 24%,13% 47%,28% 57%,53% 63%,74% 55%,90% 40%,100% 24%,100% 100%,0 100%'}},
   bow:['coral','pink','cream','blue','green','lilac'], max:121};
 function bqHash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return ((h >>> 0) % 10000) / 10000; }
 function bqStage(o) { // o: {q:{id:n}, wrap, rib, adds:[]}
@@ -661,10 +661,14 @@ function bqStage(o) { // o: {q:{id:n}, wrap, rib, adds:[]}
     const w = Math.min(32 * g, cell * 2.05) * L.size[it.id];
     return {id:it.id, x:cx + rx * r * Math.cos(t), y:cy + ry * r * Math.sin(t) - (1 - r * r) * 5 * (g - 1), w};
   }).sort((a, b) => a.y - b.y);
-  // The mask below cuts flowers by the wrap's outline, so a bloom that hangs below the rim is cut in half
-  // (a big hydrangea at the edge). Lift the whole cluster until every bloom (the top 2/3 of its picture) sits above the rim.
-  const rimW = wTop + T.rim * wH, drop = Math.max(0, ...fl.map(f => f.y + .33 * f.w - rimW));
-  for (const f of fl) f.y -= drop;
+  // Keep every bloom over the wrap: a head may not reach past the wrap's side edges (the picture of a flower
+  // has a transparent margin, so 90% of its width counts; the edges of the wrap picture are thin petal tips,
+  // so 5% on each side is left out). A head wider than the wrap is made smaller.
+  for (const f of fl) {
+    f.w = Math.min(f.w, wW);
+    const half = f.w * .45, lo = wL + wW * .05 + half, hi = wL + wW * .95 - half;
+    f.x = Math.min(Math.max(f.x, lo), hi);
+  }
   const ad = new Set(o.adds), vase = ad.has('vase'), wrap = 'L_w_' + o.wrap + (T.id === 's' ? '' : '_' + T.id);
   const p = (k, x, y, w, z, cls = '', st = '') => `<img class="ly ${cls}" src="${IMG[k]}" alt="" style="left:${x}cqw;top:${y}cqw;width:${w}cqw;z-index:${z};${st}">`;
   const box = {x0:wL, x1:wL + wW, y0:wTop}, grow = (x0, x1, y0) => { box.x0 = Math.min(box.x0, x0); box.x1 = Math.max(box.x1, x1); box.y0 = Math.min(box.y0, y0); };
@@ -672,7 +676,9 @@ function bqStage(o) { // o: {q:{id:n}, wrap, rib, adds:[]}
   let h = '';
   if (ad.has('balloons')) { const x = Math.min(-1, box.x0 - 4), y = box.y0 - 2; h += p('L_balloons', x, y, 31, 1); grow(x, x + 31, y); }
   h += p(wrap, wL, wTop, wW, 2);
-  // flowers: visible above the rim; below it only inside the wrap's silhouette
+  // Layers: the whole wrap (its back), the flowers (above the rim, below it only inside the wrap's
+  // silhouette), then the wrap again clipped to its front fold, which covers the stems and the lower blooms.
+  // T.clip traces the front fold of each wrap picture (S, M, L), in % of the picture.
   const O = 100, rimY = wTop + T.rim * wH + O;
   const mk = `linear-gradient(#000,#000) 0 0/100% ${rimY}cqw no-repeat,url(${IMG[wrap]}) ${wL + O}cqw ${wTop + O}cqw/${wW}cqw auto no-repeat`;
   h += `<div class="bqFl" style="-webkit-mask:${mk};mask:${mk}">` + fl.map(f => p('L_' + f.id, f.x - f.w / 2 + O, f.y - f.w * .33 + O, f.w, 3)).join('') + '</div>';
