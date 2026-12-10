@@ -149,6 +149,28 @@ func (p *Payment) Void(ctx context.Context, orderID string) (string, error) {
 	return body.Status, nil
 }
 
+// Confirm is POST /payments/{order_id}/confirm: the buyer paid on the bank page.
+func (p *Payment) Confirm(ctx context.Context, orderID string) (string, error) {
+	return p.answer(ctx, orderID, "confirm")
+}
+
+// Decline is POST /payments/{order_id}/decline: the buyer refused to pay.
+func (p *Payment) Decline(ctx context.Context, orderID string) (string, error) {
+	return p.answer(ctx, orderID, "decline")
+}
+
+func (p *Payment) answer(ctx context.Context, orderID, action string) (string, error) {
+	res, err := p.c.Do(ctx, http.MethodPost, p.base+"/payments/"+url.PathEscape(orderID)+"/"+action, nil)
+	if err != nil || res.Failed {
+		return "", unavailable("payment", res, err)
+	}
+	var body statusBody
+	if (res.Status != http.StatusOK && res.Status != http.StatusConflict) || res.JSON(&body) != nil {
+		return "", &app.UnavailableError{Service: "payment", Sent: true, Cause: fmt.Errorf("unexpected answer %d: %s", res.Status, errorMessage(res.Body))}
+	}
+	return body.Status, nil
+}
+
 func errorMessage(body []byte) string {
 	var e struct {
 		Error struct {

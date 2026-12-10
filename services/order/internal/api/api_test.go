@@ -47,6 +47,8 @@ type payments struct{ charge, void string }
 
 func (p *payments) Charge(context.Context, string, int64) (string, error) { return p.charge, nil }
 func (p *payments) Void(context.Context, string) (string, error)          { return p.void, nil }
+func (p *payments) Confirm(context.Context, string) (string, error)       { return "succeeded", nil }
+func (p *payments) Decline(context.Context, string) (string, error)       { return "failed", nil }
 
 type fixture struct {
 	h        http.Handler
@@ -336,5 +338,45 @@ func TestPromoAndSlots(t *testing.T) {
 	}
 	if rec := f.do("GET", "/orders/slots", "", tok); rec.Code != 400 {
 		t.Fatalf("no date: %d", rec.Code)
+	}
+}
+
+// The bank page: a payment that waits for the buyer is confirmed or refused by
+// the buyer, and only by its owner.
+func TestBankPageConfirmAndDecline(t *testing.T) {
+	f := setup(t)
+	f.pay.charge, f.pay.void = "pending", "voided"
+	user := uuid.NewString()
+	tok := f.token("buyer", user)
+	place := func() string {
+		rec := f.do("POST", "/orders", f.body(nil), tok, "Idempotency-Key", uuid.NewString())
+		if rec.Code != 202 || decode(t, rec)["status"] != "awaiting_payment" {
+			t.Fatalf("%d %s", rec.Code, rec.Body)
+		}
+		return decode(t, rec)["id"].(string)
+	}
+
+	paid, refused := place(), place()
+
+	if rec := f.do("POST", "/orders/"+paid+"/pay/confirm", "", f.token("buyer", uuid.NewString())); rec.Code != 404 {
+		t.Fatalf("someone else's order: %d %s", rec.Code, rec.Body)
+	}
+	rec := f.do("POST", "/orders/"+paid+"/pay/confirm", "", tok)
+	if rec.Code != 200 || decode(t, rec)["status"] != "paid" {
+		t.Fatalf("confirm: %d %s", rec.Code, rec.Body)
+	}
+	if rec := f.do("POST", "/orders/"+paid+"/pay/confirm", "", tok); rec.Code != 200 {
+		t.Fatalf("a second click: %d %s", rec.Code, rec.Body)
+	}
+	if rec := f.do("POST", "/orders/"+paid+"/pay/decline", "", tok); rec.Code != 409 || errCode(t, rec) != "pay_not_allowed" {
+		t.Fatalf("decline of a paid order: %d %s", rec.Code, rec.Body)
+	}
+
+	rec = f.do("POST", "/orders/"+refused+"/pay/decline", "", tok)
+	if o := decode(t, rec); rec.Code != 200 || o["status"] != "cancelled" || o["cancel_reason"] != "payment_failed" {
+		t.Fatalf("decline: %d %s", rec.Code, rec.Body)
+	}
+	if rec := f.do("POST", "/orders/"+refused+"/pay/confirm", "", tok); rec.Code != 409 {
+		t.Fatalf("confirm of a cancelled order: %d %s", rec.Code, rec.Body)
 	}
 }

@@ -26,6 +26,10 @@ var (
 	ErrAmountMismatch = errors.New("the order already has a payment of another amount")
 	// ErrNotVoidable: the money is taken (succeeded) or already returned (refunded).
 	ErrNotVoidable = errors.New("payment is already succeeded")
+	// ErrNoPayment: Payment has no payment of this order.
+	ErrNoPayment = errors.New("no payment of this order")
+	// ErrNotPending: the payment is already failed, voided or refunded, so the buyer cannot confirm or refuse it.
+	ErrNotPending = errors.New("the payment is not waiting for confirmation")
 )
 
 // Service is the logic of Payment.
@@ -37,6 +41,9 @@ type Service struct {
 	// it succeeds on its own. 0 means it never does: Order times out after five
 	// minutes and voids it (the demo of the payment_timeout branch).
 	slowSettle time.Duration
+	// confirm: a new payment waits (pending) until the buyer confirms it on the
+	// bank page (Confirm) or refuses it (Decline). Off: a payment succeeds at once.
+	confirm bool
 }
 
 // New creates the service. metrics may be nil (tests).
@@ -47,12 +54,17 @@ func New(pool *pgxpool.Pool, m *Metrics, slowSettle time.Duration) *Service {
 	return &Service{pool: pool, store: store.New(pool), metrics: m, slowSettle: slowSettle}
 }
 
+// RequireConfirmation makes new payments wait for the buyer: Charge answers
+// pending, the buyer confirms or refuses on the bank page (Confirm, Decline).
+// The demo flag payment_fail still declines at once.
+func (s *Service) RequireConfirmation(on bool) { s.confirm = on }
+
 // outcome is what the SBP imitation answers to a new payment.
-func outcome(f store.Flags) string {
+func (s *Service) outcome(f store.Flags) string {
 	switch {
 	case f.Fail:
 		return domain.PaymentFailed
-	case f.Slow:
+	case f.Slow || s.confirm:
 		return domain.PaymentPending
 	}
 	return domain.PaymentSucceeded
@@ -72,7 +84,7 @@ func (s *Service) Charge(ctx context.Context, orderID string, amount int64) (str
 	)
 	err = s.store.Tx(ctx, func(tx pgx.Tx) error {
 		inserted, err = store.Insert(ctx, tx, store.Payment{
-			OrderID: orderID, Amount: amount, Status: outcome(flags), ProviderRef: newRef(),
+			OrderID: orderID, Amount: amount, Status: s.outcome(flags), ProviderRef: newRef(),
 		})
 		if err != nil {
 			return err
@@ -136,6 +148,65 @@ func (s *Service) Void(ctx context.Context, orderID string) (string, error) {
 	}
 	if status == domain.PaymentVoided {
 		s.metrics.voidDone()
+	}
+	return status, nil
+}
+
+// Confirm is the buyer's "I paid" on the bank page: a pending payment succeeds
+// and payment.succeeded goes to Order. It is idempotent: an already succeeded
+// payment answers succeeded. A failed, voided or refunded one is ErrNotPending
+// with its status.
+func (s *Service) Confirm(ctx context.Context, orderID string) (string, error) {
+	return s.settle(ctx, orderID, domain.PaymentSucceeded, events.PaymentSucceeded)
+}
+
+// Decline is "the bank declined" on the bank page: a pending payment fails and
+// payment.failed goes to Order, which cancels the order. Idempotent like Confirm.
+func (s *Service) Decline(ctx context.Context, orderID string) (string, error) {
+	return s.settle(ctx, orderID, domain.PaymentFailed, events.PaymentFailed)
+}
+
+func (s *Service) settle(ctx context.Context, orderID, to, event string) (string, error) {
+	var (
+		status string
+		amount int64
+		moved  bool
+	)
+	err := s.store.Tx(ctx, func(tx pgx.Tx) error {
+		moved = false
+		p, found, err := store.Lock(ctx, tx, orderID)
+		if err != nil {
+			return err
+		}
+		if !found {
+			return ErrNoPayment
+		}
+		status, amount = p.Status, p.Amount
+		switch p.Status {
+		case domain.PaymentPending:
+			if err := store.SetStatus(ctx, tx, orderID, to); err != nil {
+				return err
+			}
+			env, err := events.NewEnvelope(ctx, event, events.PaymentResultPayload{OrderID: orderID, Amount: p.Amount})
+			if err != nil {
+				return err
+			}
+			status, moved = to, true
+			return outbox.Add(ctx, tx, env)
+		case to:
+			return nil
+		}
+		return ErrNotPending
+	})
+	if err != nil {
+		return status, err
+	}
+	if moved {
+		if to == domain.PaymentSucceeded {
+			s.metrics.settled(amount)
+		} else {
+			s.metrics.declined()
+		}
 	}
 	return status, nil
 }

@@ -48,6 +48,8 @@ spec:
               valueFrom: { configMapKeyRef: { name: bloomy-config, key: LOG_LEVEL } }
             - name: PAYMENT_SLOW_SETTLE
               valueFrom: { configMapKeyRef: { name: bloomy-config, key: PAYMENT_SLOW_SETTLE } }
+            - name: PAYMENT_CONFIRM
+              valueFrom: { configMapKeyRef: { name: bloomy-config, key: PAYMENT_CONFIRM } }
           # The service may start before its database, broker or Account is ready:
           # it retries by itself, the startup probe gives it up to 3 minutes.
           startupProbe:

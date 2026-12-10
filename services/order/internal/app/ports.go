@@ -27,6 +27,12 @@ type Payments interface {
 	// failed (the order may be cancelled) or succeeded (the money is taken).
 	// Error: *UnavailableError.
 	Void(ctx context.Context, orderID string) (status string, err error)
+	// Confirm and Decline are the buyer's answer on the bank page: the pending
+	// payment succeeds or fails. The status is the state after the call
+	// (a payment that is already voided or failed answers that status, no error).
+	// Error: *UnavailableError.
+	Confirm(ctx context.Context, orderID string) (status string, err error)
+	Decline(ctx context.Context, orderID string) (status string, err error)
 }
 
 // ReservedItem is a position of a reservation with the current catalog data.

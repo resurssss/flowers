@@ -53,6 +53,9 @@ func (m *Metrics) settled(amount int64) {
 	m.revenue.Add(float64(amount))
 }
 
+// declined: a pending payment was refused on the bank page.
+func (m *Metrics) declined() { m.payments.WithLabelValues(domain.PaymentFailed).Inc() }
+
 func (m *Metrics) voidDone() { m.payments.WithLabelValues(domain.PaymentVoided).Inc() }
 
 func (m *Metrics) refunded(amount int64) {

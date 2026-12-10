@@ -2,6 +2,7 @@ package app
 
 import (
 	"context"
+	"errors"
 	"slices"
 	"time"
 
@@ -72,6 +73,51 @@ func (s *Service) Cancel(ctx context.Context, id, userID string) (store.Order, e
 		return store.Order{}, err
 	}
 	return res, nil
+}
+
+// PayAnswer is the answer of the buyer on the bank page: "I paid" (confirm) or
+// "decline". The buyer must own the order and it must wait for the payment.
+// Payment takes the answer and publishes the result; Order moves the order at
+// once as well (the event that follows finds it moved and does nothing).
+func (s *Service) PayAnswer(ctx context.Context, id, userID string, confirm bool) (store.Order, error) {
+	o, found, err := store.GetOrder(ctx, s.pool, id)
+	if err != nil {
+		return store.Order{}, err
+	}
+	if !found || o.UserID != userID {
+		return store.Order{}, ErrNotFound
+	}
+	if o.Status != domain.OrderAwaitingPayment {
+		// a second click: the answer is already applied
+		if (confirm && IsPaidStatus(o.Status)) ||
+			(!confirm && o.Status == domain.OrderCancelled && o.CancelReason == ReasonPaymentFailed) {
+			return o, nil
+		}
+		return store.Order{}, ErrPayNotAllowed
+	}
+
+	answer := s.payments.Decline
+	if confirm {
+		answer = s.payments.Confirm
+	}
+	status, err := answer(ctx, id)
+	if err != nil {
+		s.log.WarnContext(ctx, "pay answer: payment does not answer", "order_id", id, "error", err)
+		return store.Order{}, ErrPaymentUnavailable
+	}
+	switch status {
+	case domain.PaymentSucceeded:
+		return s.markPaid(ctx, id)
+	case domain.PaymentFailed:
+		o, err = s.cancelUnpaid(ctx, id, ReasonPaymentFailed, true)
+	default: // voided: the five minutes ran out
+		o, err = s.cancelUnpaid(ctx, id, ReasonPaymentTimeout, true)
+	}
+	var rej *RejectError
+	if errors.As(err, &rej) {
+		err = nil // the cancellation is the answer, the order shows it
+	}
+	return o, err
 }
 
 // Advance is the button "Next status" of the florist.

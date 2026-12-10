@@ -382,6 +382,21 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
 <section class="view" id="v-done"><div class="wrap"><div class="card done" id="doneBox"></div></div></section>
 
 <style>
+.bank{max-width:460px;margin:0 auto;text-align:center;padding:32px 30px}
+.bank .bk{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;color:var(--mu);letter-spacing:.04em;font-size:13px;text-transform:uppercase}
+.bank .bk i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#5b2bd6,#e2358f 55%,#f6a21a);display:inline-block}
+.bank .sum{font-size:clamp(44px,8vw,58px);line-height:1.1;margin:18px 0 4px;font-weight:700}
+.bank .qr{width:188px;height:188px;margin:18px auto 14px;padding:10px;border:1px solid var(--line,#e6e0d8);border-radius:14px;background:#fff}
+.bank .qr svg{width:100%;height:100%;display:block}
+.bank .left{font-size:15px;color:var(--mu);margin-bottom:20px}
+.bank .left b{color:var(--tx,#222);font-variant-numeric:tabular-nums}
+.bank .left.late b{color:#c0392b}
+.bank .btns{display:flex;flex-direction:column;gap:10px}
+.bank .sm{font-size:12px;color:var(--mu);margin-top:16px}
+</style>
+<section class="view" id="v-bank"><div class="wrap"><div class="card bank" id="bankBox"></div></div></section>
+
+<style>
 .tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin:22px 0 28px;flex-wrap:wrap}
 .tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;font-weight:600;color:var(--mu);margin-bottom:-1px;min-height:44px}
 .tabs button.on{color:var(--g);border-color:var(--g)}
@@ -856,14 +871,64 @@ const canCancel = o => ['Ожидает оплаты', 'Принят', 'Соби
 const total = o => o.bouquet + o.delivery - o.discount;
 
 function rDone() {
-  const o = ORDERS[0]; if (!o) return;
+  const o = ORDERS.find(x => x.num === sel) || ORDERS[0]; if (!o) return;
   const wait = o.raw === 'awaiting_payment' || o.raw === 'payment_timeout';
   $('#doneBox').innerHTML = `<img src="${IMG.lilyok}" alt="Розовая лилия"><h1>Заказ оформлен</h1>
     <p class="muted" style="max-width:520px;margin:0 auto">${wait ? 'Ждём подтверждение оплаты от банка. Статус обновится сам, как только оплата пройдёт.' : 'Оплата прошла успешно. Флорист скоро начнёт собирать ваш букет, а статус можно отслеживать в «Моих заказах».'}</p>
     <div class="facts"><div><small>Номер заказа</small><b>№ ${o.num}</b></div><div><small>${o.type === 'courier' ? 'Дата доставки' : 'Самовывоз'}</small><b>${o.date}, ${o.slot}</b></div><div><small>${wait ? 'К оплате' : 'Оплачено'}</small><b>${rub(total(o))}</b></div></div>
     ${tl(o)}<span class="live">Статус обновляется автоматически</span>
-    <div class="row" style="justify-content:center;margin-top:26px"><button class="btn" data-go="orders" data-sel="${o.num}">К моим заказам <span aria-hidden="true">›</span></button>${canCancel(o) ? `<button class="btn out" data-cancel="${o.num}">Отменить заказ</button>` : ''}</div>`;
+    <div class="row" style="justify-content:center;margin-top:26px">${o.raw === 'awaiting_payment' ? `<button class="btn" data-bank="${o.id}">Перейти к оплате <span aria-hidden="true">›</span></button>` : ''}<button class="btn ${o.raw === 'awaiting_payment' ? 'out' : ''}" data-go="orders" data-sel="${o.num}">К моим заказам <span aria-hidden="true">›</span></button>${canCancel(o) ? `<button class="btn out" data-cancel="${o.num}">Отменить заказ</button>` : ''}</div>`;
 }
+// ---- the bank page: a payment waits for the buyer, who confirms or refuses it (POST /orders/{id}/pay/...) ----
+let BANK = null, bankTimer = null;
+const PAY_WINDOW = 5 * 60e3;   // Order voids a payment that hangs longer (board, 5b)
+function qrSvg(seed) {          // a picture, not a real QR code: three finder squares and a pattern from the order id
+  let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  const n = 25, cell = [], isEye = (x, y) => (x < 8 && y < 8) || (x >= n - 8 && y < 8) || (x < 8 && y >= n - 8);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+    if (!isEye(x, y) && h % 100 < 48) cell.push(`<rect x="${x}" y="${y}" width="1" height="1"/>`);
+  }
+  const eye = (x, y) => `<path fill-rule="evenodd" d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
+  return `<svg viewBox="0 0 ${n} ${n}" fill="#1d1a16" shape-rendering="crispEdges" role="img" aria-label="QR-код оплаты">${cell.join('')}${eye(0, 0)}${eye(n - 7, 0)}${eye(0, n - 7)}</svg>`;
+}
+function rBank() {
+  clearInterval(bankTimer);
+  const o = ORDERS.find(x => x.id === BANK);
+  if (!o) { location.hash = 'orders'; return; }
+  if (o.raw !== 'awaiting_payment') {   // the answer came (an event, another tab, the five minutes ran out)
+    sel = o.num; go(o.paid ? 'done' : 'orders'); return;
+  }
+  const end = o.created + PAY_WINDOW;
+  $('#bankBox').innerHTML = `<div class="bk"><i></i>Оплата по СБП</div>
+    <div class="sum">${rub(total(o))}</div><div class="muted">Заказ № ${o.num} · Bloomy</div>
+    <div class="qr">${qrSvg(o.id)}</div>
+    <div class="left" id="bankLeft"></div>
+    <div class="btns"><button class="btn wide" data-pay-yes>Оплатить ${rub(total(o))}</button><button class="btn out wide" data-pay-no>Отклонить платёж</button></div>
+    <div class="sm">Имитация банка: деньги не списываются. Если не подтвердить оплату за 5 минут, заказ отменится сам, а цветы вернутся в наличие.</div>`;
+  let polled = 0;
+  const tick = () => {
+    const ms = end - Date.now(), el = $('#bankLeft'); if (!el) return clearInterval(bankTimer);
+    if (ms > 0) { const s = Math.ceil(ms / 1000); el.className = 'left'; el.innerHTML = `Платёж ждёт подтверждения: <b>${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</b>`; return; }
+    el.className = 'left late'; el.innerHTML = '<b>Время вышло.</b> Проверяем платёж…';
+    if (Date.now() - polled > 3000) { polled = Date.now(); refreshOrder(o.id); }
+  };
+  tick(); bankTimer = setInterval(tick, 1000);
+}
+async function bankAnswer(yes, btn) {
+  const o = ORDERS.find(x => x.id === BANK); if (!o) return;
+  $$('#bankBox button').forEach(b => b.disabled = true); busy(btn, yes ? 'Проводим оплату…' : 'Отклоняем…');
+  try {
+    const n = mapOrder(await http('POST', `/orders/${o.id}/pay/${yes ? 'confirm' : 'decline'}`));
+    n.cancelAt = o.status; ORDERS[ORDERS.indexOf(o)] = n; sel = n.num;
+    if (n.raw === 'cancelled') toast(`Заказ № ${n.num} отменён: ${yes ? 'время на оплату вышло' : 'оплата отклонена'}`);
+    go(n.raw === 'cancelled' ? 'orders' : 'done');
+  } catch (err) {
+    toast(errText(err)); await refreshOrder(o.id);
+    if (current() === 'bank') rBank();
+  }
+}
+
 function rOrders() {
   const act = ORDERS.filter(o => !fin(o)), dn = ORDERS.filter(fin);
   $('#tabs').innerHTML = [['all', 'Все', ORDERS.length], ['act', 'Активные', act.length], ['fin', 'Завершённые', dn.length]].map(([k, t, n]) => `<button class="${tab === k ? 'on' : ''}" data-tab="${k}">${t} · ${n}</button>`).join('');
@@ -882,14 +947,14 @@ function rOrders() {
     <div class="hr"></div>
     <div class="ln"><span>Букет и дополнения</span><b>${rub(o.bouquet)}</b></div><div class="ln"><span>Доставка</span><b>${rub(o.delivery)}</b></div>${o.discount ? `<div class="ln green"><span>Скидка</span><b>−${rub(o.discount)}</b></div>` : ''}
     <div class="ln" style="font-size:17px;color:var(--ink)"><span>Итого</span><b style="font-size:22px">${rub(total(o))}</b></div>
-    ${fin(o) ? '' : `<div class="row"><button class="btn out" data-cancel="${o.num}" ${canCancel(o) ? '' : 'disabled'}>Отменить заказ</button><span class="muted" style="font-size:14px">${canCancel(o) ? 'Отменить можно, пока курьер не выехал' : 'Курьер уже в пути, отменить заказ нельзя'}</span></div>`}</div>`;
+    ${fin(o) ? '' : `<div class="row">${o.raw === 'awaiting_payment' ? `<button class="btn" data-bank="${o.id}">Оплатить ${rub(total(o))}</button>` : ''}<button class="btn out" data-cancel="${o.num}" ${canCancel(o) ? '' : 'disabled'}>Отменить заказ</button><span class="muted" style="font-size:14px">${canCancel(o) ? 'Отменить можно, пока курьер не выехал' : 'Курьер уже в пути, отменить заказ нельзя'}</span></div>`}</div>`;
   const n = act.length; $('#ordCnt').hidden = !n; $('#ordCnt').textContent = n;
 }
 
 function render() {
   const v = current();
   stepper();
-  ({flowers: rFlowers, wrap: rWrap, card: rCard, delivery: rDelivery, checkout: rCheckout, done: rDone, orders: rOrders, account: rAccount, addresses: rAddr, security: rSec, florist: rFlorist, admin: rAdmin})[v]?.();
+  ({flowers: rFlowers, wrap: rWrap, card: rCard, delivery: rDelivery, checkout: rCheckout, done: rDone, bank: rBank, orders: rOrders, account: rAccount, addresses: rAddr, security: rSec, florist: rFlorist, admin: rAdmin})[v]?.();
   if (v !== 'orders') { const n = ORDERS.filter(o => !fin(o)).length; $('#ordCnt').hidden = !n; $('#ordCnt').textContent = n; }
   if (ACC.includes(v)) rSide(v);
   if (v === 'register') $('#rgRules').innerHTML = rulesHtml($('#rgPass').value);
@@ -902,17 +967,18 @@ function render() {
     b.classList.toggle('on', (k === 'orders' && v === 'orders') || (k === 'build' && STEPS.includes(v)) || k === v); });
 }
 const ACC = ['account', 'orders', 'addresses', 'security'];
-const VIEWS = ['home', ...STEPS, 'done', ...ACC, 'login', 'register', 'florist', 'admin'];
+const VIEWS = ['home', ...STEPS, 'done', 'bank', ...ACC, 'login', 'register', 'florist', 'admin'];
 const isStaff = () => AUTH.role === 'florist' || AUTH.role === 'admin';
 const current = () => { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : 'home'; };
 function show() {
   let v = current();
   const si = STEPS.indexOf(v);
   if (si >= 0 && si + 1 > S.maxStep && !isStaff()) { location.hash = STEPS[S.maxStep - 1]; return; }
-  if ((ACC.includes(v) || v === 'done' || v === 'florist' || v === 'admin') && !AUTH.token) { RET = v; location.hash = 'login'; return; }
-  if (isStaff() && (si >= 0 || ['orders', 'addresses', 'done'].includes(v))) { location.hash = AUTH.role; return; }
+  if ((ACC.includes(v) || v === 'done' || v === 'bank' || v === 'florist' || v === 'admin') && !AUTH.token) { RET = v; location.hash = 'login'; return; }
+  if (isStaff() && (si >= 0 || ['orders', 'addresses', 'done', 'bank'].includes(v))) { location.hash = AUTH.role; return; }
   if ((v === 'florist' || v === 'admin') && AUTH.role !== v) { location.hash = 'home'; return; }
   if (v === 'done' && !ORDERS[0]) { location.hash = 'orders'; return; }
+  if (v === 'bank' && !ORDERS.find(o => o.id === BANK && o.raw === 'awaiting_payment')) { location.hash = 'orders'; return; }
   if ((v === 'login' || v === 'register') && AUTH.token) { location.hash = isStaff() ? AUTH.role : 'account'; return; }
   $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   render(); window.scrollTo(0, 0);
@@ -935,6 +1001,9 @@ document.addEventListener('click', e => {
   if (d.next) { const n = +d.next; if (n === 4 && !validDelivery()) { toast('Проверьте поля доставки'); return; } S.maxStep = Math.max(S.maxStep, n + 1); save(); go(STEPS[n]); return; }
   if (d.tab) { tab = d.tab; rOrders(); return; }
   if (d.order) { sel = d.order; rOrders(); return; }
+  if (d.bank) { BANK = d.bank; go('bank'); return; }
+  if (d.payYes !== undefined) { bankAnswer(true, t); return; }
+  if (d.payNo !== undefined) { bankAnswer(false, t); return; }
   if (d.cancel) { openCancel(d.cancel); return; }
   if (d.pick) { const a = ADDR.find(x => x.id === d.pick); if (a) { S.addr = fullAddr(a); save(); rDelivery(); $('#fAddr').classList.remove('err'); } return; }
   if (d.eye) { const i = document.getElementById(d.eye); const show = i.type === 'password'; i.type = show ? 'text' : 'password'; t.textContent = show ? 'Скрыть' : 'Показать'; return; }
@@ -967,7 +1036,8 @@ async function pay(btn) {
   S.idem = S.idem || uuid(); save();
   try {
     const o = await http('POST', '/orders', body, {'Idempotency-Key': S.idem});
-    const m = mapOrder(o); ORDERS.unshift(m); sel = m.num; S = blank(); save(); go('done');
+    const m = mapOrder(o); ORDERS.unshift(m); sel = m.num; S = blank(); save();
+    if (m.raw === 'awaiting_payment') { BANK = m.id; go('bank'); } else go('done');
   } catch (e) { payFail(e); }
 }
 function payFail(e) {
@@ -1036,7 +1106,7 @@ const ERR_RU = {
   bad_address: 'Укажите адрес доставки', bad_phone: 'Проверьте телефон получателя', bad_recipient: 'Укажите имя получателя',
   card_too_long: 'Текст открытки: не больше 200 символов', bad_qty: 'Проверьте количество', bad_item: 'Такого товара больше нет, обновите страницу',
   item_rejected: 'Каталог не принял часть состава, обновите страницу', duplicate_item: 'Один товар указан дважды',
-  out_of_stock: 'Не хватило цветов в наличии', payment_failed: 'Оплата отклонена. Попробуйте ещё раз',
+  pay_not_allowed: 'Заказ уже не ждёт оплаты: он оплачен или отменён', out_of_stock: 'Не хватило цветов в наличии', payment_failed: 'Оплата отклонена. Попробуйте ещё раз',
   payment_unavailable: 'Платёжный сервис временно недоступен, заказ отменён. Попробуйте позже',
   catalog_unavailable: 'Каталог временно недоступен, заказ отменён. Попробуйте позже',
   cancel_not_allowed: 'Этот заказ уже нельзя отменить', advance_not_allowed: 'Этот заказ нельзя перевести дальше',
@@ -1134,7 +1204,7 @@ async function refreshOrder(id) {
   const n = mapOrder(d), i = ORDERS.findIndex(x => x.id === id);
   if (i < 0) ORDERS.unshift(n);
   else { if (ORDERS[i].status !== n.status) toast(`Заказ № ${n.num}: ${n.status.toLowerCase()}`); ORDERS[i] = n; }
-  const v = current(); if (v === 'orders') rOrders(); else if (v === 'done') rDone(); else render();
+  const v = current(); if (v === 'orders') rOrders(); else if (v === 'done') rDone(); else if (v === 'bank') rBank(); else render();
 }
 
 // Order codes (pkg/domain) -> names of the board (5b) shown to the buyer.
@@ -1502,8 +1572,7 @@ function adItemsHtml() {
 function adPayHtml() {
   const f = AD.flags || {};
   return `<div class="card" style="max-width:640px;display:flex;flex-direction:column;gap:18px">
-    <label class="chk"><input type="checkbox" data-flag="payment_fail" ${f.payment_fail ? 'checked' : ''}> <span><b>Оплата отклоняется</b><br><small class="muted">payment_fail: заказ отменяется, покупатель видит отказ</small></span></label>
-    <label class="chk"><input type="checkbox" data-flag="payment_slow" ${f.payment_slow ? 'checked' : ''}> <span><b>Оплата зависает</b><br><small class="muted">payment_slow: платёж остаётся в ожидании, через 5 минут заказ отменяется</small></span></label></div>`;
+    <label class="chk"><input type="checkbox" data-flag="payment_fail" ${f.payment_fail ? 'checked' : ''}> <span><b>Банк отклоняет платежи</b><br><small class="muted">Новые заказы сразу отменяются, покупатель видит «Оплата отклонена». Когда флаг выключен, платёж ждёт, пока покупатель оплатит или отклонит его на странице банка; через 5 минут без ответа заказ отменяется сам</small></span></label></div>`;
 }
 function itemForm(it) {
   const isNew = !it; it = it || {type: 'flower', name: '', description: '', price: 0, attributes: {}};
