@@ -659,7 +659,7 @@ function bqStage(o) { // o: {q:{id:n}, wrap, rib, adds:[]}
   const bw = T.bow * wW;
   const vw = T.id === 's' ? 36 * gw : .42 * wW;
   if (vase) h += p('L_vase', 50 - vw / 2, wTop + T.vase * wH, vw, 5);
-  if (o.bow !== false) h += p('L_bow_' + L.bow[o.rib], 50 - bw / 2, wTop + (vase ? T.vase - .03 : T.knot) * wH - .36 * bw, bw, 6); // knot sits where the wrap gathers at the stems
+  if (o.bow !== false) h += p('L_bow_' + (L.bow.includes(RIBS[o.rib]?.code) ? RIBS[o.rib].code : 'pink'), 50 - bw / 2, wTop + (vase ? T.vase - .03 : T.knot) * wH - .36 * bw, bw, 6); // knot sits where the wrap gathers at the stems
   if (ad.has('bear')) { const x = Math.min(0, wL - 25); h += p('L_bear', x, 78, 27, 7); grow(x, x + 27, 78); }
   const right = Math.max(73, wL + wW - 2);
   if (ad.has('candles')) { const x = right + (ad.has('choc') ? 5 : 8); h += p('L_candles', x, ad.has('choc') ? 66 : 82, 15, 5); grow(x, x + 15, 66); }
@@ -685,7 +685,7 @@ let FLOWERS = [
   {id:'eust',stock:90,name:'Эустома',price:320,tags:['Пастельные']},
   {id:'tulip',stock:150,name:'Тюльпан',price:180,tags:['Сезонные']}];
 let WRAPS = [{id:'kraft',name:'Крафт',price:0,col:'#C9A27A'},{id:'matte',name:'Матовая',price:300,col:'#F2C4C6'},{id:'clear',name:'Прозрачная',price:300,col:'linear-gradient(135deg,#F4F6F8,#E4E9EE 50%,#F7F8FA)'},{id:'fabric',name:'Тканевая',price:500,col:'#E6D9C3'}];
-let RIBS = [{n:'коралловая',c:'#E88265'},{n:'нежно-розовая',c:'#F7B3B8'},{n:'кремовая',c:'#F6D08F'},{n:'голубая',c:'#A9D3F5'},{n:'зелёная',c:'#5E8162'},{n:'сиреневая',c:'#BF73C9'}];
+let RIBS = [{code:'coral',n:'коралловая',c:'#E88265'},{code:'pink',n:'нежно-розовая',c:'#F7B3B8'},{code:'cream',n:'кремовая',c:'#F6D08F'},{code:'blue',n:'голубая',c:'#A9D3F5'},{code:'green',n:'зелёная',c:'#5E8162'},{code:'lilac',n:'сиреневая',c:'#BF73C9'}];
 let ADDS = [{id:'card',name:'Открытка',price:0},{id:'vase',name:'Ваза',price:1290},{id:'choc',name:'Шоколад, 100 г',price:590},{id:'candles',name:'Свечи, 7 шт.',price:450},{id:'balloons',name:'Шары, 7 шт.',price:690},{id:'bear',name:'Мягкая игрушка',price:990}];
 const STEPS = ['flowers','wrap','card','delivery','checkout'], STEPN = ['Цветы','Упаковка','Дополнения','Доставка','Оформление'];
 const ST_C = ['Ожидает оплаты','Принят','Собирается','Собран','Передан в доставку','Доставлен'], ST_P = ['Ожидает оплаты','Принят','Собирается','Собран','Выдан'];
@@ -1155,7 +1155,9 @@ async function loadCatalog() {
   const base = i => ({id: code(i), uid: i.id, name: i.name, price: i.price / 100, photo: i.photo_url || '', stock: Math.max(0, i.stock - i.reserved)});
   FLOWERS = of('flower').map(i => ({...base(i), tags: i.attributes?.tags || []}));
   WRAPS = of('wrapping').map(i => ({...base(i), col: i.attributes?.code === 'clear' ? 'linear-gradient(135deg,#F4F6F8,#E4E9EE 50%,#F7F8FA)' : i.attributes?.color || '#eee'}));
-  RIBS = of('ribbon').map(i => ({...base(i), n: i.name.toLowerCase(), c: i.attributes?.color || '#ccc'}));
+  // The bow picture is chosen by the ribbon's code, not by its place in the list: the API sends ribbons in any order.
+  RIBS = of('ribbon').map(i => ({...base(i), code: i.attributes?.code, n: i.name.toLowerCase(), c: i.attributes?.color || '#ccc'}))
+    .sort((a, b) => (LAYOUT.bow.indexOf(a.code) + 99) % 99 - (LAYOUT.bow.indexOf(b.code) + 99) % 99); // unknown codes go last
   ADDS = of('addon').map(base);
   // the free wrap is the default, so the price starts at 0; an empty draft always starts from it
   const free = WRAPS.find(w => w.price === 0) || WRAPS[0];
