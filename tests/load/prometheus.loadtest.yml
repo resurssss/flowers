@@ -1,0 +1,32 @@
+# infrastructure/prometheus/prometheus.yml plus the exporters of the load stand.
+# k6 does not need a scrape job: it pushes by remote write (testid label = LT id).
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: bloomy
+    metrics_path: /metrics
+    dns_sd_configs:
+      - names: [account, catalog, order, payment]
+        type: A
+        port: 8081
+    relabel_configs:
+      - source_labels: [__meta_dns_name]
+        target_label: service
+
+  - job_name: rabbitmq
+    static_configs:
+      - targets: ["rabbitmq:15692"]
+
+  - job_name: rabbitmq-queues
+    metrics_path: /metrics/per-object
+    static_configs:
+      - targets: ["rabbitmq:15692"]
+
+  - job_name: postgres
+    static_configs:
+      - targets: ["postgres-exporter:9187"]
+
+  - job_name: redis
+    static_configs:
+      - targets: ["redis-exporter:9121"]
