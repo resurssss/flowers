@@ -11,7 +11,7 @@ Nginx их не проксирует. Если контракт меняется
 
 Nginx отрезает `/api`: `/api/catalog/items` → сервис `catalog:8080`, путь `/catalog/items`. Так же `/api/account/...` → `/account/...`,
 `/api/orders...` → `/orders...`. У Payment снаружи только `/api/payment/flags`. На внутреннем порту пути с тем же префиксом.
-Фото: `/media/...` → MinIO. SSE: `GET /api/orders/stream` без буферизации.
+Фото: `/media/...` → MinIO. SSE: `GET /api/orders/stream` и `GET /api/catalog/stream` без буферизации.
 
 Синхронных вызовов между сервисами всего два: Order → Catalog (резерв) и Order → Payment (платёж, void).
 Остальное события, см. `pkg/events` и `pkg/rabbitmq` (`ServiceQueues`).

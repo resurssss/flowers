@@ -17,6 +17,30 @@ type Service interface {
 	OrderCancelled(ctx context.Context, env events.Envelope) error
 }
 
+// ChangesToSSE pushes catalog.item_changed to the open shop-window streams of
+// this replica. Every Catalog replica gets the event through its own temporary
+// queue (the shared catalog.events queue reaches only one of them), so it is
+// not through the inbox. The cache is dropped first: the browser re-reads the
+// list the moment it gets the event, and must not be served the old copy.
+func ChangesToSSE(log *slog.Logger, svc interface {
+	InvalidateItem(ctx context.Context, itemID string) error
+}, hub interface {
+	Send(userID, event string, data []byte)
+}, group string) rabbitmq.Handler {
+	return func(ctx context.Context, env events.Envelope) error {
+		var p events.CatalogItemChangedPayload
+		if err := env.Decode(&p); err != nil {
+			log.ErrorContext(ctx, "bad event payload", "event_type", env.EventType, "event_id", env.EventID, "error", err)
+			return nil
+		}
+		if err := svc.InvalidateItem(ctx, p.ItemID); err != nil {
+			log.WarnContext(ctx, "cannot drop the cache before the push", "item_id", p.ItemID, "error", err)
+		}
+		hub.Send(group, "item", env.Payload)
+		return nil
+	}
+}
+
 // Handler is the handler of the catalog.events queue.
 //
 // catalog.item_changed: drop the Redis cache (scenario 9, step 10). Deleting

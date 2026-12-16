@@ -15,6 +15,7 @@ import (
 
 	"bloomy.local/pkg/auth"
 	"bloomy.local/pkg/server"
+	"bloomy.local/pkg/sse"
 
 	"bloomy.local/services/catalog/internal/api"
 	"bloomy.local/services/catalog/internal/app"
@@ -39,7 +40,7 @@ func TestStatusCodes(t *testing.T) {
 	store := apptest.NewStore(app.Item{ID: roseID, Type: "flower", Name: "Роза", Price: 25000, Stock: 10, Attributes: json.RawMessage(`{}`), IsActive: true})
 	svc := app.New(store, &apptest.Cache{}, &apptest.Photos{}, log)
 	s := server.New(log, server.Options{Service: "catalog"})
-	api.Register(s, svc, v, log)
+	api.Register(s, svc, v, sse.NewHub(), log)
 	h := s.PublicHandler()
 
 	do := func(method, path, tok, body string) (int, map[string]any) {

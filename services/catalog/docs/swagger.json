@@ -583,6 +583,26 @@
                     }
                 }
             }
+        },
+        "/catalog/stream": {
+            "get": {
+                "description": "Server-Sent Events, без токена: витрина публичная. Событие \"item\" приходит, когда товар добавлен, изменён, снят с продажи, возвращён или изменился остаток; в нём item_id и version. После события сайт заново читает GET /catalog/items. События не повторяются: после переподключения тоже прочитайте список.",
+                "produces": [
+                    "text/event-stream"
+                ],
+                "tags": [
+                    "catalog"
+                ],
+                "summary": "Витрина вживую (SSE)",
+                "responses": {
+                    "200": {
+                        "description": "stream",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
         }
     },
     "definitions": {

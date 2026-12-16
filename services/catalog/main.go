@@ -21,11 +21,13 @@ import (
 	"bloomy.local/pkg/auth"
 	"bloomy.local/pkg/config"
 	"bloomy.local/pkg/db"
+	"bloomy.local/pkg/events"
 	"bloomy.local/pkg/inbox"
 	"bloomy.local/pkg/logger"
 	"bloomy.local/pkg/outbox"
 	"bloomy.local/pkg/rabbitmq"
 	"bloomy.local/pkg/server"
+	"bloomy.local/pkg/sse"
 
 	"bloomy.local/services/catalog/internal/api"
 	"bloomy.local/services/catalog/internal/app"
@@ -90,12 +92,16 @@ func main() {
 	s := server.New(log, server.Options{Service: "catalog"})
 	s.AddReadyCheck("postgres", pool.Ping) // not RabbitMQ: the service keeps working while the broker is down
 	apidocs.Register(s.Public, "/catalog", spec)
-	api.Register(s, svc, verifier, log)
+	hub := sse.NewHub()
+	s.OnDrain("sse", func(context.Context) error { hub.Close(); return nil })
+	api.Register(s, svc, verifier, hub, log)
 
 	mq := rabbitmq.NewManager(rabbitURL, log)
 	if err := mq.Consume(rabbitmq.QueueCatalog, consumer.Handler(log, svc)); err != nil {
 		fail(log, "rabbitmq consumer", err)
 	}
+	// Every replica needs every change for its own open streams.
+	mq.ConsumeTemporary([]string{events.CatalogItemChanged}, consumer.ChangesToSSE(log, svc, hub, api.StreamGroup))
 	mq.Start(ctx)
 	worker := outbox.NewWorker(pool, mq, log)
 	worker.Start(ctx)

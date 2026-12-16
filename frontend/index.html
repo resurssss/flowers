@@ -1243,7 +1243,9 @@ function mapOrder(o) {
     note: [reason && `Причина отмены: ${reason}.`, refund].filter(Boolean).join(' ')};
 }
 
-async function loadCatalog() {
+// live = a push from the stream: redraw only the screens that show the catalog, never a form somebody is typing in
+const CATALOG_VIEWS = ['home', 'flowers', 'wrap', 'card'];
+async function loadCatalog(live) {
   let items;
   try { items = await http('GET', '/catalog/items'); } catch (e) { toast(errText(e)); return; }
   const code = i => i.attributes?.code || 'i' + i.id.slice(0, 8), of = t => items.filter(i => i.type === t);
@@ -1260,13 +1262,14 @@ async function loadCatalog() {
   S.rib = Math.min(S.rib, Math.max(0, RIBS.length - 1));
   S.adds = S.adds.filter(id => ADDS.some(a => a.id === id));
   for (const f of FLOWERS) if (S.q[f.id] > f.stock) S.q[f.id] = f.stock;
-  save(); if (BOOTED) render();
+  save(); if (BOOTED && (!live || CATALOG_VIEWS.includes(current()))) render();
 }
 
 async function boot() {
   restoreSession();
   await Promise.allSettled([loadCatalog(), AUTH.token ? loadMe() : null]);
   BOOTED = true;
+  listenCatalog();
 }
 
 const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
@@ -1527,6 +1530,27 @@ async function listenStatuses(gen, signal, onEvent, onConnect, onExpired) {
     if (gen !== sseGen) return;
     await new Promise(r => setTimeout(r, 3000));
   }
+}
+
+// --- Live shop window (Catalog -> SSE) -------------------------------------
+// The shop window is public, so no token is needed and EventSource is enough: it reconnects by itself.
+// Any change of an item (new, changed, taken off sale, returned, stock) sends an event; the page re-reads the
+// list, so a burst of events costs one read. Events are not replayed: after a reconnect it re-reads too.
+let catalogTimer = 0, catalogSeen = false;
+function listenCatalog() {
+  const es = new EventSource('/api/catalog/stream');
+  es.addEventListener('item', () => refreshCatalog());
+  es.onopen = () => { if (catalogSeen) refreshCatalog(); catalogSeen = true; }; // a reconnect: something may have been missed
+}
+function refreshCatalog() {
+  clearTimeout(catalogTimer);
+  catalogTimer = setTimeout(async () => {
+    await loadCatalog(true);
+    const v = current();
+    if (v === 'admin' && AD.tab === 'items') rAdmin();
+    // do not rewrite the stock fields under the florist's hands
+    else if (v === 'florist' && FL.tab === 'stock' && document.activeElement?.tagName !== 'INPUT') rFlorist(true);
+  }, 300);
 }
 
 /* ---------- панель флориста: заказы и остатки ---------- */
