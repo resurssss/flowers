@@ -31,11 +31,41 @@ type PhotoUpload struct {
 	Key       string `json:"key"`        // pass it to photo-uploaded
 }
 
+func (in PhotoUploadInput) check() error {
+	if in.ContentType != photoType || in.Size <= 0 || in.Size > maxPhotoSize {
+		return invalid("bad_photo", "Фото: только WebP до 1 МБ")
+	}
+	return nil
+}
+
+// newItemScope is the folder of photos uploaded before their item exists.
+const newItemScope = "new"
+
+// StartNewPhotoUpload signs a PUT URL for a photo of an item that is not created
+// yet (POST /catalog/photo-upload). The admin uploads the file first and then
+// sends its key together with the item data, so the item appears with its photo
+// in one request. The key is items/new/{upload_id}/photo.webp.
+func (s *Service) StartNewPhotoUpload(ctx context.Context, in PhotoUploadInput) (PhotoUpload, error) {
+	if err := in.check(); err != nil {
+		return PhotoUpload{}, err
+	}
+	return s.signUpload(ctx, newItemScope)
+}
+
+func (s *Service) signUpload(ctx context.Context, scope string) (PhotoUpload, error) {
+	key := fmt.Sprintf("items/%s/%s/photo.webp", scope, uuid.NewString())
+	url, err := s.photos.PresignPut(ctx, key, uploadTTL)
+	if err != nil {
+		return PhotoUpload{}, err
+	}
+	return PhotoUpload{UploadURL: url, Key: key}, nil
+}
+
 // StartPhotoUpload checks the file the admin chose and signs a PUT URL to MinIO
 // for a new key items/{id}/{upload_id}/photo.webp (scenario 9, steps 2–4).
 func (s *Service) StartPhotoUpload(ctx context.Context, id string, in PhotoUploadInput) (PhotoUpload, error) {
-	if in.ContentType != photoType || in.Size <= 0 || in.Size > maxPhotoSize {
-		return PhotoUpload{}, invalid("bad_photo", "Фото: только WebP до 1 МБ")
+	if err := in.check(); err != nil {
+		return PhotoUpload{}, err
 	}
 	if uuid.Validate(id) != nil {
 		return PhotoUpload{}, errNoItem
@@ -46,12 +76,7 @@ func (s *Service) StartPhotoUpload(ctx context.Context, id string, in PhotoUploa
 		}
 		return PhotoUpload{}, err
 	}
-	key := fmt.Sprintf("items/%s/%s/photo.webp", id, uuid.NewString())
-	url, err := s.photos.PresignPut(ctx, key, uploadTTL)
-	if err != nil {
-		return PhotoUpload{}, err
-	}
-	return PhotoUpload{UploadURL: url, Key: key}, nil
+	return s.signUpload(ctx, id)
 }
 
 // PhotoUploaded checks the uploaded file (a WebP up to 1 MB and 2000×2000) and
@@ -61,8 +86,21 @@ func (s *Service) PhotoUploaded(ctx context.Context, id, key string) (Item, erro
 	if uuid.Validate(id) != nil {
 		return Item{}, errNoItem
 	}
-	if !validKey(id, key) {
-		return Item{}, invalid("bad_key", "Неверный ключ загрузки")
+	if err := s.verifyPhoto(ctx, id, key); err != nil {
+		return Item{}, err
+	}
+	return s.update(ctx, id, func(it *Item) error { it.PhotoKey = key; return nil })
+}
+
+// verifyPhoto accepts a key made for this item (or for a new one when id is
+// empty) and checks the uploaded file; a bad file is deleted.
+func (s *Service) verifyPhoto(ctx context.Context, id, key string) error {
+	scope := id
+	if id == "" {
+		scope = newItemScope
+	}
+	if !validKey(scope, key) {
+		return invalid("bad_key", "Неверный ключ загрузки")
 	}
 	if err := s.checkPhoto(ctx, key); err != nil {
 		if _, ok := AsError(err); ok {
@@ -70,12 +108,12 @@ func (s *Service) PhotoUploaded(ctx context.Context, id, key string) (Item, erro
 				s.log.WarnContext(ctx, "cannot delete a rejected photo", "key", key, "error", derr)
 			}
 		}
-		return Item{}, err
+		return err
 	}
-	return s.update(ctx, id, func(it *Item) error { it.PhotoKey = key; return nil })
+	return nil
 }
 
-// validKey accepts only the shape StartPhotoUpload makes for this item.
+// validKey accepts only the shape signUpload makes for this scope (an item id or "new").
 func validKey(id, key string) bool {
 	rest, ok := strings.CutPrefix(key, "items/"+id+"/")
 	if !ok {
