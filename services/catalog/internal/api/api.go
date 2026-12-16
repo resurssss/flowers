@@ -36,6 +36,7 @@ func Register(s *server.Server, svc *app.Service, v *auth.Verifier, log *slog.Lo
 	m.Handle("PUT /catalog/items/{id}", admin(http.HandlerFunc(h.update)))
 	m.Handle("DELETE /catalog/items/{id}", admin(http.HandlerFunc(h.deactivate)))
 	m.Handle("POST /catalog/items/{id}/restore", admin(http.HandlerFunc(h.restore)))
+	m.Handle("POST /catalog/photo-upload", admin(http.HandlerFunc(h.newPhotoUpload)))
 	m.Handle("POST /catalog/items/{id}/photo-upload", admin(http.HandlerFunc(h.photoUpload)))
 	m.Handle("POST /catalog/items/{id}/photo-uploaded", admin(http.HandlerFunc(h.photoUploaded)))
 	m.Handle("PUT /catalog/items/{id}/stock", florist(http.HandlerFunc(h.setStock)))

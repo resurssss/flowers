@@ -1578,7 +1578,7 @@ function adItemsHtml() {
     <td>${(src => src ? `<img src="${esc(src)}" alt="">` : '<span class="ph" aria-hidden="true"></span>')(i.photo_url || IMG[i.attributes?.code] || IMG['L_' + i.attributes?.code])}</td><td><b>${esc(i.name)}</b><br><small class="muted">${esc(i.description || '')}</small></td>
     <td>${TYPE_RU[i.type]}</td><td>${rub(i.price / 100)}</td><td>${i.stock}${i.reserved ? ` <small class="muted">(резерв ${i.reserved})</small>` : ''}</td>
     <td><span class="badge st-${i.is_active ? 'green' : 'gray'}">${i.is_active ? 'на витрине' : 'снят'}</span></td>
-    <td class="acts"><button class="link" data-ad-edit="${i.id}">Изменить</button><button class="link" data-ad-photo="${i.id}">Фото</button><button class="link" data-ad-toggle="${i.id}">${i.is_active ? 'Снять' : 'Вернуть'}</button></td></tr>`).join('')}</table></div>`;
+    <td class="acts"><button class="link" data-ad-edit="${i.id}">Изменить</button><button class="link" data-ad-toggle="${i.id}">${i.is_active ? 'Снять' : 'Вернуть'}</button></td></tr>`).join('')}</table></div>`;
 }
 function adPayHtml() {
   const f = AD.flags || {};
@@ -1594,6 +1594,7 @@ function itemForm(it) {
     <label class="fld" style="margin:0"><span>Описание</span><div class="inp"><input id="itDesc" value="${esc(it.description || '')}"></div></label>
     <label class="fld" style="margin:0"><span>Цена, ₽</span><div class="inp"><input id="itPrice" type="number" min="0" step="1" value="${it.price / 100}"></div></label>
     <label class="fld" style="margin:0"><span>Теги через запятую (для цветов) или цвет #RRGGBB (для упаковки и лент)</span><div class="inp"><input id="itAttr" value="${esc(at.tags ? at.tags.join(', ') : at.color || '')}"></div></label>
+    <label class="fld" style="margin:0"><span>Фото${isNew ? '' : ' (чтобы заменить)'}: WebP, до 1 МБ, не больше 2000×2000</span><div class="inp"><input type="file" id="itPhoto" accept="image/webp"></div></label>
     <div class="msg bad" id="itErr" role="alert"></div><button class="btn wide" id="itSave">${isNew ? 'Добавить' : 'Сохранить'}</button>`);
   $('#itSave').addEventListener('click', async e => {
     const g = id => $('#' + id).value.trim(), type = g('itType'), raw = g('itAttr');
@@ -1602,30 +1603,24 @@ function itemForm(it) {
     if ((type === 'wrapping' || type === 'ribbon') && raw) attributes.color = raw;
     const price = Math.round(parseFloat(g('itPrice')) * 100);
     if (!g('itName') || !(price >= 0)) { $('#itErr').textContent = 'Укажите название и цену'; return; }
+    const file = $('#itPhoto').files[0];
+    if (file && (file.type !== 'image/webp' || file.size > 1 << 20)) { $('#itErr').textContent = 'Фото: только WebP до 1 МБ'; return; }
     const b = e.currentTarget; busy(b, 'Сохраняем…');
     try {
       const body = {type, name: g('itName'), description: g('itDesc'), price, attributes};
+      // the photo goes first, straight into MinIO by a signed address (through the gateway /media); only then the item
+      // is saved together with the photo key, so it never shows up on the site without its photo
+      if (file) body.photo_key = await putPhoto(isNew ? '/catalog/photo-upload' : `/catalog/items/${it.id}/photo-upload`, file);
       if (isNew) await http('POST', '/catalog/items', body); else await http('PUT', '/catalog/items/' + it.id, body);
       closeDlg(); toast(isNew ? 'Товар добавлен' : 'Товар сохранён'); rAdmin(); loadCatalog();
     } catch (err) { idle(b); $('#itErr').textContent = errText(err); }
   });
 }
-function photoForm(it) {
-  dlg(`<h2 id="dlgT" style="font-size:44px">Фото: ${esc(it.name)}</h2><p class="muted" style="margin:0">Только WebP, до 1 МБ, не больше 2000×2000 пикселей</p>
-    <input type="file" id="phFile" accept="image/webp"><div class="msg bad" id="phErr" role="alert"></div><button class="btn wide" id="phGo">Загрузить</button>`);
-  $('#phGo').addEventListener('click', async e => {
-    const f = $('#phFile').files[0]; if (!f) { $('#phErr').textContent = 'Выберите файл'; return; }
-    if (f.type !== 'image/webp' || f.size > 1 << 20) { $('#phErr').textContent = 'Фото: только WebP до 1 МБ'; return; }
-    const b = e.currentTarget; busy(b, 'Загружаем…');
-    try {
-      // the browser puts the file straight into MinIO by a signed address (through the gateway /media), then Catalog checks and attaches it
-      const {upload_url, key} = await http('POST', `/catalog/items/${it.id}/photo-upload`, {content_type: 'image/webp', size: f.size});
-      const put = await fetch(upload_url, {method: 'PUT', headers: {'Content-Type': 'image/webp'}, body: f});
-      if (!put.ok) throw new ApiError(put.status, 'upload_failed', 'Не удалось загрузить файл. Попробуйте ещё раз');
-      await http('POST', `/catalog/items/${it.id}/photo-uploaded`, {key});
-      closeDlg(); toast('Фото загружено'); rAdmin(); loadCatalog();
-    } catch (err) { idle(b); $('#phErr').textContent = errText(err); }
-  });
+async function putPhoto(path, f) {
+  const {upload_url, key} = await http('POST', path, {content_type: 'image/webp', size: f.size});
+  const put = await fetch(upload_url, {method: 'PUT', headers: {'Content-Type': 'image/webp'}, body: f});
+  if (!put.ok) throw new ApiError(put.status, 'upload_failed', 'Не удалось загрузить файл. Попробуйте ещё раз');
+  return key; // Catalog checks the file when the item is saved with this key
 }
 
 document.addEventListener('click', async e => {
@@ -1642,7 +1637,6 @@ document.addEventListener('click', async e => {
     else if (d.adtab) { AD.tab = d.adtab; rAdmin(); }
     else if (d.adNew !== undefined) itemForm();
     else if (d.adEdit) itemForm(AD.items.find(i => i.id === d.adEdit));
-    else if (d.adPhoto) photoForm(AD.items.find(i => i.id === d.adPhoto));
     else if (d.adToggle) {
       const i = AD.items.find(x => x.id === d.adToggle);
       if (i.is_active) await http('DELETE', '/catalog/items/' + i.id); else await http('POST', `/catalog/items/${i.id}/restore`);

@@ -80,7 +80,7 @@ func (h handler) adminList(w http.ResponseWriter, r *http.Request) {
 
 // create godoc
 // @Summary      Добавить товар
-// @Description  Остаток нового товара 0, его ставит флорист. Цена в копейках.
+// @Description  Остаток нового товара 0, его ставит флорист. Цена в копейках. Фото по желанию: сначала POST /catalog/photo-upload, загрузить файл, потом передать key в photo_key — товар и фото сохраняются вместе.
 // @Tags         admin
 // @Security     BearerAuth
 // @Accept       json
@@ -162,6 +162,30 @@ func (h handler) restore(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpx.WriteJSON(w, http.StatusOK, it)
+}
+
+// newPhotoUpload godoc
+// @Summary      Фото нового товара: ссылка для загрузки
+// @Description  То же, что photo-upload, но товара ещё нет: админ сначала загружает файл, потом отправляет его key вместе с данными товара в POST /catalog/items (поле photo_key), и товар появляется сразу с фото.
+// @Tags         admin
+// @Security     BearerAuth
+// @Accept       json
+// @Produce      json
+// @Param        body  body      app.PhotoUploadInput  true  "Тип и размер файла"
+// @Success      200   {object}  app.PhotoUpload
+// @Failure      400   {object}  ErrorResponse  "только image/webp до 1 МБ"
+// @Router       /catalog/photo-upload [post]
+func (h handler) newPhotoUpload(w http.ResponseWriter, r *http.Request) {
+	var in app.PhotoUploadInput
+	if !decode(w, r, &in) {
+		return
+	}
+	up, err := h.svc.StartNewPhotoUpload(r.Context(), in)
+	if err != nil {
+		h.fail(w, r, err)
+		return
+	}
+	httpx.WriteJSON(w, http.StatusOK, up)
 }
 
 // photoUpload godoc

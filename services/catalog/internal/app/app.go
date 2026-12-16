@@ -152,6 +152,10 @@ type ItemInput struct {
 	Description string          `json:"description" example:"Пастельная роза 50 см"`
 	Price       int64           `json:"price" example:"25000"` // kopecks
 	Attributes  json.RawMessage `json:"attributes" swaggertype:"object"`
+	// PhotoKey is the key from POST /catalog/photo-upload (new item) or from
+	// photo-upload of this item; the file must already be in MinIO. Empty keeps
+	// the current photo (or none).
+	PhotoKey string `json:"photo_key,omitempty" example:"items/new/5f1c.../photo.webp"`
 }
 
 func (in ItemInput) clean() (ItemInput, error) {
@@ -200,9 +204,15 @@ func (s *Service) CreateItem(ctx context.Context, in ItemInput) (Item, error) {
 	if err != nil {
 		return Item{}, err
 	}
+	if in.PhotoKey != "" {
+		// The photo is checked before the item is saved: a bad file means no item.
+		if err := s.verifyPhoto(ctx, "", in.PhotoKey); err != nil {
+			return Item{}, err
+		}
+	}
 	it, err := s.store.Create(ctx, Item{
 		ID: uuid.NewString(), Type: in.Type, Name: in.Name, Description: in.Description,
-		Price: in.Price, Attributes: in.Attributes, IsActive: true, Version: 1, UpdatedAt: s.now(),
+		Price: in.Price, Attributes: in.Attributes, PhotoKey: in.PhotoKey, IsActive: true, Version: 1, UpdatedAt: s.now(),
 	})
 	return s.withURL(it), err
 }
@@ -213,8 +223,19 @@ func (s *Service) UpdateItem(ctx context.Context, id string, in ItemInput) (Item
 	if err != nil {
 		return Item{}, err
 	}
+	if in.PhotoKey != "" {
+		if uuid.Validate(id) != nil {
+			return Item{}, errNoItem
+		}
+		if err := s.verifyPhoto(ctx, id, in.PhotoKey); err != nil {
+			return Item{}, err
+		}
+	}
 	return s.update(ctx, id, func(it *Item) error {
 		it.Type, it.Name, it.Description, it.Price, it.Attributes = in.Type, in.Name, in.Description, in.Price, in.Attributes
+		if in.PhotoKey != "" {
+			it.PhotoKey = in.PhotoKey
+		}
 		return nil
 	})
 }

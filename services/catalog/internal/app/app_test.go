@@ -211,3 +211,75 @@ func TestPhotoUpload(t *testing.T) {
 		t.Fatalf("photo change must send catalog.item_changed: %v", e.store.Events)
 	}
 }
+
+// The admin picks the photo in the same form as the name and the price: the file
+// is uploaded first, then the item is saved with its key in one request.
+func TestCreateItemWithPhoto(t *testing.T) {
+	e := setup(t)
+	ctx := context.Background()
+	in := app.ItemInput{Type: "flower", Name: "Пион", Price: 30000}
+
+	if _, err := e.svc.StartNewPhotoUpload(ctx, app.PhotoUploadInput{ContentType: "image/png", Size: 10}); kind(err) != app.KindInvalid {
+		t.Fatalf("png: %v", err)
+	}
+	up, err := e.svc.StartNewPhotoUpload(ctx, app.PhotoUploadInput{ContentType: "image/webp", Size: 1000})
+	if err != nil || !strings.HasPrefix(up.Key, "items/new/") || !strings.HasPrefix(up.UploadURL, "/media/") {
+		t.Fatalf("upload: %+v %v", up, err)
+	}
+
+	// Nothing uploaded, a foreign key and a bad file: no item is created.
+	in.PhotoKey = up.Key
+	if _, err := e.svc.CreateItem(ctx, in); kind(err) != app.KindInvalid {
+		t.Fatalf("nothing uploaded: %v", err)
+	}
+	in.PhotoKey = "items/" + roseID + "/5f1c0000-0000-4000-8000-000000000001/photo.webp"
+	if _, err := e.svc.CreateItem(ctx, in); kind(err) != app.KindInvalid {
+		t.Fatalf("key of another item: %v", err)
+	}
+	in.PhotoKey = up.Key
+	e.photos.Put(up.Key, []byte("not a webp"))
+	if _, err := e.svc.CreateItem(ctx, in); kind(err) != app.KindInvalid {
+		t.Fatalf("not a webp: %v", err)
+	}
+	if e.photos.Exists(up.Key) {
+		t.Fatal("a rejected file must be deleted")
+	}
+	if len(e.store.Events) != 0 {
+		t.Fatalf("a rejected photo must not create the item: %v", e.store.Events)
+	}
+
+	e.photos.Put(up.Key, apptest.WebP(800, 800))
+	it, err := e.svc.CreateItem(ctx, in)
+	if err != nil || it.PhotoURL != "/media/bloomy-media/"+up.Key || it.Name != "Пион" || it.Price != 30000 {
+		t.Fatalf("item with a photo: %+v %v", it, err)
+	}
+	if len(e.store.Events) != 1 {
+		t.Fatalf("one change, one catalog.item_changed: %v", e.store.Events)
+	}
+	// the shop window shows it with the photo right away
+	list, err := e.svc.Items(ctx, "flower")
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, x := range list {
+		found = found || (x.ID == it.ID && x.PhotoURL == it.PhotoURL)
+	}
+	if !found {
+		t.Fatalf("shop window: %+v", list)
+	}
+
+	// Editing: a new photo comes with the form, without a file the old one stays.
+	up2, _ := e.svc.StartPhotoUpload(ctx, it.ID, app.PhotoUploadInput{ContentType: "image/webp", Size: 1000})
+	e.photos.Put(up2.Key, apptest.WebP(400, 400))
+	upd := app.ItemInput{Type: "flower", Name: "Пион розовый", Price: 31000, PhotoKey: up2.Key}
+	got, err := e.svc.UpdateItem(ctx, it.ID, upd)
+	if err != nil || got.PhotoURL != "/media/bloomy-media/"+up2.Key || got.Name != "Пион розовый" {
+		t.Fatalf("update with a photo: %+v %v", got, err)
+	}
+	upd.PhotoKey = ""
+	got, err = e.svc.UpdateItem(ctx, it.ID, upd)
+	if err != nil || got.PhotoURL != "/media/bloomy-media/"+up2.Key {
+		t.Fatalf("update without a photo must keep it: %+v %v", got, err)
+	}
+}

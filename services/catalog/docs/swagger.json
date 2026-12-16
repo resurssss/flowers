@@ -98,7 +98,7 @@
                         "BearerAuth": []
                     }
                 ],
-                "description": "Остаток нового товара 0, его ставит флорист. Цена в копейках.",
+                "description": "Остаток нового товара 0, его ставит флорист. Цена в копейках. Фото по желанию: сначала POST /catalog/photo-upload, загрузить файл, потом передать key в photo_key — товар и фото сохраняются вместе.",
                 "consumes": [
                     "application/json"
                 ],
@@ -493,6 +493,51 @@
                 }
             }
         },
+        "/catalog/photo-upload": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "То же, что photo-upload, но товара ещё нет: админ сначала загружает файл, потом отправляет его key вместе с данными товара в POST /catalog/items (поле photo_key), и товар появляется сразу с фото.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "admin"
+                ],
+                "summary": "Фото нового товара: ссылка для загрузки",
+                "parameters": [
+                    {
+                        "description": "Тип и размер файла",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/app.PhotoUploadInput"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/app.PhotoUpload"
+                        }
+                    },
+                    "400": {
+                        "description": "только image/webp до 1 МБ",
+                        "schema": {
+                            "$ref": "#/definitions/api.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/catalog/reservations": {
             "post": {
                 "description": "Держит товары 15 минут, всё или ничего. Цены и названия на момент резерва. Повтор с тем же order_id возвращает тот же резерв. Списание и снятие только событиями order.paid и order.cancelled.",
@@ -673,6 +718,11 @@
                 "name": {
                     "type": "string",
                     "example": "Роза Pink"
+                },
+                "photo_key": {
+                    "description": "PhotoKey is the key from POST /catalog/photo-upload (new item) or from\nphoto-upload of this item; the file must already be in MinIO. Empty keeps\nthe current photo (or none).",
+                    "type": "string",
+                    "example": "items/new/5f1c.../photo.webp"
                 },
                 "price": {
                     "description": "kopecks",
