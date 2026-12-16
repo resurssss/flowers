@@ -13,6 +13,7 @@ import (
 	"bloomy.local/pkg/domain"
 	"bloomy.local/pkg/httpx"
 	"bloomy.local/pkg/server"
+	"bloomy.local/pkg/sse"
 
 	"bloomy.local/services/catalog/internal/app"
 )
@@ -20,15 +21,17 @@ import (
 type handler struct {
 	svc *app.Service
 	log *slog.Logger
+	hub *sse.Hub
 }
 
 // Register adds the routes.
-func Register(s *server.Server, svc *app.Service, v *auth.Verifier, log *slog.Logger) {
-	h := handler{svc: svc, log: log}
+func Register(s *server.Server, svc *app.Service, v *auth.Verifier, hub *sse.Hub, log *slog.Logger) {
+	h := handler{svc: svc, log: log, hub: hub}
 	admin := v.Require(domain.RoleAdmin)
 	florist := v.Require(domain.RoleFlorist)
 
 	m := s.Public
+	m.HandleFunc("GET /catalog/stream", h.stream)
 	m.HandleFunc("GET /catalog/items", h.list)
 	m.HandleFunc("GET /catalog/items/{id}", h.get)
 	m.Handle("GET /catalog/admin/items", admin(http.HandlerFunc(h.adminList)))
@@ -73,4 +76,18 @@ type ErrorResponse struct {
 		Code    string `json:"code" example:"not_found"`
 		Message string `json:"message" example:"Товар не найден"`
 	} `json:"error"`
+}
+
+// StreamGroup is the one SSE group of the shop window: every open page of the site is in it.
+const StreamGroup = "shop"
+
+// stream godoc
+// @Summary      Витрина вживую (SSE)
+// @Description  Server-Sent Events, без токена: витрина публичная. Событие "item" приходит, когда товар добавлен, изменён, снят с продажи, возвращён или изменился остаток; в нём item_id и version. После события сайт заново читает GET /catalog/items. События не повторяются: после переподключения тоже прочитайте список.
+// @Tags         catalog
+// @Produce      text/event-stream
+// @Success      200  {string}  string  "stream"
+// @Router       /catalog/stream [get]
+func (h handler) stream(w http.ResponseWriter, r *http.Request) {
+	h.hub.Serve(w, r, StreamGroup)
 }

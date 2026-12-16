@@ -214,6 +214,12 @@ func (s *Service) CreateItem(ctx context.Context, in ItemInput) (Item, error) {
 		ID: uuid.NewString(), Type: in.Type, Name: in.Name, Description: in.Description,
 		Price: in.Price, Attributes: in.Attributes, PhotoKey: in.PhotoKey, IsActive: true, Version: 1, UpdatedAt: s.now(),
 	})
+	if err == nil {
+		// The new item must show up in the shop window at once, not after the event.
+		if derr := s.InvalidateItem(ctx, it.ID); derr != nil {
+			s.log.WarnContext(ctx, "cannot drop the cache after a new item", "item", it.ID, "error", derr)
+		}
+	}
 	return s.withURL(it), err
 }
 
