@@ -1594,8 +1594,11 @@ function itemForm(it) {
     <label class="fld" style="margin:0"><span>Описание</span><div class="inp"><input id="itDesc" value="${esc(it.description || '')}"></div></label>
     <label class="fld" style="margin:0"><span>Цена, ₽</span><div class="inp"><input id="itPrice" type="number" min="0" step="1" value="${it.price / 100}"></div></label>
     <label class="fld" style="margin:0"><span>Теги через запятую (для цветов) или цвет #RRGGBB (для упаковки и лент)</span><div class="inp"><input id="itAttr" value="${esc(at.tags ? at.tags.join(', ') : at.color || '')}"></div></label>
-    <label class="fld" style="margin:0"><span>Фото${isNew ? '' : ' (чтобы заменить)'}: WebP, до 1 МБ, не больше 2000×2000</span><div class="inp"><input type="file" id="itPhoto" accept="image/webp"></div></label>
+    <label class="fld" style="margin:0"><span>Фото${isNew ? '' : ' (чтобы заменить)'}: WebP, до 1 МБ, не больше 2000×2000</span><div class="inp"><input type="file" id="itPhoto" accept="image/webp"></div><div class="msg bad" id="itPhotoErr" role="alert"></div></label>
     <div class="msg bad" id="itErr" role="alert"></div><button class="btn wide" id="itSave">${isNew ? 'Добавить' : 'Сохранить'}</button>`);
+  // the file is checked as soon as it is chosen: the message appears for a bad file and goes away for a good one
+  const photoProblem = f => f && (f.type !== 'image/webp' || f.size > 1 << 20) ? (f.type !== 'image/webp' ? 'Фото: только WebP' : 'Файл больше 1 МБ, выберите поменьше') : '';
+  $('#itPhoto').addEventListener('change', e => { $('#itPhotoErr').textContent = photoProblem(e.target.files[0]); });
   $('#itSave').addEventListener('click', async e => {
     const g = id => $('#' + id).value.trim(), type = g('itType'), raw = g('itAttr');
     const attributes = {...at}; delete attributes.tags; delete attributes.color;
@@ -1604,7 +1607,8 @@ function itemForm(it) {
     const price = Math.round(parseFloat(g('itPrice')) * 100);
     if (!g('itName') || !(price >= 0)) { $('#itErr').textContent = 'Укажите название и цену'; return; }
     const file = $('#itPhoto').files[0];
-    if (file && (file.type !== 'image/webp' || file.size > 1 << 20)) { $('#itErr').textContent = 'Фото: только WebP до 1 МБ'; return; }
+    $('#itErr').textContent = '';
+    if (photoProblem(file)) { $('#itPhotoErr').textContent = photoProblem(file); return; }
     const b = e.currentTarget; busy(b, 'Сохраняем…');
     try {
       const body = {type, name: g('itName'), description: g('itDesc'), price, attributes};
