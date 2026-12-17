@@ -8,8 +8,16 @@ MODULES := ./pkg/... $(foreach s,$(SERVICES),./services/$(s)/...)
 help: ## list commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-18s %s\n", $$1, $$2}'
 
-env: ## create .env from .env.example (only if it does not exist)
+env: ## create .env from .env.example; generate the JWT signing key if it is empty
 	@test -f .env || (cp .env.example .env && echo ".env created")
+	@# one key for good: with an empty key Account makes a new one at every start and
+	@# everybody is logged out (the other services learn a new key at most every 5 min)
+	@if grep -q '^JWT_PRIVATE_KEY=$$' .env; then \
+		K=$$(openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 2>/dev/null | awk 'NF {printf "%s\\n", $$0}'); \
+		[ -n "$$K" ] || { echo "openssl failed: JWT_PRIVATE_KEY left empty"; exit 1; }; \
+		K="$$K" awk '/^JWT_PRIVATE_KEY=$$/ {print "JWT_PRIVATE_KEY=" ENVIRON["K"]; next} {print}' .env > .env.tmp && \
+		mv .env.tmp .env && echo "JWT_PRIVATE_KEY generated in .env"; \
+	fi
 
 up: env ## start everything
 	docker compose up -d --build
