@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"errors"
+	"fmt"
 	"time"
 )
 
@@ -50,13 +51,15 @@ type Address struct {
 var (
 	ErrNotFound = errors.New("not found")
 	ErrConflict = errors.New("unique value is taken")
+	// ErrPhoneTaken is the ErrConflict of the phone column: errors.Is matches both.
+	ErrPhoneTaken = fmt.Errorf("phone: %w", ErrConflict)
 )
 
 // Store is account_db. internal/store implements it with PostgreSQL, apptest in memory.
 type Store interface {
 	// CreatePending removes unconfirmed users with the same email or phone and
 	// inserts u (status pending) with its registration code, in one transaction.
-	// ErrConflict: an active user already has this email or phone.
+	// ErrConflict: an active user already has this email; ErrPhoneTaken: this phone.
 	CreatePending(ctx context.Context, u User, c Code) error
 	UserByEmail(ctx context.Context, email string) (User, error)
 	UserByID(ctx context.Context, id string) (User, error)

@@ -39,7 +39,7 @@ test-integration: env ## tests against real PostgreSQL and RabbitMQ (docker comp
 	@# own databases and RabbitMQ vhost: the running stand is not touched (INC-005)
 	@for u in account catalog order payment; do \
 		docker compose exec -T postgres psql -U postgres -tAc "SELECT 1 FROM pg_database WHERE datname = '$${u}_it'" | grep -q 1 || \
-		docker compose exec -T postgres psql -U postgres -qc "CREATE DATABASE $${u}_it OWNER $$u"; \
+		docker compose exec -T postgres psql -U postgres -qc "CREATE DATABASE $${u}_it OWNER \"$$u\""; \
 	done
 	@docker compose exec -T rabbitmq rabbitmqctl -q add_vhost bloomy_it >/dev/null 2>&1 || true
 	@docker compose exec -T rabbitmq rabbitmqctl -q set_permissions -p bloomy_it bloomy '.*' '.*' '.*' >/dev/null

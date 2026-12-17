@@ -53,8 +53,11 @@ func (s *Store) CreatePending(_ context.Context, u app.User, c app.Code) error {
 			delete(s.users, id)
 		}
 	}
-	if s.taken(u.Email, u.Phone, "") {
+	if s.taken(u.Email, "", "") {
 		return app.ErrConflict
+	}
+	if s.taken("", u.Phone, "") {
+		return app.ErrPhoneTaken
 	}
 	u.CreatedAt = time.Now()
 	s.users[u.ID] = u

@@ -25,13 +25,17 @@ func New(pool *pgxpool.Pool) *Store { return &Store{pool: pool} }
 
 var _ app.Store = (*Store)(nil)
 
-// mapErr turns "no rows" into app.ErrNotFound and a unique violation into app.ErrConflict.
+// mapErr turns "no rows" into app.ErrNotFound and a unique violation into app.ErrConflict
+// (app.ErrPhoneTaken for the phone).
 func mapErr(err error) error {
 	if errors.Is(err, pgx.ErrNoRows) {
 		return app.ErrNotFound
 	}
 	var pg *pgconn.PgError
 	if errors.As(err, &pg) && pg.Code == "23505" {
+		if pg.ConstraintName == "users_phone_key" {
+			return app.ErrPhoneTaken
+		}
 		return app.ErrConflict
 	}
 	return err

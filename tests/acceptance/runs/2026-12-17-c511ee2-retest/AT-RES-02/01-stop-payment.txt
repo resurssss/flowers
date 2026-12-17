@@ -1,0 +1,5 @@
+# 2026-12-17T19:15:47Z docker compose stop payment
+ Container bloomytest-payment-1 Stopping 
+ Container bloomytest-payment-1 Stopped 
+# 2026-12-17T19:15:47Z done
+payment Exited (0) Less than a second ago

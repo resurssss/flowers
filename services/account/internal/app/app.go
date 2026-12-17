@@ -103,8 +103,11 @@ func (s *Service) Register(ctx context.Context, in RegisterInput) error {
 		return err
 	}
 	if err := s.store.CreatePending(ctx, u, c); err != nil {
+		if errors.Is(err, ErrPhoneTaken) {
+			return conflict("phone_taken", "Этот телефон уже привязан к другому аккаунту. Войдите в него или укажите другой номер")
+		}
 		if errors.Is(err, ErrConflict) {
-			return conflict("already_registered", "Эта почта или телефон уже зарегистрированы. Войдите или восстановите пароль")
+			return conflict("already_registered", "Эта почта уже зарегистрирована. Войдите или восстановите пароль")
 		}
 		return err
 	}

@@ -1,0 +1,5 @@
+# 19:19:06.771 docker compose restart order
+ Container bloomytest-order-1 Restarting 
+ Container bloomytest-order-1 Started 
+# 19:19:07.214 restart returned
+19:19:13Z Up 6 seconds (healthy)

@@ -1,0 +1,15 @@
+SERVICE             STATUS
+account             Up 37 seconds (healthy)
+catalog             Up 34 minutes (healthy)
+grafana             Up 34 minutes
+mailpit             Up 34 minutes (healthy)
+minio               Up 34 minutes (healthy)
+nginx               Up 34 minutes (healthy)
+order               Up 34 minutes (healthy)
+payment             Up 2 minutes (healthy)
+postgres            Up 34 minutes (healthy)
+postgres-exporter   Up 34 minutes
+prometheus          Up 34 minutes
+rabbitmq            Up 34 minutes (healthy)
+redis               Up 34 minutes (healthy)
+redis-exporter      Up 34 minutes

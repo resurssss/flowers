@@ -1,0 +1,17 @@
+# 2026-12-17T19:16:12Z
+## order
+                  id                  |  status   |    cancel_reason    | version |          created_at           |          updated_at           
+--------------------------------------+-----------+---------------------+---------+-------------------------------+-------------------------------
+ 117d2bdd-a88e-4fd1-b5ed-15697a4ae5f7 | cancelled | payment_unavailable |       3 | 2026-12-17 19:16:06.990048+00 | 2026-12-17 19:16:07.625008+00
+(1 row)
+
+## order outbox
+ERROR:  relation "outbox" does not exist
+LINE 1: SELECT * FROM outbox WHERE envelope::text LIKE '%117d2bdd-a8...
+                      ^
+## catalog reservation
+               order_id               |  status  |          expires_at           |          created_at           
+--------------------------------------+----------+-------------------------------+-------------------------------
+ 117d2bdd-a88e-4fd1-b5ed-15697a4ae5f7 | released | 2026-12-17 19:31:06.998564+00 | 2026-12-17 19:16:06.998618+00
+(1 row)
+
