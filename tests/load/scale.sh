@@ -4,7 +4,7 @@
 #   tests/load/run.sh up && tests/load/run.sh seed      # once, as for the other tests
 #   tests/load/scale.sh                                  # steps 1 5 10 30
 #   STEPS="1 30" SCALE=3 HOLD=3m tests/load/scale.sh
-#   TUNED=1 tests/load/scale.sh                          # with tests/load/compose.scale.yaml
+#   PG100=1 tests/load/scale.sh                          # PostgreSQL limit before the fix (compose.pg100.yaml)
 #
 # Every step: docker compose --scale account=N catalog=N order=N payment=N, wait for
 # the replicas, then k6 lt-12-replicas.js (the load model × SCALE) together with
@@ -29,7 +29,7 @@ cd "$ROOT"
 [[ -f .env ]] || cp .env.example .env
 
 FILES=(-f docker-compose.yml -f tests/load/compose.loadtest.yaml)
-[[ "${TUNED:-0}" == 1 ]] && FILES+=(-f tests/load/compose.scale.yaml)
+[[ "${PG100:-0}" == 1 ]] && FILES+=(-f tests/load/compose.pg100.yaml)
 LOAD=(docker compose "${FILES[@]}" --profile loadtest)
 STEPS="${STEPS:-1 5 10 30}"
 SCALE="${SCALE:-3}"
@@ -49,10 +49,10 @@ fi
 seconds() { local d="$1" t=0; [[ "$d" =~ ([0-9]+)m ]] && t=$((t + ${BASH_REMATCH[1]} * 60)); [[ "$d" =~ ([0-9]+)s ]] && t=$((t + ${BASH_REMATCH[1]})); echo "$t"; }
 hold_s=$(seconds "$HOLD")
 
-run="$HERE/runs/$(date +%Y-%m-%d-%H%M)-lt-12${TUNED:+-tuned}"
+run="$HERE/runs/$(date +%Y-%m-%d-%H%M)-lt-12${PG100:+-pg100}"
 mkdir -p "$run" && chmod 777 "$run"
 {
-  echo "test: lt-12 replicas, steps: $STEPS, load: model × $SCALE for 30s + $HOLD, tuned: ${TUNED:-0}"
+  echo "test: lt-12 replicas, steps: $STEPS, load: model × $SCALE for 30s + $HOLD, pg100: ${PG100:-0}"
   echo "commit: $(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
   echo "started: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   echo "host: $(uname -srm)"
@@ -60,10 +60,9 @@ mkdir -p "$run" && chmod 777 "$run"
   echo "postgres max_connections: $("${LOAD[@]}" exec -T postgres psql -U postgres -tAc 'show max_connections' 2>/dev/null || echo ?)"
 } >"$run/meta.txt"
 
-if [[ "${TUNED:-0}" == 1 ]]; then # PostgreSQL with the larger max_connections
-  "${LOAD[@]}" up -d --wait postgres >/dev/null
-  echo "postgres max_connections (tuned): $("${LOAD[@]}" exec -T postgres psql -U postgres -tAc 'show max_connections')" >>"$run/meta.txt"
-fi
+# recreate PostgreSQL if its max_connections differs from the files used now
+"${LOAD[@]}" up -d --wait postgres >/dev/null
+echo "postgres max_connections (in use): $("${LOAD[@]}" exec -T postgres psql -U postgres -tAc 'show max_connections')" >>"$run/meta.txt"
 
 replicas() { # running and healthy copies of a service
   local s="$1" all healthy

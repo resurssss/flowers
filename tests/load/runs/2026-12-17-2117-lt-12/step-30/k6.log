@@ -1,0 +1,1596 @@
+ Container bloomytest-k6-run-e5c84cc4bf3b Creating 
+ Container bloomytest-k6-run-e5c84cc4bf3b Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+time="2026-12-17T18:18:31Z" level=warning msg="experimental-prometheus-rw output has been deprecated and is planned for removal in k6 v3. We recommend using opentelemetry for all your metrics output."
+
+     execution: local
+        script: /scripts/lt-12-replicas.js
+        output: Prometheus remote write (http://prometheus:9090/api/v1/write)
+
+     scenarios: (100.00%) 5 scenarios, 291 max VUs, 4m0s max duration (incl. graceful stop):
+              * admin: 0.03 iterations/s for 3m30s (maxVUs: 1-2, exec: admin, gracefulStop: 30s)
+              * browse: Up to 90.00 iterations/s for 3m30s over 2 stages (maxVUs: 45-180, exec: browse, gracefulStop: 30s)
+              * checkout: Up to 3.00 iterations/s for 3m30s over 2 stages (maxVUs: 15-60, exec: checkout, gracefulStop: 30s)
+              * florist: 1 looping VUs for 3m30s (exec: florist, gracefulStop: 30s)
+              * my_orders: Up to 24.00 iterations/s for 3m30s over 2 stages (maxVUs: 12-48, exec: myOrders, gracefulStop: 30s)
+
+
+running (0m00.9s), 001/074 VUs, 8 complete and 0 interrupted iterations
+admin       [   0% ] 0/1 VUs      0m00.9s/3m30s  0.03 iters/s
+browse      [   0% ] 000/045 VUs  0m00.9s/3m30s  08.51 iters/s
+checkout    [   0% ] 00/15 VUs    0m00.9s/3m30s  0.34 iters/s
+florist     [   0% ] 1 VUs        0m00.9s/3m30s 
+my_orders   [   0% ] 00/12 VUs    0m00.9s/3m30s  02.18 iters/s
+
+running (0m01.9s), 006/074 VUs, 17 complete and 0 interrupted iterations
+admin       [   1% ] 0/1 VUs      0m01.9s/3m30s  0.03 iters/s
+browse      [   1% ] 004/045 VUs  0m01.9s/3m30s  11.33 iters/s
+checkout    [   1% ] 00/15 VUs    0m01.9s/3m30s  0.34 iters/s
+florist     [   1% ] 1 VUs        0m01.9s/3m30s 
+my_orders   [   1% ] 01/12 VUs    0m01.9s/3m30s  03.04 iters/s
+
+running (0m02.9s), 015/074 VUs, 25 complete and 0 interrupted iterations
+admin       [   1% ] 0/1 VUs      0m02.9s/3m30s  0.03 iters/s
+browse      [   1% ] 011/045 VUs  0m02.9s/3m30s  14.18 iters/s
+checkout    [   1% ] 00/15 VUs    0m02.9s/3m30s  0.34 iters/s
+florist     [   1% ] 1 VUs        0m02.9s/3m30s 
+my_orders   [   1% ] 03/12 VUs    0m02.9s/3m30s  03.71 iters/s
+
+running (0m03.9s), 029/074 VUs, 33 complete and 0 interrupted iterations
+admin       [   2% ] 0/1 VUs      0m03.9s/3m30s  0.03 iters/s
+browse      [   2% ] 020/045 VUs  0m03.9s/3m30s  17.05 iters/s
+checkout    [   2% ] 01/15 VUs    0m03.9s/3m30s  0.56 iters/s
+florist     [   2% ] 1 VUs        0m03.9s/3m30s 
+my_orders   [   2% ] 07/12 VUs    0m03.9s/3m30s  04.61 iters/s
+
+running (0m04.9s), 043/074 VUs, 43 complete and 0 interrupted iterations
+admin       [   2% ] 0/1 VUs      0m04.9s/3m30s  0.03 iters/s
+browse      [   2% ] 029/045 VUs  0m04.9s/3m30s  19.79 iters/s
+checkout    [   2% ] 02/15 VUs    0m04.9s/3m30s  0.71 iters/s
+florist     [   2% ] 1 VUs        0m04.9s/3m30s 
+my_orders   [   2% ] 11/12 VUs    0m04.9s/3m30s  05.36 iters/s
+
+running (0m05.9s), 055/075 VUs, 57 complete and 0 interrupted iterations
+admin       [   3% ] 0/1 VUs      0m05.9s/3m30s  0.03 iters/s
+browse      [   3% ] 039/045 VUs  0m05.9s/3m30s  22.69 iters/s
+checkout    [   3% ] 02/15 VUs    0m05.9s/3m30s  0.71 iters/s
+florist     [   3% ] 1 VUs        0m05.9s/3m30s 
+my_orders   [   3% ] 13/13 VUs    0m05.9s/3m30s  06.01 iters/s
+
+running (0m06.9s), 060/077 VUs, 83 complete and 0 interrupted iterations
+admin       [   3% ] 0/1 VUs      0m06.9s/3m30s  0.03 iters/s
+browse      [   3% ] 041/045 VUs  0m06.9s/3m30s  25.48 iters/s
+checkout    [   3% ] 03/15 VUs    0m06.9s/3m30s  0.83 iters/s
+florist     [   3% ] 1 VUs        0m06.9s/3m30s 
+my_orders   [   3% ] 15/15 VUs    0m06.9s/3m30s  06.83 iters/s
+
+running (0m07.9s), 059/077 VUs, 120 complete and 0 interrupted iterations
+admin       [   4% ] 0/1 VUs      0m07.9s/3m30s  0.03 iters/s
+browse      [   4% ] 042/045 VUs  0m07.9s/3m30s  28.29 iters/s
+checkout    [   4% ] 04/15 VUs    0m07.9s/3m30s  0.94 iters/s
+florist     [   4% ] 1 VUs        0m07.9s/3m30s 
+my_orders   [   4% ] 12/15 VUs    0m07.9s/3m30s  07.55 iters/s
+
+running (0m08.9s), 063/077 VUs, 154 complete and 0 interrupted iterations
+admin       [   4% ] 0/1 VUs      0m08.9s/3m30s  0.03 iters/s
+browse      [   4% ] 044/045 VUs  0m08.9s/3m30s  31.03 iters/s
+checkout    [   4% ] 05/15 VUs    0m08.9s/3m30s  1.03 iters/s
+florist     [   4% ] 1 VUs        0m08.9s/3m30s 
+my_orders   [   4% ] 13/15 VUs    0m08.9s/3m30s  08.31 iters/s
+
+running (0m09.9s), 067/081 VUs, 188 complete and 0 interrupted iterations
+admin       [   5% ] 0/1 VUs      0m09.9s/3m30s  0.03 iters/s
+browse      [   5% ] 046/048 VUs  0m09.9s/3m30s  33.88 iters/s
+checkout    [   5% ] 06/15 VUs    0m09.9s/3m30s  1.12 iters/s
+florist     [   5% ] 1 VUs        0m09.9s/3m30s 
+my_orders   [   5% ] 14/16 VUs    0m09.9s/3m30s  09.00 iters/s
+time="2026-12-17T18:18:41Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T18:18:41Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.005410836s while flush period is 5s. Some samples may be dropped." nts=426 output="Prometheus remote write"
+
+running (0m10.9s), 059/081 VUs, 242 complete and 0 interrupted iterations
+admin       [   5% ] 0/1 VUs      0m10.9s/3m30s  0.03 iters/s
+browse      [   5% ] 040/048 VUs  0m10.9s/3m30s  36.66 iters/s
+checkout    [   5% ] 07/15 VUs    0m10.9s/3m30s  1.20 iters/s
+florist     [   5% ] 1 VUs        0m10.9s/3m30s 
+my_orders   [   5% ] 11/16 VUs    0m10.9s/3m30s  09.79 iters/s
+
+running (0m11.9s), 063/081 VUs, 289 complete and 0 interrupted iterations
+admin       [   6% ] 0/1 VUs      0m11.9s/3m30s  0.03 iters/s
+browse      [   6% ] 042/048 VUs  0m11.9s/3m30s  39.45 iters/s
+checkout    [   6% ] 09/15 VUs    0m11.9s/3m30s  1.35 iters/s
+florist     [   6% ] 1 VUs        0m11.9s/3m30s 
+my_orders   [   6% ] 11/16 VUs    0m11.9s/3m30s  10.53 iters/s
+
+running (0m12.9s), 066/081 VUs, 339 complete and 0 interrupted iterations
+admin       [   6% ] 0/1 VUs      0m12.9s/3m30s  0.03 iters/s
+browse      [   6% ] 042/048 VUs  0m12.9s/3m30s  42.26 iters/s
+checkout    [   6% ] 10/15 VUs    0m12.9s/3m30s  1.41 iters/s
+florist     [   6% ] 1 VUs        0m12.9s/3m30s 
+my_orders   [   6% ] 13/16 VUs    0m12.9s/3m30s  11.28 iters/s
+
+running (0m13.9s), 048/083 VUs, 410 complete and 0 interrupted iterations
+admin       [   7% ] 0/1 VUs      0m13.9s/3m30s  0.03 iters/s
+browse      [   7% ] 019/048 VUs  0m13.9s/3m30s  45.02 iters/s
+checkout    [   7% ] 11/15 VUs    0m13.9s/3m30s  1.48 iters/s
+florist     [   7% ] 1 VUs        0m13.9s/3m30s 
+my_orders   [   7% ] 17/18 VUs    0m13.9s/3m30s  11.99 iters/s
+
+running (0m14.9s), 045/083 VUs, 475 complete and 0 interrupted iterations
+admin       [   7% ] 0/1 VUs      0m14.9s/3m30s  0.03 iters/s
+browse      [   7% ] 021/048 VUs  0m14.9s/3m30s  47.85 iters/s
+checkout    [   7% ] 13/15 VUs    0m14.9s/3m30s  1.60 iters/s
+florist     [   7% ] 1 VUs        0m14.9s/3m30s 
+my_orders   [   7% ] 10/18 VUs    0m14.9s/3m30s  12.77 iters/s
+
+running (0m15.9s), 047/083 VUs, 538 complete and 0 interrupted iterations
+admin       [   8% ] 0/1 VUs      0m15.9s/3m30s  0.03 iters/s
+browse      [   8% ] 018/048 VUs  0m15.9s/3m30s  50.64 iters/s
+checkout    [   8% ] 15/15 VUs    0m15.9s/3m30s  1.71 iters/s
+florist     [   8% ] 1 VUs        0m15.9s/3m30s 
+my_orders   [   8% ] 13/18 VUs    0m15.9s/3m30s  13.51 iters/s
+
+running (0m16.9s), 051/084 VUs, 601 complete and 0 interrupted iterations
+admin       [   8% ] 0/1 VUs      0m16.9s/3m30s  0.03 iters/s
+browse      [   8% ] 021/048 VUs  0m16.9s/3m30s  53.44 iters/s
+checkout    [   8% ] 15/16 VUs    0m16.9s/3m30s  1.77 iters/s
+florist     [   8% ] 1 VUs        0m16.9s/3m30s 
+my_orders   [   8% ] 14/18 VUs    0m16.9s/3m30s  14.26 iters/s
+
+running (0m17.9s), 061/085 VUs, 662 complete and 0 interrupted iterations
+admin       [   9% ] 0/1 VUs      0m17.9s/3m30s  0.03 iters/s
+browse      [   9% ] 030/048 VUs  0m17.9s/3m30s  56.25 iters/s
+checkout    [   9% ] 16/17 VUs    0m17.9s/3m30s  1.87 iters/s
+florist     [   9% ] 1 VUs        0m17.9s/3m30s 
+my_orders   [   9% ] 14/18 VUs    0m17.9s/3m30s  14.98 iters/s
+
+running (0m18.9s), 049/085 VUs, 751 complete and 0 interrupted iterations
+admin       [   9% ] 0/1 VUs      0m18.9s/3m30s  0.03 iters/s
+browse      [   9% ] 017/048 VUs  0m18.9s/3m30s  59.06 iters/s
+checkout    [   9% ] 17/17 VUs    0m18.9s/3m30s  1.97 iters/s
+florist     [   9% ] 1 VUs        0m18.9s/3m30s 
+my_orders   [   9% ] 14/18 VUs    0m18.9s/3m30s  15.75 iters/s
+
+running (0m19.9s), 039/086 VUs, 838 complete and 0 interrupted iterations
+admin       [   9% ] 0/1 VUs      0m19.9s/3m30s  0.03 iters/s
+browse      [   9% ] 012/048 VUs  0m19.9s/3m30s  61.84 iters/s
+checkout    [   9% ] 16/18 VUs    0m19.9s/3m30s  2.06 iters/s
+florist     [   9% ] 1 VUs        0m19.9s/3m30s 
+my_orders   [   9% ] 10/18 VUs    0m19.9s/3m30s  16.50 iters/s
+
+running (0m20.9s), 047/086 VUs, 913 complete and 0 interrupted iterations
+admin       [  10% ] 0/1 VUs      0m20.9s/3m30s  0.03 iters/s
+browse      [  10% ] 015/048 VUs  0m20.9s/3m30s  64.63 iters/s
+checkout    [  10% ] 17/18 VUs    0m20.9s/3m30s  2.15 iters/s
+florist     [  10% ] 1 VUs        0m20.9s/3m30s 
+my_orders   [  10% ] 14/18 VUs    0m20.9s/3m30s  17.25 iters/s
+
+running (0m21.9s), 048/086 VUs, 998 complete and 0 interrupted iterations
+admin       [  10% ] 0/1 VUs      0m21.9s/3m30s  0.03 iters/s
+browse      [  10% ] 014/048 VUs  0m21.9s/3m30s  67.47 iters/s
+checkout    [  10% ] 17/18 VUs    0m21.9s/3m30s  2.23 iters/s
+florist     [  10% ] 1 VUs        0m21.9s/3m30s 
+my_orders   [  10% ] 16/18 VUs    0m21.9s/3m30s  17.97 iters/s
+
+running (0m22.9s), 053/093 VUs, 1076 complete and 0 interrupted iterations
+admin       [  11% ] 0/1 VUs      0m22.9s/3m30s  0.03 iters/s
+browse      [  11% ] 012/048 VUs  0m22.9s/3m30s  70.24 iters/s
+checkout    [  11% ] 17/19 VUs    0m22.9s/3m30s  2.36 iters/s
+florist     [  11% ] 1 VUs        0m22.9s/3m30s 
+my_orders   [  11% ] 23/24 VUs    0m22.9s/3m30s  18.74 iters/s
+
+running (0m23.9s), 048/093 VUs, 1174 complete and 0 interrupted iterations
+admin       [  11% ] 0/1 VUs      0m23.9s/3m30s  0.03 iters/s
+browse      [  11% ] 010/048 VUs  0m23.9s/3m30s  73.05 iters/s
+checkout    [  11% ] 17/19 VUs    0m23.9s/3m30s  2.43 iters/s
+florist     [  11% ] 1 VUs        0m23.9s/3m30s 
+my_orders   [  11% ] 20/24 VUs    0m23.9s/3m30s  19.48 iters/s
+
+running (0m24.9s), 052/093 VUs, 1268 complete and 0 interrupted iterations
+admin       [  12% ] 0/1 VUs      0m24.9s/3m30s  0.03 iters/s
+browse      [  12% ] 012/048 VUs  0m24.9s/3m30s  75.83 iters/s
+checkout    [  12% ] 19/19 VUs    0m24.9s/3m30s  2.55 iters/s
+florist     [  12% ] 1 VUs        0m24.9s/3m30s 
+my_orders   [  12% ] 20/24 VUs    0m24.9s/3m30s  20.24 iters/s
+
+running (0m25.9s), 040/094 VUs, 1380 complete and 0 interrupted iterations
+admin       [  12% ] 0/1 VUs      0m25.9s/3m30s  0.03 iters/s
+browse      [  12% ] 008/048 VUs  0m25.9s/3m30s  78.66 iters/s
+checkout    [  12% ] 20/20 VUs    0m25.9s/3m30s  2.62 iters/s
+florist     [  12% ] 1 VUs        0m25.9s/3m30s 
+my_orders   [  12% ] 11/24 VUs    0m25.9s/3m30s  20.96 iters/s
+
+running (0m26.9s), 045/095 VUs, 1479 complete and 0 interrupted iterations
+admin       [  13% ] 0/1 VUs      0m26.9s/3m30s  0.03 iters/s
+browse      [  13% ] 013/048 VUs  0m26.9s/3m30s  81.46 iters/s
+checkout    [  13% ] 19/21 VUs    0m26.9s/3m30s  2.72 iters/s
+florist     [  13% ] 1 VUs        0m26.9s/3m30s 
+my_orders   [  13% ] 12/24 VUs    0m26.9s/3m30s  21.73 iters/s
+
+running (0m27.9s), 036/095 VUs, 1596 complete and 0 interrupted iterations
+admin       [  13% ] 0/1 VUs      0m27.9s/3m30s  0.03 iters/s
+browse      [  13% ] 002/048 VUs  0m27.9s/3m30s  84.26 iters/s
+checkout    [  13% ] 21/21 VUs    0m27.9s/3m30s  2.82 iters/s
+florist     [  13% ] 1 VUs        0m27.9s/3m30s 
+my_orders   [  13% ] 12/24 VUs    0m27.9s/3m30s  22.47 iters/s
+
+running (0m28.9s), 032/096 VUs, 1709 complete and 0 interrupted iterations
+admin       [  14% ] 0/1 VUs      0m28.9s/3m30s  0.03 iters/s
+browse      [  14% ] 000/048 VUs  0m28.9s/3m30s  87.04 iters/s
+checkout    [  14% ] 21/22 VUs    0m28.9s/3m30s  2.89 iters/s
+florist     [  14% ] 1 VUs        0m28.9s/3m30s 
+my_orders   [  14% ] 10/24 VUs    0m28.9s/3m30s  23.23 iters/s
+
+running (0m29.9s), 038/096 VUs, 1818 complete and 0 interrupted iterations
+admin       [  14% ] 0/1 VUs      0m29.9s/3m30s  0.03 iters/s
+browse      [  14% ] 001/048 VUs  0m29.9s/3m30s  89.86 iters/s
+checkout    [  14% ] 22/22 VUs    0m29.9s/3m30s  2.98 iters/s
+florist     [  14% ] 1 VUs        0m29.9s/3m30s 
+my_orders   [  14% ] 14/24 VUs    0m29.9s/3m30s  23.95 iters/s
+
+running (0m30.9s), 035/097 VUs, 1938 complete and 0 interrupted iterations
+admin       [  15% ] 0/1 VUs      0m30.9s/3m30s  0.03 iters/s
+browse      [  15% ] 001/048 VUs  0m30.9s/3m30s  90.00 iters/s
+checkout    [  15% ] 21/23 VUs    0m30.9s/3m30s  3.00 iters/s
+florist     [  15% ] 1 VUs        0m30.9s/3m30s 
+my_orders   [  15% ] 12/24 VUs    0m30.9s/3m30s  24.00 iters/s
+
+running (0m31.9s), 041/097 VUs, 2049 complete and 0 interrupted iterations
+admin       [  15% ] 0/1 VUs      0m31.9s/3m30s  0.03 iters/s
+browse      [  15% ] 003/048 VUs  0m31.9s/3m30s  90.00 iters/s
+checkout    [  15% ] 22/23 VUs    0m31.9s/3m30s  3.00 iters/s
+florist     [  15% ] 1 VUs        0m31.9s/3m30s 
+my_orders   [  15% ] 15/24 VUs    0m31.9s/3m30s  24.00 iters/s
+
+running (0m32.9s), 040/098 VUs, 2167 complete and 0 interrupted iterations
+admin       [  16% ] 0/1 VUs      0m32.9s/3m30s  0.03 iters/s
+browse      [  16% ] 001/048 VUs  0m32.9s/3m30s  90.00 iters/s
+checkout    [  16% ] 22/24 VUs    0m32.9s/3m30s  3.00 iters/s
+florist     [  16% ] 1 VUs        0m32.9s/3m30s 
+my_orders   [  16% ] 16/24 VUs    0m32.9s/3m30s  24.00 iters/s
+
+running (0m33.9s), 044/098 VUs, 2281 complete and 0 interrupted iterations
+admin       [  16% ] 0/1 VUs      0m33.9s/3m30s  0.03 iters/s
+browse      [  16% ] 001/048 VUs  0m33.9s/3m30s  90.00 iters/s
+checkout    [  16% ] 23/24 VUs    0m33.9s/3m30s  3.00 iters/s
+florist     [  16% ] 1 VUs        0m33.9s/3m30s 
+my_orders   [  16% ] 19/24 VUs    0m33.9s/3m30s  24.00 iters/s
+
+running (0m34.9s), 039/098 VUs, 2403 complete and 0 interrupted iterations
+admin       [  17% ] 0/1 VUs      0m34.9s/3m30s  0.03 iters/s
+browse      [  17% ] 000/048 VUs  0m34.9s/3m30s  90.00 iters/s
+checkout    [  17% ] 21/24 VUs    0m34.9s/3m30s  3.00 iters/s
+florist     [  17% ] 1 VUs        0m34.9s/3m30s 
+my_orders   [  17% ] 17/24 VUs    0m34.9s/3m30s  24.00 iters/s
+
+running (0m35.9s), 033/098 VUs, 2528 complete and 0 interrupted iterations
+admin       [  17% ] 0/1 VUs      0m35.9s/3m30s  0.03 iters/s
+browse      [  17% ] 000/048 VUs  0m35.9s/3m30s  90.00 iters/s
+checkout    [  17% ] 23/24 VUs    0m35.9s/3m30s  3.00 iters/s
+florist     [  17% ] 1 VUs        0m35.9s/3m30s 
+my_orders   [  17% ] 09/24 VUs    0m35.9s/3m30s  24.00 iters/s
+
+running (0m36.9s), 036/098 VUs, 2643 complete and 0 interrupted iterations
+admin       [  18% ] 0/1 VUs      0m36.9s/3m30s  0.03 iters/s
+browse      [  18% ] 001/048 VUs  0m36.9s/3m30s  90.00 iters/s
+checkout    [  18% ] 21/24 VUs    0m36.9s/3m30s  3.00 iters/s
+florist     [  18% ] 1 VUs        0m36.9s/3m30s 
+my_orders   [  18% ] 13/24 VUs    0m36.9s/3m30s  24.00 iters/s
+
+running (0m37.9s), 039/098 VUs, 2758 complete and 0 interrupted iterations
+admin       [  18% ] 0/1 VUs      0m37.9s/3m30s  0.03 iters/s
+browse      [  18% ] 001/048 VUs  0m37.9s/3m30s  90.00 iters/s
+checkout    [  18% ] 22/24 VUs    0m37.9s/3m30s  3.00 iters/s
+florist     [  18% ] 1 VUs        0m37.9s/3m30s 
+my_orders   [  18% ] 15/24 VUs    0m37.9s/3m30s  24.00 iters/s
+
+running (0m38.9s), 035/098 VUs, 2879 complete and 0 interrupted iterations
+admin       [  19% ] 0/1 VUs      0m38.9s/3m30s  0.03 iters/s
+browse      [  19% ] 000/048 VUs  0m38.9s/3m30s  90.00 iters/s
+checkout    [  19% ] 22/24 VUs    0m38.9s/3m30s  3.00 iters/s
+florist     [  19% ] 1 VUs        0m38.9s/3m30s 
+my_orders   [  19% ] 11/24 VUs    0m38.9s/3m30s  24.00 iters/s
+
+running (0m39.9s), 028/098 VUs, 3003 complete and 0 interrupted iterations
+admin       [  19% ] 0/1 VUs      0m39.9s/3m30s  0.03 iters/s
+browse      [  19% ] 000/048 VUs  0m39.9s/3m30s  90.00 iters/s
+checkout    [  19% ] 19/24 VUs    0m39.9s/3m30s  3.00 iters/s
+florist     [  19% ] 1 VUs        0m39.9s/3m30s 
+my_orders   [  19% ] 08/24 VUs    0m39.9s/3m30s  24.00 iters/s
+
+running (0m40.9s), 025/098 VUs, 3123 complete and 0 interrupted iterations
+admin       [  19% ] 0/1 VUs      0m40.9s/3m30s  0.03 iters/s
+browse      [  19% ] 000/048 VUs  0m40.9s/3m30s  90.00 iters/s
+checkout    [  19% ] 18/24 VUs    0m40.9s/3m30s  3.00 iters/s
+florist     [  19% ] 1 VUs        0m40.9s/3m30s 
+my_orders   [  19% ] 06/24 VUs    0m40.9s/3m30s  24.00 iters/s
+
+running (0m41.9s), 022/098 VUs, 3244 complete and 0 interrupted iterations
+admin       [  20% ] 0/1 VUs      0m41.9s/3m30s  0.03 iters/s
+browse      [  20% ] 001/048 VUs  0m41.9s/3m30s  90.00 iters/s
+checkout    [  20% ] 17/24 VUs    0m41.9s/3m30s  3.00 iters/s
+florist     [  20% ] 1 VUs        0m41.9s/3m30s 
+my_orders   [  20% ] 03/24 VUs    0m41.9s/3m30s  24.00 iters/s
+
+running (0m42.9s), 026/098 VUs, 3358 complete and 0 interrupted iterations
+admin       [  20% ] 0/1 VUs      0m42.9s/3m30s  0.03 iters/s
+browse      [  20% ] 001/048 VUs  0m42.9s/3m30s  90.00 iters/s
+checkout    [  20% ] 18/24 VUs    0m42.9s/3m30s  3.00 iters/s
+florist     [  20% ] 1 VUs        0m42.9s/3m30s 
+my_orders   [  20% ] 06/24 VUs    0m42.9s/3m30s  24.00 iters/s
+
+running (0m43.9s), 019/098 VUs, 3483 complete and 0 interrupted iterations
+admin       [  21% ] 0/1 VUs      0m43.9s/3m30s  0.03 iters/s
+browse      [  21% ] 000/048 VUs  0m43.9s/3m30s  90.00 iters/s
+checkout    [  21% ] 12/24 VUs    0m43.9s/3m30s  3.00 iters/s
+florist     [  21% ] 1 VUs        0m43.9s/3m30s 
+my_orders   [  21% ] 06/24 VUs    0m43.9s/3m30s  24.00 iters/s
+
+running (0m44.9s), 017/098 VUs, 3602 complete and 0 interrupted iterations
+admin       [  21% ] 0/1 VUs      0m44.9s/3m30s  0.03 iters/s
+browse      [  21% ] 000/048 VUs  0m44.9s/3m30s  90.00 iters/s
+checkout    [  21% ] 08/24 VUs    0m44.9s/3m30s  3.00 iters/s
+florist     [  21% ] 1 VUs        0m44.9s/3m30s 
+my_orders   [  21% ] 08/24 VUs    0m44.9s/3m30s  24.00 iters/s
+
+running (0m45.9s), 017/098 VUs, 3719 complete and 0 interrupted iterations
+admin       [  22% ] 0/1 VUs      0m45.9s/3m30s  0.03 iters/s
+browse      [  22% ] 001/048 VUs  0m45.9s/3m30s  90.00 iters/s
+checkout    [  22% ] 08/24 VUs    0m45.9s/3m30s  3.00 iters/s
+florist     [  22% ] 1 VUs        0m45.9s/3m30s 
+my_orders   [  22% ] 07/24 VUs    0m45.9s/3m30s  24.00 iters/s
+
+running (0m46.9s), 020/098 VUs, 3833 complete and 0 interrupted iterations
+admin       [  22% ] 0/1 VUs      0m46.9s/3m30s  0.03 iters/s
+browse      [  22% ] 001/048 VUs  0m46.9s/3m30s  90.00 iters/s
+checkout    [  22% ] 09/24 VUs    0m46.9s/3m30s  3.00 iters/s
+florist     [  22% ] 1 VUs        0m46.9s/3m30s 
+my_orders   [  22% ] 09/24 VUs    0m46.9s/3m30s  24.00 iters/s
+
+running (0m47.9s), 014/098 VUs, 3957 complete and 0 interrupted iterations
+admin       [  23% ] 0/1 VUs      0m47.9s/3m30s  0.03 iters/s
+browse      [  23% ] 000/048 VUs  0m47.9s/3m30s  90.00 iters/s
+checkout    [  23% ] 12/24 VUs    0m47.9s/3m30s  3.00 iters/s
+florist     [  23% ] 1 VUs        0m47.9s/3m30s 
+my_orders   [  23% ] 01/24 VUs    0m47.9s/3m30s  24.00 iters/s
+
+running (0m48.9s), 019/098 VUs, 4070 complete and 0 interrupted iterations
+admin       [  23% ] 0/1 VUs      0m48.9s/3m30s  0.03 iters/s
+browse      [  23% ] 000/048 VUs  0m48.9s/3m30s  90.00 iters/s
+checkout    [  23% ] 13/24 VUs    0m48.9s/3m30s  3.00 iters/s
+florist     [  23% ] 1 VUs        0m48.9s/3m30s 
+my_orders   [  23% ] 04/24 VUs    0m48.9s/3m30s  24.00 iters/s
+
+running (0m49.9s), 018/098 VUs, 4189 complete and 0 interrupted iterations
+admin       [  24% ] 0/1 VUs      0m49.9s/3m30s  0.03 iters/s
+browse      [  24% ] 000/048 VUs  0m49.9s/3m30s  90.00 iters/s
+checkout    [  24% ] 12/24 VUs    0m49.9s/3m30s  3.00 iters/s
+florist     [  24% ] 1 VUs        0m49.9s/3m30s 
+my_orders   [  24% ] 05/24 VUs    0m49.9s/3m30s  24.00 iters/s
+
+running (0m50.9s), 020/098 VUs, 4305 complete and 0 interrupted iterations
+admin       [  24% ] 0/1 VUs      0m50.9s/3m30s  0.03 iters/s
+browse      [  24% ] 000/048 VUs  0m50.9s/3m30s  90.00 iters/s
+checkout    [  24% ] 14/24 VUs    0m50.9s/3m30s  3.00 iters/s
+florist     [  24% ] 1 VUs        0m50.9s/3m30s 
+my_orders   [  24% ] 05/24 VUs    0m50.9s/3m30s  24.00 iters/s
+
+running (0m51.9s), 020/098 VUs, 4423 complete and 0 interrupted iterations
+admin       [  25% ] 0/1 VUs      0m51.9s/3m30s  0.03 iters/s
+browse      [  25% ] 000/048 VUs  0m51.9s/3m30s  90.00 iters/s
+checkout    [  25% ] 13/24 VUs    0m51.9s/3m30s  3.00 iters/s
+florist     [  25% ] 1 VUs        0m51.9s/3m30s 
+my_orders   [  25% ] 06/24 VUs    0m51.9s/3m30s  24.00 iters/s
+
+running (0m52.9s), 022/098 VUs, 4539 complete and 0 interrupted iterations
+admin       [  25% ] 0/1 VUs      0m52.9s/3m30s  0.03 iters/s
+browse      [  25% ] 000/048 VUs  0m52.9s/3m30s  90.00 iters/s
+checkout    [  25% ] 13/24 VUs    0m52.9s/3m30s  3.00 iters/s
+florist     [  25% ] 1 VUs        0m52.9s/3m30s 
+my_orders   [  25% ] 08/24 VUs    0m52.9s/3m30s  24.00 iters/s
+
+running (0m53.9s), 015/098 VUs, 4664 complete and 0 interrupted iterations
+admin       [  26% ] 0/1 VUs      0m53.9s/3m30s  0.03 iters/s
+browse      [  26% ] 000/048 VUs  0m53.9s/3m30s  90.00 iters/s
+checkout    [  26% ] 11/24 VUs    0m53.9s/3m30s  3.00 iters/s
+florist     [  26% ] 1 VUs        0m53.9s/3m30s 
+my_orders   [  26% ] 03/24 VUs    0m53.9s/3m30s  24.00 iters/s
+
+running (0m54.9s), 020/098 VUs, 4777 complete and 0 interrupted iterations
+admin       [  26% ] 0/1 VUs      0m54.9s/3m30s  0.03 iters/s
+browse      [  26% ] 001/048 VUs  0m54.9s/3m30s  90.00 iters/s
+checkout    [  26% ] 13/24 VUs    0m54.9s/3m30s  3.00 iters/s
+florist     [  26% ] 1 VUs        0m54.9s/3m30s 
+my_orders   [  26% ] 05/24 VUs    0m54.9s/3m30s  24.00 iters/s
+
+running (0m55.9s), 019/098 VUs, 4896 complete and 0 interrupted iterations
+admin       [  27% ] 0/1 VUs      0m55.9s/3m30s  0.03 iters/s
+browse      [  27% ] 000/048 VUs  0m55.9s/3m30s  90.00 iters/s
+checkout    [  27% ] 14/24 VUs    0m55.9s/3m30s  3.00 iters/s
+florist     [  27% ] 1 VUs        0m55.9s/3m30s 
+my_orders   [  27% ] 04/24 VUs    0m55.9s/3m30s  24.00 iters/s
+
+running (0m56.9s), 020/098 VUs, 5013 complete and 0 interrupted iterations
+admin       [  27% ] 0/1 VUs      0m56.9s/3m30s  0.03 iters/s
+browse      [  27% ] 001/048 VUs  0m56.9s/3m30s  90.00 iters/s
+checkout    [  27% ] 15/24 VUs    0m56.9s/3m30s  3.00 iters/s
+florist     [  27% ] 1 VUs        0m56.9s/3m30s 
+my_orders   [  27% ] 03/24 VUs    0m56.9s/3m30s  24.00 iters/s
+
+running (0m57.9s), 017/098 VUs, 5134 complete and 0 interrupted iterations
+admin       [  28% ] 0/1 VUs      0m57.9s/3m30s  0.03 iters/s
+browse      [  28% ] 000/048 VUs  0m57.9s/3m30s  90.00 iters/s
+checkout    [  28% ] 14/24 VUs    0m57.9s/3m30s  3.00 iters/s
+florist     [  28% ] 1 VUs        0m57.9s/3m30s 
+my_orders   [  28% ] 02/24 VUs    0m57.9s/3m30s  24.00 iters/s
+
+running (0m58.9s), 018/098 VUs, 5251 complete and 0 interrupted iterations
+admin       [  28% ] 0/1 VUs      0m58.9s/3m30s  0.03 iters/s
+browse      [  28% ] 000/048 VUs  0m58.9s/3m30s  90.00 iters/s
+checkout    [  28% ] 14/24 VUs    0m58.9s/3m30s  3.00 iters/s
+florist     [  28% ] 1 VUs        0m58.9s/3m30s 
+my_orders   [  28% ] 03/24 VUs    0m58.9s/3m30s  24.00 iters/s
+
+running (1m00.0s), 032/098 VUs, 5359 complete and 0 interrupted iterations
+admin       [  29% ] 0/1 VUs      1m00.0s/3m30s  0.03 iters/s
+browse      [  29% ] 012/048 VUs  1m00.0s/3m30s  90.00 iters/s
+checkout    [  29% ] 13/24 VUs    1m00.0s/3m30s  3.00 iters/s
+florist     [  29% ] 1 VUs        1m00.0s/3m30s 
+my_orders   [  29% ] 06/24 VUs    1m00.0s/3m30s  24.00 iters/s
+
+running (1m00.9s), 019/098 VUs, 5487 complete and 0 interrupted iterations
+admin       [  29% ] 0/1 VUs      1m00.9s/3m30s  0.03 iters/s
+browse      [  29% ] 000/048 VUs  1m00.9s/3m30s  90.00 iters/s
+checkout    [  29% ] 15/24 VUs    1m00.9s/3m30s  3.00 iters/s
+florist     [  29% ] 1 VUs        1m00.9s/3m30s 
+my_orders   [  29% ] 03/24 VUs    1m00.9s/3m30s  24.00 iters/s
+
+running (1m01.9s), 018/098 VUs, 5606 complete and 0 interrupted iterations
+admin       [  29% ] 0/1 VUs      1m01.9s/3m30s  0.03 iters/s
+browse      [  29% ] 000/048 VUs  1m01.9s/3m30s  90.00 iters/s
+checkout    [  29% ] 12/24 VUs    1m01.9s/3m30s  3.00 iters/s
+florist     [  29% ] 1 VUs        1m01.9s/3m30s 
+my_orders   [  29% ] 05/24 VUs    1m01.9s/3m30s  24.00 iters/s
+
+running (1m02.9s), 019/098 VUs, 5723 complete and 0 interrupted iterations
+admin       [  30% ] 0/1 VUs      1m02.9s/3m30s  0.03 iters/s
+browse      [  30% ] 000/048 VUs  1m02.9s/3m30s  90.00 iters/s
+checkout    [  30% ] 12/24 VUs    1m02.9s/3m30s  3.00 iters/s
+florist     [  30% ] 1 VUs        1m02.9s/3m30s 
+my_orders   [  30% ] 06/24 VUs    1m02.9s/3m30s  24.00 iters/s
+
+running (1m03.9s), 018/098 VUs, 5842 complete and 0 interrupted iterations
+admin       [  30% ] 0/1 VUs      1m03.9s/3m30s  0.03 iters/s
+browse      [  30% ] 000/048 VUs  1m03.9s/3m30s  90.00 iters/s
+checkout    [  30% ] 12/24 VUs    1m03.9s/3m30s  3.00 iters/s
+florist     [  30% ] 1 VUs        1m03.9s/3m30s 
+my_orders   [  30% ] 05/24 VUs    1m03.9s/3m30s  24.00 iters/s
+
+running (1m04.9s), 018/098 VUs, 5960 complete and 0 interrupted iterations
+admin       [  31% ] 0/1 VUs      1m04.9s/3m30s  0.03 iters/s
+browse      [  31% ] 001/048 VUs  1m04.9s/3m30s  90.00 iters/s
+checkout    [  31% ] 12/24 VUs    1m04.9s/3m30s  3.00 iters/s
+florist     [  31% ] 1 VUs        1m04.9s/3m30s 
+my_orders   [  31% ] 04/24 VUs    1m04.9s/3m30s  24.00 iters/s
+
+running (1m05.9s), 017/098 VUs, 6079 complete and 0 interrupted iterations
+admin       [  31% ] 0/1 VUs      1m05.9s/3m30s  0.03 iters/s
+browse      [  31% ] 000/048 VUs  1m05.9s/3m30s  90.00 iters/s
+checkout    [  31% ] 12/24 VUs    1m05.9s/3m30s  3.00 iters/s
+florist     [  31% ] 1 VUs        1m05.9s/3m30s 
+my_orders   [  31% ] 04/24 VUs    1m05.9s/3m30s  24.00 iters/s
+
+running (1m06.9s), 018/098 VUs, 6196 complete and 0 interrupted iterations
+admin       [  32% ] 0/1 VUs      1m06.9s/3m30s  0.03 iters/s
+browse      [  32% ] 000/048 VUs  1m06.9s/3m30s  90.00 iters/s
+checkout    [  32% ] 13/24 VUs    1m06.9s/3m30s  3.00 iters/s
+florist     [  32% ] 1 VUs        1m06.9s/3m30s 
+my_orders   [  32% ] 04/24 VUs    1m06.9s/3m30s  24.00 iters/s
+
+running (1m07.9s), 018/098 VUs, 6314 complete and 0 interrupted iterations
+admin       [  32% ] 0/1 VUs      1m07.9s/3m30s  0.03 iters/s
+browse      [  32% ] 001/048 VUs  1m07.9s/3m30s  90.00 iters/s
+checkout    [  32% ] 13/24 VUs    1m07.9s/3m30s  3.00 iters/s
+florist     [  32% ] 1 VUs        1m07.9s/3m30s 
+my_orders   [  32% ] 03/24 VUs    1m07.9s/3m30s  24.00 iters/s
+
+running (1m08.9s), 017/098 VUs, 6433 complete and 0 interrupted iterations
+admin       [  33% ] 0/1 VUs      1m08.9s/3m30s  0.03 iters/s
+browse      [  33% ] 000/048 VUs  1m08.9s/3m30s  90.00 iters/s
+checkout    [  33% ] 12/24 VUs    1m08.9s/3m30s  3.00 iters/s
+florist     [  33% ] 1 VUs        1m08.9s/3m30s 
+my_orders   [  33% ] 04/24 VUs    1m08.9s/3m30s  24.00 iters/s
+
+running (1m09.9s), 018/098 VUs, 6550 complete and 0 interrupted iterations
+admin       [  33% ] 0/1 VUs      1m09.9s/3m30s  0.03 iters/s
+browse      [  33% ] 001/048 VUs  1m09.9s/3m30s  90.00 iters/s
+checkout    [  33% ] 11/24 VUs    1m09.9s/3m30s  3.00 iters/s
+florist     [  33% ] 1 VUs        1m09.9s/3m30s 
+my_orders   [  33% ] 05/24 VUs    1m09.9s/3m30s  24.00 iters/s
+
+running (1m10.9s), 019/098 VUs, 6667 complete and 0 interrupted iterations
+admin       [  34% ] 0/1 VUs      1m10.9s/3m30s  0.03 iters/s
+browse      [  34% ] 000/048 VUs  1m10.9s/3m30s  90.00 iters/s
+checkout    [  34% ] 09/24 VUs    1m10.9s/3m30s  3.00 iters/s
+florist     [  34% ] 1 VUs        1m10.9s/3m30s 
+my_orders   [  34% ] 09/24 VUs    1m10.9s/3m30s  24.00 iters/s
+
+running (1m11.9s), 019/098 VUs, 6785 complete and 0 interrupted iterations
+admin       [  34% ] 0/1 VUs      1m11.9s/3m30s  0.03 iters/s
+browse      [  34% ] 001/048 VUs  1m11.9s/3m30s  90.00 iters/s
+checkout    [  34% ] 10/24 VUs    1m11.9s/3m30s  3.00 iters/s
+florist     [  34% ] 1 VUs        1m11.9s/3m30s 
+my_orders   [  34% ] 07/24 VUs    1m11.9s/3m30s  24.00 iters/s
+
+running (1m12.9s), 016/098 VUs, 6905 complete and 0 interrupted iterations
+admin       [  35% ] 0/1 VUs      1m12.9s/3m30s  0.03 iters/s
+browse      [  35% ] 001/048 VUs  1m12.9s/3m30s  90.00 iters/s
+checkout    [  35% ] 09/24 VUs    1m12.9s/3m30s  3.00 iters/s
+florist     [  35% ] 1 VUs        1m12.9s/3m30s 
+my_orders   [  35% ] 05/24 VUs    1m12.9s/3m30s  24.00 iters/s
+
+running (1m13.9s), 016/098 VUs, 7022 complete and 0 interrupted iterations
+admin       [  35% ] 0/1 VUs      1m13.9s/3m30s  0.03 iters/s
+browse      [  35% ] 001/048 VUs  1m13.9s/3m30s  90.00 iters/s
+checkout    [  35% ] 11/24 VUs    1m13.9s/3m30s  3.00 iters/s
+florist     [  35% ] 1 VUs        1m13.9s/3m30s 
+my_orders   [  35% ] 03/24 VUs    1m13.9s/3m30s  24.00 iters/s
+
+running (1m14.9s), 018/098 VUs, 7137 complete and 0 interrupted iterations
+admin       [  36% ] 0/1 VUs      1m14.9s/3m30s  0.03 iters/s
+browse      [  36% ] 001/048 VUs  1m14.9s/3m30s  90.00 iters/s
+checkout    [  36% ] 11/24 VUs    1m14.9s/3m30s  3.00 iters/s
+florist     [  36% ] 1 VUs        1m14.9s/3m30s 
+my_orders   [  36% ] 05/24 VUs    1m14.9s/3m30s  24.00 iters/s
+
+running (1m15.9s), 021/098 VUs, 7252 complete and 0 interrupted iterations
+admin       [  36% ] 0/1 VUs      1m15.9s/3m30s  0.03 iters/s
+browse      [  36% ] 004/048 VUs  1m15.9s/3m30s  90.00 iters/s
+checkout    [  36% ] 10/24 VUs    1m15.9s/3m30s  3.00 iters/s
+florist     [  36% ] 1 VUs        1m15.9s/3m30s 
+my_orders   [  36% ] 06/24 VUs    1m15.9s/3m30s  24.00 iters/s
+
+running (1m16.9s), 015/098 VUs, 7375 complete and 0 interrupted iterations
+admin       [  37% ] 0/1 VUs      1m16.9s/3m30s  0.03 iters/s
+browse      [  37% ] 000/048 VUs  1m16.9s/3m30s  90.00 iters/s
+checkout    [  37% ] 11/24 VUs    1m16.9s/3m30s  3.00 iters/s
+florist     [  37% ] 1 VUs        1m16.9s/3m30s 
+my_orders   [  37% ] 03/24 VUs    1m16.9s/3m30s  24.00 iters/s
+time="2026-12-17T18:19:48Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m17.9s), 017/098 VUs, 7490 complete and 0 interrupted iterations
+admin       [  37% ] 0/1 VUs      1m17.9s/3m30s  0.03 iters/s
+browse      [  37% ] 000/048 VUs  1m17.9s/3m30s  90.00 iters/s
+checkout    [  37% ] 12/24 VUs    1m17.9s/3m30s  3.00 iters/s
+florist     [  37% ] 1 VUs        1m17.9s/3m30s 
+my_orders   [  37% ] 04/24 VUs    1m17.9s/3m30s  24.00 iters/s
+
+running (1m18.9s), 015/098 VUs, 7609 complete and 0 interrupted iterations
+admin       [  38% ] 0/1 VUs      1m18.9s/3m30s  0.03 iters/s
+browse      [  38% ] 001/048 VUs  1m18.9s/3m30s  90.00 iters/s
+checkout    [  38% ] 11/24 VUs    1m18.9s/3m30s  3.00 iters/s
+florist     [  38% ] 1 VUs        1m18.9s/3m30s 
+my_orders   [  38% ] 02/24 VUs    1m18.9s/3m30s  24.00 iters/s
+
+running (1m19.9s), 015/098 VUs, 7727 complete and 0 interrupted iterations
+admin       [  38% ] 0/1 VUs      1m19.9s/3m30s  0.03 iters/s
+browse      [  38% ] 001/048 VUs  1m19.9s/3m30s  90.00 iters/s
+checkout    [  38% ] 09/24 VUs    1m19.9s/3m30s  3.00 iters/s
+florist     [  38% ] 1 VUs        1m19.9s/3m30s 
+my_orders   [  38% ] 04/24 VUs    1m19.9s/3m30s  24.00 iters/s
+
+running (1m20.9s), 016/098 VUs, 7844 complete and 0 interrupted iterations
+admin       [  39% ] 0/1 VUs      1m20.9s/3m30s  0.03 iters/s
+browse      [  39% ] 000/048 VUs  1m20.9s/3m30s  90.00 iters/s
+checkout    [  39% ] 10/24 VUs    1m20.9s/3m30s  3.00 iters/s
+florist     [  39% ] 1 VUs        1m20.9s/3m30s 
+my_orders   [  39% ] 04/24 VUs    1m20.9s/3m30s  24.00 iters/s
+
+running (1m21.9s), 012/098 VUs, 7966 complete and 0 interrupted iterations
+admin       [  39% ] 0/1 VUs      1m21.9s/3m30s  0.03 iters/s
+browse      [  39% ] 001/048 VUs  1m21.9s/3m30s  90.00 iters/s
+checkout    [  39% ] 10/24 VUs    1m21.9s/3m30s  3.00 iters/s
+florist     [  39% ] 1 VUs        1m21.9s/3m30s 
+my_orders   [  39% ] 00/24 VUs    1m21.9s/3m30s  24.00 iters/s
+
+running (1m22.9s), 018/098 VUs, 8077 complete and 0 interrupted iterations
+admin       [  39% ] 0/1 VUs      1m22.9s/3m30s  0.03 iters/s
+browse      [  39% ] 004/048 VUs  1m22.9s/3m30s  90.00 iters/s
+checkout    [  39% ] 09/24 VUs    1m22.9s/3m30s  3.00 iters/s
+florist     [  39% ] 1 VUs        1m22.9s/3m30s 
+my_orders   [  39% ] 04/24 VUs    1m22.9s/3m30s  24.00 iters/s
+
+running (1m23.9s), 012/098 VUs, 8202 complete and 0 interrupted iterations
+admin       [  40% ] 0/1 VUs      1m23.9s/3m30s  0.03 iters/s
+browse      [  40% ] 000/048 VUs  1m23.9s/3m30s  90.00 iters/s
+checkout    [  40% ] 07/24 VUs    1m23.9s/3m30s  3.00 iters/s
+florist     [  40% ] 1 VUs        1m23.9s/3m30s 
+my_orders   [  40% ] 04/24 VUs    1m23.9s/3m30s  24.00 iters/s
+
+running (1m24.9s), 015/098 VUs, 8317 complete and 0 interrupted iterations
+admin       [  40% ] 0/1 VUs      1m24.9s/3m30s  0.03 iters/s
+browse      [  40% ] 001/048 VUs  1m24.9s/3m30s  90.00 iters/s
+checkout    [  40% ] 08/24 VUs    1m24.9s/3m30s  3.00 iters/s
+florist     [  40% ] 1 VUs        1m24.9s/3m30s 
+my_orders   [  40% ] 05/24 VUs    1m24.9s/3m30s  24.00 iters/s
+
+running (1m25.9s), 014/098 VUs, 8436 complete and 0 interrupted iterations
+admin       [  41% ] 0/1 VUs      1m25.9s/3m30s  0.03 iters/s
+browse      [  41% ] 001/048 VUs  1m25.9s/3m30s  90.00 iters/s
+checkout    [  41% ] 09/24 VUs    1m25.9s/3m30s  3.00 iters/s
+florist     [  41% ] 1 VUs        1m25.9s/3m30s 
+my_orders   [  41% ] 03/24 VUs    1m25.9s/3m30s  24.00 iters/s
+
+running (1m26.9s), 018/098 VUs, 8550 complete and 0 interrupted iterations
+admin       [  41% ] 0/1 VUs      1m26.9s/3m30s  0.03 iters/s
+browse      [  41% ] 000/048 VUs  1m26.9s/3m30s  90.00 iters/s
+checkout    [  41% ] 11/24 VUs    1m26.9s/3m30s  3.00 iters/s
+florist     [  41% ] 1 VUs        1m26.9s/3m30s 
+my_orders   [  41% ] 06/24 VUs    1m26.9s/3m30s  24.00 iters/s
+
+running (1m27.9s), 013/098 VUs, 8673 complete and 0 interrupted iterations
+admin       [  42% ] 0/1 VUs      1m27.9s/3m30s  0.03 iters/s
+browse      [  42% ] 000/048 VUs  1m27.9s/3m30s  90.00 iters/s
+checkout    [  42% ] 12/24 VUs    1m27.9s/3m30s  3.00 iters/s
+florist     [  42% ] 1 VUs        1m27.9s/3m30s 
+my_orders   [  42% ] 00/24 VUs    1m27.9s/3m30s  24.00 iters/s
+
+running (1m28.9s), 014/098 VUs, 8790 complete and 0 interrupted iterations
+admin       [  42% ] 0/1 VUs      1m28.9s/3m30s  0.03 iters/s
+browse      [  42% ] 000/048 VUs  1m28.9s/3m30s  90.00 iters/s
+checkout    [  42% ] 13/24 VUs    1m28.9s/3m30s  3.00 iters/s
+florist     [  42% ] 1 VUs        1m28.9s/3m30s 
+my_orders   [  42% ] 00/24 VUs    1m28.9s/3m30s  24.00 iters/s
+
+running (1m29.9s), 012/098 VUs, 8910 complete and 0 interrupted iterations
+admin       [  43% ] 0/1 VUs      1m29.9s/3m30s  0.03 iters/s
+browse      [  43% ] 001/048 VUs  1m29.9s/3m30s  90.00 iters/s
+checkout    [  43% ] 09/24 VUs    1m29.9s/3m30s  3.00 iters/s
+florist     [  43% ] 1 VUs        1m29.9s/3m30s 
+my_orders   [  43% ] 01/24 VUs    1m29.9s/3m30s  24.00 iters/s
+
+running (1m30.9s), 013/098 VUs, 9028 complete and 0 interrupted iterations
+admin       [  43% ] 0/1 VUs      1m30.9s/3m30s  0.03 iters/s
+browse      [  43% ] 001/048 VUs  1m30.9s/3m30s  90.00 iters/s
+checkout    [  43% ] 09/24 VUs    1m30.9s/3m30s  3.00 iters/s
+florist     [  43% ] 1 VUs        1m30.9s/3m30s 
+my_orders   [  43% ] 02/24 VUs    1m30.9s/3m30s  24.00 iters/s
+
+running (1m31.9s), 016/098 VUs, 9143 complete and 0 interrupted iterations
+admin       [  44% ] 0/1 VUs      1m31.9s/3m30s  0.03 iters/s
+browse      [  44% ] 000/048 VUs  1m31.9s/3m30s  90.00 iters/s
+checkout    [  44% ] 11/24 VUs    1m31.9s/3m30s  3.00 iters/s
+florist     [  44% ] 1 VUs        1m31.9s/3m30s 
+my_orders   [  44% ] 04/24 VUs    1m31.9s/3m30s  24.00 iters/s
+
+running (1m32.9s), 012/098 VUs, 9265 complete and 0 interrupted iterations
+admin       [  44% ] 0/1 VUs      1m32.9s/3m30s  0.03 iters/s
+browse      [  44% ] 001/048 VUs  1m32.9s/3m30s  90.00 iters/s
+checkout    [  44% ] 10/24 VUs    1m32.9s/3m30s  3.00 iters/s
+florist     [  44% ] 1 VUs        1m32.9s/3m30s 
+my_orders   [  44% ] 00/24 VUs    1m32.9s/3m30s  24.00 iters/s
+
+running (1m33.9s), 011/098 VUs, 9384 complete and 0 interrupted iterations
+admin       [  45% ] 0/1 VUs      1m33.9s/3m30s  0.03 iters/s
+browse      [  45% ] 000/048 VUs  1m33.9s/3m30s  90.00 iters/s
+checkout    [  45% ] 10/24 VUs    1m33.9s/3m30s  3.00 iters/s
+florist     [  45% ] 1 VUs        1m33.9s/3m30s 
+my_orders   [  45% ] 00/24 VUs    1m33.9s/3m30s  24.00 iters/s
+
+running (1m34.9s), 009/098 VUs, 9504 complete and 0 interrupted iterations
+admin       [  45% ] 0/1 VUs      1m34.9s/3m30s  0.03 iters/s
+browse      [  45% ] 001/048 VUs  1m34.9s/3m30s  90.00 iters/s
+checkout    [  45% ] 07/24 VUs    1m34.9s/3m30s  3.00 iters/s
+florist     [  45% ] 1 VUs        1m34.9s/3m30s 
+my_orders   [  45% ] 00/24 VUs    1m34.9s/3m30s  24.00 iters/s
+
+running (1m35.9s), 008/098 VUs, 9623 complete and 0 interrupted iterations
+admin       [  46% ] 0/1 VUs      1m35.9s/3m30s  0.03 iters/s
+browse      [  46% ] 000/048 VUs  1m35.9s/3m30s  90.00 iters/s
+checkout    [  46% ] 07/24 VUs    1m35.9s/3m30s  3.00 iters/s
+florist     [  46% ] 1 VUs        1m35.9s/3m30s 
+my_orders   [  46% ] 00/24 VUs    1m35.9s/3m30s  24.00 iters/s
+
+running (1m36.9s), 010/098 VUs, 9739 complete and 0 interrupted iterations
+admin       [  46% ] 0/1 VUs      1m36.9s/3m30s  0.03 iters/s
+browse      [  46% ] 000/048 VUs  1m36.9s/3m30s  90.00 iters/s
+checkout    [  46% ] 09/24 VUs    1m36.9s/3m30s  3.00 iters/s
+florist     [  46% ] 1 VUs        1m36.9s/3m30s 
+my_orders   [  46% ] 00/24 VUs    1m36.9s/3m30s  24.00 iters/s
+
+running (1m37.9s), 011/098 VUs, 9856 complete and 0 interrupted iterations
+admin       [  47% ] 0/1 VUs      1m37.9s/3m30s  0.03 iters/s
+browse      [  47% ] 001/048 VUs  1m37.9s/3m30s  90.00 iters/s
+checkout    [  47% ] 09/24 VUs    1m37.9s/3m30s  3.00 iters/s
+florist     [  47% ] 1 VUs        1m37.9s/3m30s 
+my_orders   [  47% ] 00/24 VUs    1m37.9s/3m30s  24.00 iters/s
+
+running (1m38.9s), 011/098 VUs, 9974 complete and 0 interrupted iterations
+admin       [  47% ] 0/1 VUs      1m38.9s/3m30s  0.03 iters/s
+browse      [  47% ] 000/048 VUs  1m38.9s/3m30s  90.00 iters/s
+checkout    [  47% ] 09/24 VUs    1m38.9s/3m30s  3.00 iters/s
+florist     [  47% ] 1 VUs        1m38.9s/3m30s 
+my_orders   [  47% ] 00/24 VUs    1m38.9s/3m30s  24.00 iters/s
+
+running (1m39.9s), 010/098 VUs, 10093 complete and 0 interrupted iterations
+admin       [  48% ] 0/1 VUs      1m39.9s/3m30s  0.03 iters/s
+browse      [  48% ] 001/048 VUs  1m39.9s/3m30s  90.00 iters/s
+checkout    [  48% ] 08/24 VUs    1m39.9s/3m30s  3.00 iters/s
+florist     [  48% ] 1 VUs        1m39.9s/3m30s 
+my_orders   [  48% ] 00/24 VUs    1m39.9s/3m30s  24.00 iters/s
+
+running (1m40.9s), 011/098 VUs, 10210 complete and 0 interrupted iterations
+admin       [  48% ] 0/1 VUs      1m40.9s/3m30s  0.03 iters/s
+browse      [  48% ] 000/048 VUs  1m40.9s/3m30s  90.00 iters/s
+checkout    [  48% ] 10/24 VUs    1m40.9s/3m30s  3.00 iters/s
+florist     [  48% ] 1 VUs        1m40.9s/3m30s 
+my_orders   [  48% ] 00/24 VUs    1m40.9s/3m30s  24.00 iters/s
+
+running (1m41.9s), 015/098 VUs, 10323 complete and 0 interrupted iterations
+admin       [  49% ] 0/1 VUs      1m42.0s/3m30s  0.03 iters/s
+browse      [  49% ] 003/048 VUs  1m42.0s/3m30s  90.00 iters/s
+checkout    [  49% ] 10/24 VUs    1m42.0s/3m30s  3.00 iters/s
+florist     [  49% ] 1 VUs        1m42.0s/3m30s 
+my_orders   [  49% ] 01/24 VUs    1m42.0s/3m30s  24.00 iters/s
+
+running (1m42.9s), 010/098 VUs, 10447 complete and 0 interrupted iterations
+admin       [  49% ] 0/1 VUs      1m42.9s/3m30s  0.03 iters/s
+browse      [  49% ] 000/048 VUs  1m42.9s/3m30s  90.00 iters/s
+checkout    [  49% ] 09/24 VUs    1m42.9s/3m30s  3.00 iters/s
+florist     [  49% ] 1 VUs        1m42.9s/3m30s 
+my_orders   [  49% ] 00/24 VUs    1m42.9s/3m30s  24.00 iters/s
+
+running (1m43.9s), 011/098 VUs, 10564 complete and 0 interrupted iterations
+admin       [  49% ] 0/1 VUs      1m43.9s/3m30s  0.03 iters/s
+browse      [  49% ] 000/048 VUs  1m43.9s/3m30s  90.00 iters/s
+checkout    [  49% ] 10/24 VUs    1m43.9s/3m30s  3.00 iters/s
+florist     [  49% ] 1 VUs        1m43.9s/3m30s 
+my_orders   [  49% ] 00/24 VUs    1m43.9s/3m30s  24.00 iters/s
+
+running (1m44.9s), 014/098 VUs, 10679 complete and 0 interrupted iterations
+admin       [  50% ] 0/1 VUs      1m44.9s/3m30s  0.03 iters/s
+browse      [  50% ] 001/048 VUs  1m44.9s/3m30s  90.00 iters/s
+checkout    [  50% ] 12/24 VUs    1m44.9s/3m30s  3.00 iters/s
+florist     [  50% ] 1 VUs        1m44.9s/3m30s 
+my_orders   [  50% ] 00/24 VUs    1m44.9s/3m30s  24.00 iters/s
+
+running (1m45.9s), 017/098 VUs, 10794 complete and 0 interrupted iterations
+admin       [  50% ] 0/1 VUs      1m45.9s/3m30s  0.03 iters/s
+browse      [  50% ] 002/048 VUs  1m46.0s/3m30s  90.00 iters/s
+checkout    [  50% ] 11/24 VUs    1m45.9s/3m30s  3.00 iters/s
+florist     [  50% ] 1 VUs        1m45.9s/3m30s 
+my_orders   [  50% ] 03/24 VUs    1m45.9s/3m30s  24.00 iters/s
+
+running (1m46.9s), 013/098 VUs, 10916 complete and 0 interrupted iterations
+admin       [  51% ] 0/1 VUs      1m46.9s/3m30s  0.03 iters/s
+browse      [  51% ] 000/048 VUs  1m46.9s/3m30s  90.00 iters/s
+checkout    [  51% ] 12/24 VUs    1m46.9s/3m30s  3.00 iters/s
+florist     [  51% ] 1 VUs        1m46.9s/3m30s 
+my_orders   [  51% ] 00/24 VUs    1m46.9s/3m30s  24.00 iters/s
+
+running (1m47.9s), 013/098 VUs, 11034 complete and 0 interrupted iterations
+admin       [  51% ] 0/1 VUs      1m47.9s/3m30s  0.03 iters/s
+browse      [  51% ] 001/048 VUs  1m47.9s/3m30s  90.00 iters/s
+checkout    [  51% ] 11/24 VUs    1m47.9s/3m30s  3.00 iters/s
+florist     [  51% ] 1 VUs        1m47.9s/3m30s 
+my_orders   [  51% ] 00/24 VUs    1m47.9s/3m30s  24.00 iters/s
+
+running (1m48.9s), 012/098 VUs, 11153 complete and 0 interrupted iterations
+admin       [  52% ] 0/1 VUs      1m48.9s/3m30s  0.03 iters/s
+browse      [  52% ] 001/048 VUs  1m48.9s/3m30s  90.00 iters/s
+checkout    [  52% ] 10/24 VUs    1m48.9s/3m30s  3.00 iters/s
+florist     [  52% ] 1 VUs        1m48.9s/3m30s 
+my_orders   [  52% ] 00/24 VUs    1m48.9s/3m30s  24.00 iters/s
+
+running (1m49.9s), 008/098 VUs, 11275 complete and 0 interrupted iterations
+admin       [  52% ] 0/1 VUs      1m49.9s/3m30s  0.03 iters/s
+browse      [  52% ] 000/048 VUs  1m49.9s/3m30s  90.00 iters/s
+checkout    [  52% ] 07/24 VUs    1m49.9s/3m30s  3.00 iters/s
+florist     [  52% ] 1 VUs        1m49.9s/3m30s 
+my_orders   [  52% ] 00/24 VUs    1m49.9s/3m30s  24.00 iters/s
+
+running (1m50.9s), 009/098 VUs, 11392 complete and 0 interrupted iterations
+admin       [  53% ] 0/1 VUs      1m50.9s/3m30s  0.03 iters/s
+browse      [  53% ] 000/048 VUs  1m50.9s/3m30s  90.00 iters/s
+checkout    [  53% ] 08/24 VUs    1m50.9s/3m30s  3.00 iters/s
+florist     [  53% ] 1 VUs        1m50.9s/3m30s 
+my_orders   [  53% ] 00/24 VUs    1m50.9s/3m30s  24.00 iters/s
+
+running (1m51.9s), 009/098 VUs, 11510 complete and 0 interrupted iterations
+admin       [  53% ] 0/1 VUs      1m51.9s/3m30s  0.03 iters/s
+browse      [  53% ] 000/048 VUs  1m51.9s/3m30s  90.00 iters/s
+checkout    [  53% ] 08/24 VUs    1m51.9s/3m30s  3.00 iters/s
+florist     [  53% ] 1 VUs        1m51.9s/3m30s 
+my_orders   [  53% ] 00/24 VUs    1m51.9s/3m30s  24.00 iters/s
+
+running (1m52.9s), 008/098 VUs, 11629 complete and 0 interrupted iterations
+admin       [  54% ] 0/1 VUs      1m52.9s/3m30s  0.03 iters/s
+browse      [  54% ] 001/048 VUs  1m52.9s/3m30s  90.00 iters/s
+checkout    [  54% ] 06/24 VUs    1m52.9s/3m30s  3.00 iters/s
+florist     [  54% ] 1 VUs        1m52.9s/3m30s 
+my_orders   [  54% ] 00/24 VUs    1m52.9s/3m30s  24.00 iters/s
+
+running (1m53.9s), 010/098 VUs, 11745 complete and 0 interrupted iterations
+admin       [  54% ] 0/1 VUs      1m53.9s/3m30s  0.03 iters/s
+browse      [  54% ] 001/048 VUs  1m53.9s/3m30s  90.00 iters/s
+checkout    [  54% ] 08/24 VUs    1m53.9s/3m30s  3.00 iters/s
+florist     [  54% ] 1 VUs        1m53.9s/3m30s 
+my_orders   [  54% ] 00/24 VUs    1m53.9s/3m30s  24.00 iters/s
+
+running (1m54.9s), 009/098 VUs, 11864 complete and 0 interrupted iterations
+admin       [  55% ] 0/1 VUs      1m54.9s/3m30s  0.03 iters/s
+browse      [  55% ] 000/048 VUs  1m54.9s/3m30s  90.00 iters/s
+checkout    [  55% ] 08/24 VUs    1m54.9s/3m30s  3.00 iters/s
+florist     [  55% ] 1 VUs        1m54.9s/3m30s 
+my_orders   [  55% ] 00/24 VUs    1m54.9s/3m30s  24.00 iters/s
+
+running (1m55.9s), 008/098 VUs, 11983 complete and 0 interrupted iterations
+admin       [  55% ] 0/1 VUs      1m55.9s/3m30s  0.03 iters/s
+browse      [  55% ] 000/048 VUs  1m55.9s/3m30s  90.00 iters/s
+checkout    [  55% ] 07/24 VUs    1m55.9s/3m30s  3.00 iters/s
+florist     [  55% ] 1 VUs        1m55.9s/3m30s 
+my_orders   [  55% ] 00/24 VUs    1m55.9s/3m30s  24.00 iters/s
+
+running (1m56.9s), 010/098 VUs, 12099 complete and 0 interrupted iterations
+admin       [  56% ] 0/1 VUs      1m56.9s/3m30s  0.03 iters/s
+browse      [  56% ] 001/048 VUs  1m56.9s/3m30s  90.00 iters/s
+checkout    [  56% ] 08/24 VUs    1m56.9s/3m30s  3.00 iters/s
+florist     [  56% ] 1 VUs        1m56.9s/3m30s 
+my_orders   [  56% ] 00/24 VUs    1m56.9s/3m30s  24.00 iters/s
+
+running (1m57.9s), 009/098 VUs, 12218 complete and 0 interrupted iterations
+admin       [  56% ] 0/1 VUs      1m57.9s/3m30s  0.03 iters/s
+browse      [  56% ] 001/048 VUs  1m57.9s/3m30s  90.00 iters/s
+checkout    [  56% ] 07/24 VUs    1m57.9s/3m30s  3.00 iters/s
+florist     [  56% ] 1 VUs        1m57.9s/3m30s 
+my_orders   [  56% ] 00/24 VUs    1m57.9s/3m30s  24.00 iters/s
+
+running (1m58.9s), 009/098 VUs, 12336 complete and 0 interrupted iterations
+admin       [  57% ] 0/1 VUs      1m58.9s/3m30s  0.03 iters/s
+browse      [  57% ] 001/048 VUs  1m58.9s/3m30s  90.00 iters/s
+checkout    [  57% ] 07/24 VUs    1m58.9s/3m30s  3.00 iters/s
+florist     [  57% ] 1 VUs        1m58.9s/3m30s 
+my_orders   [  57% ] 00/24 VUs    1m58.9s/3m30s  24.00 iters/s
+
+running (1m59.9s), 008/098 VUs, 12455 complete and 0 interrupted iterations
+admin       [  57% ] 0/1 VUs      1m59.9s/3m30s  0.03 iters/s
+browse      [  57% ] 000/048 VUs  1m59.9s/3m30s  90.00 iters/s
+checkout    [  57% ] 07/24 VUs    1m59.9s/3m30s  3.00 iters/s
+florist     [  57% ] 1 VUs        1m59.9s/3m30s 
+my_orders   [  57% ] 00/24 VUs    1m59.9s/3m30s  24.00 iters/s
+
+running (2m00.9s), 010/098 VUs, 12572 complete and 0 interrupted iterations
+admin       [  58% ] 0/1 VUs      2m00.9s/3m30s  0.03 iters/s
+browse      [  58% ] 000/048 VUs  2m00.9s/3m30s  90.00 iters/s
+checkout    [  58% ] 09/24 VUs    2m00.9s/3m30s  3.00 iters/s
+florist     [  58% ] 1 VUs        2m00.9s/3m30s 
+my_orders   [  58% ] 00/24 VUs    2m00.9s/3m30s  24.00 iters/s
+
+running (2m01.9s), 019/098 VUs, 12680 complete and 0 interrupted iterations
+admin       [  58% ] 0/1 VUs      2m01.9s/3m30s  0.03 iters/s
+browse      [  58% ] 009/048 VUs  2m01.9s/3m30s  90.00 iters/s
+checkout    [  58% ] 06/24 VUs    2m01.9s/3m30s  3.00 iters/s
+florist     [  58% ] 1 VUs        2m01.9s/3m30s 
+my_orders   [  58% ] 03/24 VUs    2m01.9s/3m30s  24.00 iters/s
+
+running (2m03.0s), 014/098 VUs, 12807 complete and 0 interrupted iterations
+admin       [  59% ] 0/1 VUs      2m03.0s/3m30s  0.03 iters/s
+browse      [  59% ] 003/048 VUs  2m03.0s/3m30s  90.00 iters/s
+checkout    [  59% ] 08/24 VUs    2m03.0s/3m30s  3.00 iters/s
+florist     [  59% ] 1 VUs        2m03.0s/3m30s 
+my_orders   [  59% ] 02/24 VUs    2m03.0s/3m30s  24.00 iters/s
+
+running (2m03.9s), 010/098 VUs, 12926 complete and 0 interrupted iterations
+admin       [  59% ] 0/1 VUs      2m03.9s/3m30s  0.03 iters/s
+browse      [  59% ] 001/048 VUs  2m03.9s/3m30s  90.00 iters/s
+checkout    [  59% ] 07/24 VUs    2m03.9s/3m30s  3.00 iters/s
+florist     [  59% ] 1 VUs        2m03.9s/3m30s 
+my_orders   [  59% ] 01/24 VUs    2m03.9s/3m30s  24.00 iters/s
+
+running (2m05.0s), 016/098 VUs, 13037 complete and 0 interrupted iterations
+admin       [  60% ] 0/1 VUs      2m05.0s/3m30s  0.03 iters/s
+browse      [  60% ] 005/048 VUs  2m05.0s/3m30s  90.00 iters/s
+checkout    [  60% ] 08/24 VUs    2m05.0s/3m30s  3.00 iters/s
+florist     [  60% ] 1 VUs        2m05.0s/3m30s 
+my_orders   [  60% ] 02/24 VUs    2m05.0s/3m30s  24.00 iters/s
+
+running (2m05.9s), 012/098 VUs, 13160 complete and 0 interrupted iterations
+admin       [  60% ] 0/1 VUs      2m05.9s/3m30s  0.03 iters/s
+browse      [  60% ] 001/048 VUs  2m05.9s/3m30s  90.00 iters/s
+checkout    [  60% ] 10/24 VUs    2m05.9s/3m30s  3.00 iters/s
+florist     [  60% ] 1 VUs        2m05.9s/3m30s 
+my_orders   [  60% ] 00/24 VUs    2m05.9s/3m30s  24.00 iters/s
+
+running (2m06.9s), 018/098 VUs, 13271 complete and 0 interrupted iterations
+admin       [  60% ] 0/1 VUs      2m06.9s/3m30s  0.03 iters/s
+browse      [  60% ] 003/048 VUs  2m06.9s/3m30s  90.00 iters/s
+checkout    [  60% ] 13/24 VUs    2m06.9s/3m30s  3.00 iters/s
+florist     [  60% ] 1 VUs        2m06.9s/3m30s 
+my_orders   [  60% ] 01/24 VUs    2m06.9s/3m30s  24.00 iters/s
+
+running (2m07.9s), 016/098 VUs, 13392 complete and 0 interrupted iterations
+admin       [  61% ] 0/1 VUs      2m07.9s/3m30s  0.03 iters/s
+browse      [  61% ] 000/048 VUs  2m07.9s/3m30s  90.00 iters/s
+checkout    [  61% ] 15/24 VUs    2m07.9s/3m30s  3.00 iters/s
+florist     [  61% ] 1 VUs        2m07.9s/3m30s 
+my_orders   [  61% ] 00/24 VUs    2m07.9s/3m30s  24.00 iters/s
+
+running (2m08.9s), 017/098 VUs, 13508 complete and 0 interrupted iterations
+admin       [  61% ] 0/1 VUs      2m08.9s/3m30s  0.03 iters/s
+browse      [  61% ] 001/048 VUs  2m08.9s/3m30s  90.00 iters/s
+checkout    [  61% ] 14/24 VUs    2m08.9s/3m30s  3.00 iters/s
+florist     [  61% ] 1 VUs        2m08.9s/3m30s 
+my_orders   [  61% ] 01/24 VUs    2m08.9s/3m30s  24.00 iters/s
+
+running (2m09.9s), 015/098 VUs, 13629 complete and 0 interrupted iterations
+admin       [  62% ] 0/1 VUs      2m09.9s/3m30s  0.03 iters/s
+browse      [  62% ] 001/048 VUs  2m09.9s/3m30s  90.00 iters/s
+checkout    [  62% ] 12/24 VUs    2m09.9s/3m30s  3.00 iters/s
+florist     [  62% ] 1 VUs        2m09.9s/3m30s 
+my_orders   [  62% ] 01/24 VUs    2m09.9s/3m30s  24.00 iters/s
+
+running (2m10.9s), 008/098 VUs, 13754 complete and 0 interrupted iterations
+admin       [  62% ] 0/1 VUs      2m10.9s/3m30s  0.03 iters/s
+browse      [  62% ] 000/048 VUs  2m10.9s/3m30s  90.00 iters/s
+checkout    [  62% ] 07/24 VUs    2m10.9s/3m30s  3.00 iters/s
+florist     [  62% ] 1 VUs        2m10.9s/3m30s 
+my_orders   [  62% ] 00/24 VUs    2m10.9s/3m30s  24.00 iters/s
+
+running (2m11.9s), 010/098 VUs, 13870 complete and 0 interrupted iterations
+admin       [  63% ] 0/1 VUs      2m11.9s/3m30s  0.03 iters/s
+browse      [  63% ] 001/048 VUs  2m11.9s/3m30s  90.00 iters/s
+checkout    [  63% ] 08/24 VUs    2m11.9s/3m30s  3.00 iters/s
+florist     [  63% ] 1 VUs        2m11.9s/3m30s 
+my_orders   [  63% ] 00/24 VUs    2m11.9s/3m30s  24.00 iters/s
+
+running (2m12.9s), 008/098 VUs, 13990 complete and 0 interrupted iterations
+admin       [  63% ] 0/1 VUs      2m12.9s/3m30s  0.03 iters/s
+browse      [  63% ] 001/048 VUs  2m12.9s/3m30s  90.00 iters/s
+checkout    [  63% ] 06/24 VUs    2m12.9s/3m30s  3.00 iters/s
+florist     [  63% ] 1 VUs        2m12.9s/3m30s 
+my_orders   [  63% ] 00/24 VUs    2m12.9s/3m30s  24.00 iters/s
+
+running (2m13.9s), 007/098 VUs, 14109 complete and 0 interrupted iterations
+admin       [  64% ] 0/1 VUs      2m13.9s/3m30s  0.03 iters/s
+browse      [  64% ] 000/048 VUs  2m13.9s/3m30s  90.00 iters/s
+checkout    [  64% ] 06/24 VUs    2m13.9s/3m30s  3.00 iters/s
+florist     [  64% ] 1 VUs        2m13.9s/3m30s 
+my_orders   [  64% ] 00/24 VUs    2m13.9s/3m30s  24.00 iters/s
+
+running (2m14.9s), 008/098 VUs, 14225 complete and 0 interrupted iterations
+admin       [  64% ] 0/1 VUs      2m14.9s/3m30s  0.03 iters/s
+browse      [  64% ] 000/048 VUs  2m14.9s/3m30s  90.00 iters/s
+checkout    [  64% ] 07/24 VUs    2m14.9s/3m30s  3.00 iters/s
+florist     [  64% ] 1 VUs        2m14.9s/3m30s 
+my_orders   [  64% ] 00/24 VUs    2m14.9s/3m30s  24.00 iters/s
+
+running (2m15.9s), 010/098 VUs, 14341 complete and 0 interrupted iterations
+admin       [  65% ] 0/1 VUs      2m15.9s/3m30s  0.03 iters/s
+browse      [  65% ] 001/048 VUs  2m15.9s/3m30s  90.00 iters/s
+checkout    [  65% ] 08/24 VUs    2m15.9s/3m30s  3.00 iters/s
+florist     [  65% ] 1 VUs        2m15.9s/3m30s 
+my_orders   [  65% ] 00/24 VUs    2m15.9s/3m30s  24.00 iters/s
+
+running (2m16.9s), 010/098 VUs, 14459 complete and 0 interrupted iterations
+admin       [  65% ] 0/1 VUs      2m16.9s/3m30s  0.03 iters/s
+browse      [  65% ] 001/048 VUs  2m16.9s/3m30s  90.00 iters/s
+checkout    [  65% ] 08/24 VUs    2m16.9s/3m30s  3.00 iters/s
+florist     [  65% ] 1 VUs        2m16.9s/3m30s 
+my_orders   [  65% ] 00/24 VUs    2m16.9s/3m30s  24.00 iters/s
+time="2026-12-17T18:20:48Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (2m17.9s), 009/098 VUs, 14578 complete and 0 interrupted iterations
+admin       [  66% ] 0/1 VUs      2m17.9s/3m30s  0.03 iters/s
+browse      [  66% ] 001/048 VUs  2m17.9s/3m30s  90.00 iters/s
+checkout    [  66% ] 07/24 VUs    2m17.9s/3m30s  3.00 iters/s
+florist     [  66% ] 1 VUs        2m17.9s/3m30s 
+my_orders   [  66% ] 00/24 VUs    2m17.9s/3m30s  24.00 iters/s
+
+running (2m18.9s), 010/098 VUs, 14695 complete and 0 interrupted iterations
+admin       [  66% ] 0/1 VUs      2m18.9s/3m30s  0.03 iters/s
+browse      [  66% ] 000/048 VUs  2m18.9s/3m30s  90.00 iters/s
+checkout    [  66% ] 08/24 VUs    2m18.9s/3m30s  3.00 iters/s
+florist     [  66% ] 1 VUs        2m18.9s/3m30s 
+my_orders   [  66% ] 00/24 VUs    2m18.9s/3m30s  24.00 iters/s
+
+running (2m19.9s), 011/098 VUs, 14812 complete and 0 interrupted iterations
+admin       [  67% ] 0/1 VUs      2m19.9s/3m30s  0.03 iters/s
+browse      [  67% ] 001/048 VUs  2m19.9s/3m30s  90.00 iters/s
+checkout    [  67% ] 09/24 VUs    2m19.9s/3m30s  3.00 iters/s
+florist     [  67% ] 1 VUs        2m19.9s/3m30s 
+my_orders   [  67% ] 00/24 VUs    2m19.9s/3m30s  24.00 iters/s
+
+running (2m20.9s), 009/098 VUs, 14932 complete and 0 interrupted iterations
+admin       [  67% ] 0/1 VUs      2m20.9s/3m30s  0.03 iters/s
+browse      [  67% ] 001/048 VUs  2m20.9s/3m30s  90.00 iters/s
+checkout    [  67% ] 07/24 VUs    2m20.9s/3m30s  3.00 iters/s
+florist     [  67% ] 1 VUs        2m20.9s/3m30s 
+my_orders   [  67% ] 00/24 VUs    2m20.9s/3m30s  24.00 iters/s
+
+running (2m21.9s), 010/098 VUs, 15049 complete and 0 interrupted iterations
+admin       [  68% ] 0/1 VUs      2m21.9s/3m30s  0.03 iters/s
+browse      [  68% ] 001/048 VUs  2m21.9s/3m30s  90.00 iters/s
+checkout    [  68% ] 08/24 VUs    2m21.9s/3m30s  3.00 iters/s
+florist     [  68% ] 1 VUs        2m21.9s/3m30s 
+my_orders   [  68% ] 00/24 VUs    2m21.9s/3m30s  24.00 iters/s
+
+running (2m22.9s), 011/098 VUs, 15166 complete and 0 interrupted iterations
+admin       [  68% ] 0/1 VUs      2m22.9s/3m30s  0.03 iters/s
+browse      [  68% ] 001/048 VUs  2m22.9s/3m30s  90.00 iters/s
+checkout    [  68% ] 09/24 VUs    2m22.9s/3m30s  3.00 iters/s
+florist     [  68% ] 1 VUs        2m22.9s/3m30s 
+my_orders   [  68% ] 00/24 VUs    2m22.9s/3m30s  24.00 iters/s
+
+running (2m23.9s), 007/098 VUs, 15288 complete and 0 interrupted iterations
+admin       [  69% ] 0/1 VUs      2m23.9s/3m30s  0.03 iters/s
+browse      [  69% ] 001/048 VUs  2m23.9s/3m30s  90.00 iters/s
+checkout    [  69% ] 05/24 VUs    2m23.9s/3m30s  3.00 iters/s
+florist     [  69% ] 1 VUs        2m23.9s/3m30s 
+my_orders   [  69% ] 00/24 VUs    2m23.9s/3m30s  24.00 iters/s
+
+running (2m24.9s), 009/098 VUs, 15404 complete and 0 interrupted iterations
+admin       [  69% ] 0/1 VUs      2m25.0s/3m30s  0.03 iters/s
+browse      [  69% ] 001/048 VUs  2m25.0s/3m30s  90.00 iters/s
+checkout    [  69% ] 07/24 VUs    2m24.9s/3m30s  3.00 iters/s
+florist     [  69% ] 1 VUs        2m24.9s/3m30s 
+my_orders   [  69% ] 00/24 VUs    2m24.9s/3m30s  24.00 iters/s
+
+running (2m25.9s), 011/098 VUs, 15520 complete and 0 interrupted iterations
+admin       [  69% ] 0/1 VUs      2m25.9s/3m30s  0.03 iters/s
+browse      [  69% ] 001/048 VUs  2m25.9s/3m30s  90.00 iters/s
+checkout    [  69% ] 09/24 VUs    2m25.9s/3m30s  3.00 iters/s
+florist     [  69% ] 1 VUs        2m25.9s/3m30s 
+my_orders   [  69% ] 00/24 VUs    2m25.9s/3m30s  24.00 iters/s
+
+running (2m26.9s), 008/098 VUs, 15641 complete and 0 interrupted iterations
+admin       [  70% ] 0/1 VUs      2m26.9s/3m30s  0.03 iters/s
+browse      [  70% ] 000/048 VUs  2m26.9s/3m30s  90.00 iters/s
+checkout    [  70% ] 07/24 VUs    2m26.9s/3m30s  3.00 iters/s
+florist     [  70% ] 1 VUs        2m26.9s/3m30s 
+my_orders   [  70% ] 00/24 VUs    2m26.9s/3m30s  24.00 iters/s
+
+running (2m27.9s), 009/098 VUs, 15758 complete and 0 interrupted iterations
+admin       [  70% ] 0/1 VUs      2m27.9s/3m30s  0.03 iters/s
+browse      [  70% ] 000/048 VUs  2m27.9s/3m30s  90.00 iters/s
+checkout    [  70% ] 07/24 VUs    2m27.9s/3m30s  3.00 iters/s
+florist     [  70% ] 1 VUs        2m27.9s/3m30s 
+my_orders   [  70% ] 00/24 VUs    2m27.9s/3m30s  24.00 iters/s
+
+running (2m28.9s), 010/098 VUs, 15875 complete and 0 interrupted iterations
+admin       [  71% ] 0/1 VUs      2m28.9s/3m30s  0.03 iters/s
+browse      [  71% ] 000/048 VUs  2m28.9s/3m30s  90.00 iters/s
+checkout    [  71% ] 09/24 VUs    2m28.9s/3m30s  3.00 iters/s
+florist     [  71% ] 1 VUs        2m28.9s/3m30s 
+my_orders   [  71% ] 00/24 VUs    2m28.9s/3m30s  24.00 iters/s
+
+running (2m29.9s), 010/098 VUs, 15993 complete and 0 interrupted iterations
+admin       [  71% ] 0/1 VUs      2m29.9s/3m30s  0.03 iters/s
+browse      [  71% ] 001/048 VUs  2m29.9s/3m30s  90.00 iters/s
+checkout    [  71% ] 08/24 VUs    2m29.9s/3m30s  3.00 iters/s
+florist     [  71% ] 1 VUs        2m29.9s/3m30s 
+my_orders   [  71% ] 00/24 VUs    2m29.9s/3m30s  24.00 iters/s
+
+running (2m30.9s), 008/098 VUs, 16114 complete and 0 interrupted iterations
+admin       [  72% ] 0/1 VUs      2m30.9s/3m30s  0.03 iters/s
+browse      [  72% ] 000/048 VUs  2m30.9s/3m30s  90.00 iters/s
+checkout    [  72% ] 07/24 VUs    2m30.9s/3m30s  3.00 iters/s
+florist     [  72% ] 1 VUs        2m30.9s/3m30s 
+my_orders   [  72% ] 00/24 VUs    2m30.9s/3m30s  24.00 iters/s
+
+running (2m31.9s), 010/098 VUs, 16230 complete and 0 interrupted iterations
+admin       [  72% ] 0/1 VUs      2m31.9s/3m30s  0.03 iters/s
+browse      [  72% ] 001/048 VUs  2m31.9s/3m30s  90.00 iters/s
+checkout    [  72% ] 08/24 VUs    2m31.9s/3m30s  3.00 iters/s
+florist     [  72% ] 1 VUs        2m31.9s/3m30s 
+my_orders   [  72% ] 00/24 VUs    2m31.9s/3m30s  24.00 iters/s
+
+running (2m32.9s), 010/098 VUs, 16348 complete and 0 interrupted iterations
+admin       [  73% ] 0/1 VUs      2m32.9s/3m30s  0.03 iters/s
+browse      [  73% ] 001/048 VUs  2m32.9s/3m30s  90.00 iters/s
+checkout    [  73% ] 08/24 VUs    2m32.9s/3m30s  3.00 iters/s
+florist     [  73% ] 1 VUs        2m32.9s/3m30s 
+my_orders   [  73% ] 00/24 VUs    2m32.9s/3m30s  24.00 iters/s
+
+running (2m33.9s), 008/098 VUs, 16468 complete and 0 interrupted iterations
+admin       [  73% ] 0/1 VUs      2m33.9s/3m30s  0.03 iters/s
+browse      [  73% ] 000/048 VUs  2m33.9s/3m30s  90.00 iters/s
+checkout    [  73% ] 07/24 VUs    2m33.9s/3m30s  3.00 iters/s
+florist     [  73% ] 1 VUs        2m33.9s/3m30s 
+my_orders   [  73% ] 00/24 VUs    2m33.9s/3m30s  24.00 iters/s
+
+running (2m34.9s), 010/098 VUs, 16584 complete and 0 interrupted iterations
+admin       [  74% ] 0/1 VUs      2m34.9s/3m30s  0.03 iters/s
+browse      [  74% ] 001/048 VUs  2m34.9s/3m30s  90.00 iters/s
+checkout    [  74% ] 08/24 VUs    2m34.9s/3m30s  3.00 iters/s
+florist     [  74% ] 1 VUs        2m34.9s/3m30s 
+my_orders   [  74% ] 00/24 VUs    2m34.9s/3m30s  24.00 iters/s
+
+running (2m35.9s), 010/098 VUs, 16702 complete and 0 interrupted iterations
+admin       [  74% ] 0/1 VUs      2m35.9s/3m30s  0.03 iters/s
+browse      [  74% ] 000/048 VUs  2m35.9s/3m30s  90.00 iters/s
+checkout    [  74% ] 09/24 VUs    2m35.9s/3m30s  3.00 iters/s
+florist     [  74% ] 1 VUs        2m35.9s/3m30s 
+my_orders   [  74% ] 00/24 VUs    2m35.9s/3m30s  24.00 iters/s
+
+running (2m36.9s), 009/098 VUs, 16821 complete and 0 interrupted iterations
+admin       [  75% ] 0/1 VUs      2m36.9s/3m30s  0.03 iters/s
+browse      [  75% ] 001/048 VUs  2m36.9s/3m30s  90.00 iters/s
+checkout    [  75% ] 07/24 VUs    2m36.9s/3m30s  3.00 iters/s
+florist     [  75% ] 1 VUs        2m36.9s/3m30s 
+my_orders   [  75% ] 00/24 VUs    2m36.9s/3m30s  24.00 iters/s
+
+running (2m37.9s), 009/098 VUs, 16939 complete and 0 interrupted iterations
+admin       [  75% ] 0/1 VUs      2m37.9s/3m30s  0.03 iters/s
+browse      [  75% ] 001/048 VUs  2m37.9s/3m30s  90.00 iters/s
+checkout    [  75% ] 07/24 VUs    2m37.9s/3m30s  3.00 iters/s
+florist     [  75% ] 1 VUs        2m37.9s/3m30s 
+my_orders   [  75% ] 00/24 VUs    2m37.9s/3m30s  24.00 iters/s
+
+running (2m38.9s), 011/098 VUs, 17055 complete and 0 interrupted iterations
+admin       [  76% ] 0/1 VUs      2m38.9s/3m30s  0.03 iters/s
+browse      [  76% ] 000/048 VUs  2m38.9s/3m30s  90.00 iters/s
+checkout    [  76% ] 10/24 VUs    2m38.9s/3m30s  3.00 iters/s
+florist     [  76% ] 1 VUs        2m38.9s/3m30s 
+my_orders   [  76% ] 00/24 VUs    2m38.9s/3m30s  24.00 iters/s
+
+running (2m39.9s), 010/098 VUs, 17174 complete and 0 interrupted iterations
+admin       [  76% ] 0/1 VUs      2m39.9s/3m30s  0.03 iters/s
+browse      [  76% ] 001/048 VUs  2m39.9s/3m30s  90.00 iters/s
+checkout    [  76% ] 08/24 VUs    2m39.9s/3m30s  3.00 iters/s
+florist     [  76% ] 1 VUs        2m39.9s/3m30s 
+my_orders   [  76% ] 00/24 VUs    2m39.9s/3m30s  24.00 iters/s
+
+running (2m40.9s), 007/098 VUs, 17295 complete and 0 interrupted iterations
+admin       [  77% ] 0/1 VUs      2m40.9s/3m30s  0.03 iters/s
+browse      [  77% ] 000/048 VUs  2m40.9s/3m30s  90.00 iters/s
+checkout    [  77% ] 06/24 VUs    2m40.9s/3m30s  3.00 iters/s
+florist     [  77% ] 1 VUs        2m40.9s/3m30s 
+my_orders   [  77% ] 00/24 VUs    2m40.9s/3m30s  24.00 iters/s
+
+running (2m41.9s), 009/098 VUs, 17411 complete and 0 interrupted iterations
+admin       [  77% ] 0/1 VUs      2m41.9s/3m30s  0.03 iters/s
+browse      [  77% ] 001/048 VUs  2m41.9s/3m30s  90.00 iters/s
+checkout    [  77% ] 07/24 VUs    2m41.9s/3m30s  3.00 iters/s
+florist     [  77% ] 1 VUs        2m41.9s/3m30s 
+my_orders   [  77% ] 00/24 VUs    2m41.9s/3m30s  24.00 iters/s
+
+running (2m42.9s), 009/098 VUs, 17529 complete and 0 interrupted iterations
+admin       [  78% ] 0/1 VUs      2m42.9s/3m30s  0.03 iters/s
+browse      [  78% ] 001/048 VUs  2m42.9s/3m30s  90.00 iters/s
+checkout    [  78% ] 07/24 VUs    2m42.9s/3m30s  3.00 iters/s
+florist     [  78% ] 1 VUs        2m42.9s/3m30s 
+my_orders   [  78% ] 00/24 VUs    2m42.9s/3m30s  24.00 iters/s
+
+running (2m43.9s), 007/098 VUs, 17649 complete and 0 interrupted iterations
+admin       [  78% ] 0/1 VUs      2m43.9s/3m30s  0.03 iters/s
+browse      [  78% ] 000/048 VUs  2m43.9s/3m30s  90.00 iters/s
+checkout    [  78% ] 06/24 VUs    2m43.9s/3m30s  3.00 iters/s
+florist     [  78% ] 1 VUs        2m43.9s/3m30s 
+my_orders   [  78% ] 00/24 VUs    2m43.9s/3m30s  24.00 iters/s
+
+running (2m44.9s), 008/098 VUs, 17766 complete and 0 interrupted iterations
+admin       [  79% ] 0/1 VUs      2m44.9s/3m30s  0.03 iters/s
+browse      [  79% ] 001/048 VUs  2m44.9s/3m30s  90.00 iters/s
+checkout    [  79% ] 06/24 VUs    2m44.9s/3m30s  3.00 iters/s
+florist     [  79% ] 1 VUs        2m44.9s/3m30s 
+my_orders   [  79% ] 00/24 VUs    2m44.9s/3m30s  24.00 iters/s
+
+running (2m45.9s), 010/098 VUs, 17881 complete and 0 interrupted iterations
+admin       [  79% ] 0/1 VUs      2m45.9s/3m30s  0.03 iters/s
+browse      [  79% ] 001/048 VUs  2m45.9s/3m30s  90.00 iters/s
+checkout    [  79% ] 07/24 VUs    2m45.9s/3m30s  3.00 iters/s
+florist     [  79% ] 1 VUs        2m45.9s/3m30s 
+my_orders   [  79% ] 01/24 VUs    2m45.9s/3m30s  24.00 iters/s
+
+running (2m46.9s), 010/098 VUs, 18000 complete and 0 interrupted iterations
+admin       [  79% ] 0/1 VUs      2m46.9s/3m30s  0.03 iters/s
+browse      [  79% ] 001/048 VUs  2m46.9s/3m30s  90.00 iters/s
+checkout    [  79% ] 08/24 VUs    2m46.9s/3m30s  3.00 iters/s
+florist     [  79% ] 1 VUs        2m46.9s/3m30s 
+my_orders   [  79% ] 00/24 VUs    2m46.9s/3m30s  24.00 iters/s
+
+running (2m47.9s), 011/098 VUs, 18117 complete and 0 interrupted iterations
+admin       [  80% ] 0/1 VUs      2m47.9s/3m30s  0.03 iters/s
+browse      [  80% ] 001/048 VUs  2m47.9s/3m30s  90.00 iters/s
+checkout    [  80% ] 09/24 VUs    2m47.9s/3m30s  3.00 iters/s
+florist     [  80% ] 1 VUs        2m47.9s/3m30s 
+my_orders   [  80% ] 00/24 VUs    2m47.9s/3m30s  24.00 iters/s
+
+running (2m48.9s), 013/098 VUs, 18233 complete and 0 interrupted iterations
+admin       [  80% ] 0/1 VUs      2m48.9s/3m30s  0.03 iters/s
+browse      [  80% ] 001/048 VUs  2m48.9s/3m30s  90.00 iters/s
+checkout    [  80% ] 11/24 VUs    2m48.9s/3m30s  3.00 iters/s
+florist     [  80% ] 1 VUs        2m48.9s/3m30s 
+my_orders   [  80% ] 00/24 VUs    2m48.9s/3m30s  24.00 iters/s
+
+running (2m49.9s), 013/098 VUs, 18351 complete and 0 interrupted iterations
+admin       [  81% ] 0/1 VUs      2m49.9s/3m30s  0.03 iters/s
+browse      [  81% ] 001/048 VUs  2m49.9s/3m30s  90.00 iters/s
+checkout    [  81% ] 11/24 VUs    2m49.9s/3m30s  3.00 iters/s
+florist     [  81% ] 1 VUs        2m49.9s/3m30s 
+my_orders   [  81% ] 00/24 VUs    2m49.9s/3m30s  24.00 iters/s
+
+running (2m50.9s), 010/098 VUs, 18472 complete and 0 interrupted iterations
+admin       [  81% ] 0/1 VUs      2m50.9s/3m30s  0.03 iters/s
+browse      [  81% ] 000/048 VUs  2m50.9s/3m30s  90.00 iters/s
+checkout    [  81% ] 09/24 VUs    2m50.9s/3m30s  3.00 iters/s
+florist     [  81% ] 1 VUs        2m50.9s/3m30s 
+my_orders   [  81% ] 00/24 VUs    2m50.9s/3m30s  24.00 iters/s
+
+running (2m51.9s), 012/098 VUs, 18588 complete and 0 interrupted iterations
+admin       [  82% ] 0/1 VUs      2m51.9s/3m30s  0.03 iters/s
+browse      [  82% ] 001/048 VUs  2m51.9s/3m30s  90.00 iters/s
+checkout    [  82% ] 10/24 VUs    2m51.9s/3m30s  3.00 iters/s
+florist     [  82% ] 1 VUs        2m51.9s/3m30s 
+my_orders   [  82% ] 00/24 VUs    2m51.9s/3m30s  24.00 iters/s
+
+running (2m52.9s), 009/098 VUs, 18709 complete and 0 interrupted iterations
+admin       [  82% ] 0/1 VUs      2m52.9s/3m30s  0.03 iters/s
+browse      [  82% ] 000/048 VUs  2m52.9s/3m30s  90.00 iters/s
+checkout    [  82% ] 08/24 VUs    2m52.9s/3m30s  3.00 iters/s
+florist     [  82% ] 1 VUs        2m52.9s/3m30s 
+my_orders   [  82% ] 00/24 VUs    2m52.9s/3m30s  24.00 iters/s
+
+running (2m53.9s), 008/098 VUs, 18828 complete and 0 interrupted iterations
+admin       [  83% ] 0/1 VUs      2m53.9s/3m30s  0.03 iters/s
+browse      [  83% ] 000/048 VUs  2m53.9s/3m30s  90.00 iters/s
+checkout    [  83% ] 07/24 VUs    2m53.9s/3m30s  3.00 iters/s
+florist     [  83% ] 1 VUs        2m53.9s/3m30s 
+my_orders   [  83% ] 00/24 VUs    2m53.9s/3m30s  24.00 iters/s
+
+running (2m54.9s), 011/098 VUs, 18943 complete and 0 interrupted iterations
+admin       [  83% ] 0/1 VUs      2m54.9s/3m30s  0.03 iters/s
+browse      [  83% ] 001/048 VUs  2m54.9s/3m30s  90.00 iters/s
+checkout    [  83% ] 09/24 VUs    2m54.9s/3m30s  3.00 iters/s
+florist     [  83% ] 1 VUs        2m54.9s/3m30s 
+my_orders   [  83% ] 00/24 VUs    2m54.9s/3m30s  24.00 iters/s
+
+running (2m55.9s), 010/098 VUs, 19062 complete and 0 interrupted iterations
+admin       [  84% ] 0/1 VUs      2m55.9s/3m30s  0.03 iters/s
+browse      [  84% ] 001/048 VUs  2m55.9s/3m30s  90.00 iters/s
+checkout    [  84% ] 08/24 VUs    2m55.9s/3m30s  3.00 iters/s
+florist     [  84% ] 1 VUs        2m55.9s/3m30s 
+my_orders   [  84% ] 00/24 VUs    2m55.9s/3m30s  24.00 iters/s
+
+running (2m56.9s), 007/098 VUs, 19183 complete and 0 interrupted iterations
+admin       [  84% ] 0/1 VUs      2m56.9s/3m30s  0.03 iters/s
+browse      [  84% ] 001/048 VUs  2m56.9s/3m30s  90.00 iters/s
+checkout    [  84% ] 05/24 VUs    2m56.9s/3m30s  3.00 iters/s
+florist     [  84% ] 1 VUs        2m56.9s/3m30s 
+my_orders   [  84% ] 00/24 VUs    2m56.9s/3m30s  24.00 iters/s
+
+running (2m57.9s), 008/098 VUs, 19300 complete and 0 interrupted iterations
+admin       [  85% ] 0/1 VUs      2m57.9s/3m30s  0.03 iters/s
+browse      [  85% ] 001/048 VUs  2m57.9s/3m30s  90.00 iters/s
+checkout    [  85% ] 06/24 VUs    2m57.9s/3m30s  3.00 iters/s
+florist     [  85% ] 1 VUs        2m57.9s/3m30s 
+my_orders   [  85% ] 00/24 VUs    2m57.9s/3m30s  24.00 iters/s
+
+running (2m58.9s), 008/098 VUs, 19418 complete and 0 interrupted iterations
+admin       [  85% ] 0/1 VUs      2m58.9s/3m30s  0.03 iters/s
+browse      [  85% ] 001/048 VUs  2m58.9s/3m30s  90.00 iters/s
+checkout    [  85% ] 06/24 VUs    2m58.9s/3m30s  3.00 iters/s
+florist     [  85% ] 1 VUs        2m58.9s/3m30s 
+my_orders   [  85% ] 00/24 VUs    2m58.9s/3m30s  24.00 iters/s
+
+running (2m59.9s), 009/098 VUs, 19535 complete and 0 interrupted iterations
+admin       [  86% ] 0/1 VUs      2m59.9s/3m30s  0.03 iters/s
+browse      [  86% ] 001/048 VUs  2m59.9s/3m30s  90.00 iters/s
+checkout    [  86% ] 07/24 VUs    2m59.9s/3m30s  3.00 iters/s
+florist     [  86% ] 1 VUs        2m59.9s/3m30s 
+my_orders   [  86% ] 00/24 VUs    2m59.9s/3m30s  24.00 iters/s
+
+running (3m00.9s), 007/098 VUs, 19656 complete and 0 interrupted iterations
+admin       [  86% ] 0/1 VUs      3m00.9s/3m30s  0.03 iters/s
+browse      [  86% ] 001/048 VUs  3m00.9s/3m30s  90.00 iters/s
+checkout    [  86% ] 05/24 VUs    3m00.9s/3m30s  3.00 iters/s
+florist     [  86% ] 1 VUs        3m00.9s/3m30s 
+my_orders   [  86% ] 00/24 VUs    3m00.9s/3m30s  24.00 iters/s
+
+running (3m01.9s), 009/098 VUs, 19772 complete and 0 interrupted iterations
+admin       [  87% ] 0/1 VUs      3m01.9s/3m30s  0.03 iters/s
+browse      [  87% ] 000/048 VUs  3m01.9s/3m30s  90.00 iters/s
+checkout    [  87% ] 08/24 VUs    3m01.9s/3m30s  3.00 iters/s
+florist     [  87% ] 1 VUs        3m01.9s/3m30s 
+my_orders   [  87% ] 00/24 VUs    3m01.9s/3m30s  24.00 iters/s
+
+running (3m02.9s), 011/098 VUs, 19888 complete and 0 interrupted iterations
+admin       [  87% ] 0/1 VUs      3m02.9s/3m30s  0.03 iters/s
+browse      [  87% ] 001/048 VUs  3m02.9s/3m30s  90.00 iters/s
+checkout    [  87% ] 09/24 VUs    3m02.9s/3m30s  3.00 iters/s
+florist     [  87% ] 1 VUs        3m02.9s/3m30s 
+my_orders   [  87% ] 00/24 VUs    3m02.9s/3m30s  24.00 iters/s
+
+running (3m03.9s), 010/098 VUs, 20007 complete and 0 interrupted iterations
+admin       [  88% ] 0/1 VUs      3m03.9s/3m30s  0.03 iters/s
+browse      [  88% ] 000/048 VUs  3m03.9s/3m30s  90.00 iters/s
+checkout    [  88% ] 09/24 VUs    3m03.9s/3m30s  3.00 iters/s
+florist     [  88% ] 1 VUs        3m03.9s/3m30s 
+my_orders   [  88% ] 00/24 VUs    3m03.9s/3m30s  24.00 iters/s
+
+running (3m04.9s), 011/098 VUs, 20124 complete and 0 interrupted iterations
+admin       [  88% ] 0/1 VUs      3m04.9s/3m30s  0.03 iters/s
+browse      [  88% ] 001/048 VUs  3m04.9s/3m30s  90.00 iters/s
+checkout    [  88% ] 09/24 VUs    3m04.9s/3m30s  3.00 iters/s
+florist     [  88% ] 1 VUs        3m04.9s/3m30s 
+my_orders   [  88% ] 00/24 VUs    3m04.9s/3m30s  24.00 iters/s
+
+running (3m05.9s), 009/098 VUs, 20243 complete and 0 interrupted iterations
+admin       [  89% ] 0/1 VUs      3m05.9s/3m30s  0.03 iters/s
+browse      [  89% ] 000/048 VUs  3m05.9s/3m30s  90.00 iters/s
+checkout    [  89% ] 08/24 VUs    3m05.9s/3m30s  3.00 iters/s
+florist     [  89% ] 1 VUs        3m05.9s/3m30s 
+my_orders   [  89% ] 00/24 VUs    3m05.9s/3m30s  24.00 iters/s
+
+running (3m06.9s), 012/098 VUs, 20359 complete and 0 interrupted iterations
+admin       [  89% ] 0/1 VUs      3m06.9s/3m30s  0.03 iters/s
+browse      [  89% ] 001/048 VUs  3m06.9s/3m30s  90.00 iters/s
+checkout    [  89% ] 09/24 VUs    3m06.9s/3m30s  3.00 iters/s
+florist     [  89% ] 1 VUs        3m06.9s/3m30s 
+my_orders   [  89% ] 01/24 VUs    3m06.9s/3m30s  24.00 iters/s
+
+running (3m07.9s), 011/098 VUs, 20478 complete and 0 interrupted iterations
+admin       [  90% ] 0/1 VUs      3m08.0s/3m30s  0.03 iters/s
+browse      [  90% ] 005/048 VUs  3m08.0s/3m30s  90.00 iters/s
+checkout    [  89% ] 05/24 VUs    3m07.9s/3m30s  3.00 iters/s
+florist     [  89% ] 1 VUs        3m07.9s/3m30s 
+my_orders   [  89% ] 00/24 VUs    3m07.9s/3m30s  24.00 iters/s
+
+running (3m08.9s), 008/098 VUs, 20599 complete and 0 interrupted iterations
+admin       [  90% ] 0/1 VUs      3m08.9s/3m30s  0.03 iters/s
+browse      [  90% ] 001/048 VUs  3m08.9s/3m30s  90.00 iters/s
+checkout    [  90% ] 06/24 VUs    3m08.9s/3m30s  3.00 iters/s
+florist     [  90% ] 1 VUs        3m08.9s/3m30s 
+my_orders   [  90% ] 00/24 VUs    3m08.9s/3m30s  24.00 iters/s
+
+running (3m09.9s), 010/098 VUs, 20715 complete and 0 interrupted iterations
+admin       [  90% ] 0/1 VUs      3m09.9s/3m30s  0.03 iters/s
+browse      [  90% ] 001/048 VUs  3m09.9s/3m30s  90.00 iters/s
+checkout    [  90% ] 08/24 VUs    3m09.9s/3m30s  3.00 iters/s
+florist     [  90% ] 1 VUs        3m09.9s/3m30s 
+my_orders   [  90% ] 00/24 VUs    3m09.9s/3m30s  24.00 iters/s
+
+running (3m10.9s), 008/098 VUs, 20835 complete and 0 interrupted iterations
+admin       [  91% ] 0/1 VUs      3m10.9s/3m30s  0.03 iters/s
+browse      [  91% ] 001/048 VUs  3m10.9s/3m30s  90.00 iters/s
+checkout    [  91% ] 06/24 VUs    3m10.9s/3m30s  3.00 iters/s
+florist     [  91% ] 1 VUs        3m10.9s/3m30s 
+my_orders   [  91% ] 00/24 VUs    3m10.9s/3m30s  24.00 iters/s
+
+running (3m11.9s), 006/098 VUs, 20955 complete and 0 interrupted iterations
+admin       [  91% ] 0/1 VUs      3m11.9s/3m30s  0.03 iters/s
+browse      [  91% ] 001/048 VUs  3m11.9s/3m30s  90.00 iters/s
+checkout    [  91% ] 04/24 VUs    3m11.9s/3m30s  3.00 iters/s
+florist     [  91% ] 1 VUs        3m11.9s/3m30s 
+my_orders   [  91% ] 00/24 VUs    3m11.9s/3m30s  24.00 iters/s
+
+running (3m12.9s), 009/098 VUs, 21070 complete and 0 interrupted iterations
+admin       [  92% ] 0/1 VUs      3m12.9s/3m30s  0.03 iters/s
+browse      [  92% ] 001/048 VUs  3m12.9s/3m30s  90.00 iters/s
+checkout    [  92% ] 07/24 VUs    3m12.9s/3m30s  3.00 iters/s
+florist     [  92% ] 1 VUs        3m12.9s/3m30s 
+my_orders   [  92% ] 00/24 VUs    3m12.9s/3m30s  24.00 iters/s
+
+running (3m13.9s), 008/098 VUs, 21189 complete and 0 interrupted iterations
+admin       [  92% ] 0/1 VUs      3m13.9s/3m30s  0.03 iters/s
+browse      [  92% ] 001/048 VUs  3m13.9s/3m30s  90.00 iters/s
+checkout    [  92% ] 06/24 VUs    3m13.9s/3m30s  3.00 iters/s
+florist     [  92% ] 1 VUs        3m13.9s/3m30s 
+my_orders   [  92% ] 00/24 VUs    3m13.9s/3m30s  24.00 iters/s
+
+running (3m14.9s), 014/098 VUs, 21301 complete and 0 interrupted iterations
+admin       [  93% ] 0/1 VUs      3m14.9s/3m30s  0.03 iters/s
+browse      [  93% ] 004/048 VUs  3m14.9s/3m30s  90.00 iters/s
+checkout    [  93% ] 07/24 VUs    3m14.9s/3m30s  3.00 iters/s
+florist     [  93% ] 1 VUs        3m14.9s/3m30s 
+my_orders   [  93% ] 02/24 VUs    3m14.9s/3m30s  24.00 iters/s
+
+running (3m15.9s), 010/098 VUs, 21423 complete and 0 interrupted iterations
+admin       [  93% ] 0/1 VUs      3m15.9s/3m30s  0.03 iters/s
+browse      [  93% ] 001/048 VUs  3m15.9s/3m30s  90.00 iters/s
+checkout    [  93% ] 08/24 VUs    3m15.9s/3m30s  3.00 iters/s
+florist     [  93% ] 1 VUs        3m15.9s/3m30s 
+my_orders   [  93% ] 00/24 VUs    3m15.9s/3m30s  24.00 iters/s
+
+running (3m16.9s), 011/098 VUs, 21540 complete and 0 interrupted iterations
+admin       [  94% ] 0/1 VUs      3m16.9s/3m30s  0.03 iters/s
+browse      [  94% ] 001/048 VUs  3m16.9s/3m30s  90.00 iters/s
+checkout    [  94% ] 09/24 VUs    3m16.9s/3m30s  3.00 iters/s
+florist     [  94% ] 1 VUs        3m16.9s/3m30s 
+my_orders   [  94% ] 00/24 VUs    3m16.9s/3m30s  24.00 iters/s
+
+running (3m17.9s), 010/098 VUs, 21659 complete and 0 interrupted iterations
+admin       [  94% ] 0/1 VUs      3m17.9s/3m30s  0.03 iters/s
+browse      [  94% ] 001/048 VUs  3m17.9s/3m30s  90.00 iters/s
+checkout    [  94% ] 08/24 VUs    3m17.9s/3m30s  3.00 iters/s
+florist     [  94% ] 1 VUs        3m17.9s/3m30s 
+my_orders   [  94% ] 00/24 VUs    3m17.9s/3m30s  24.00 iters/s
+
+running (3m18.9s), 012/098 VUs, 21775 complete and 0 interrupted iterations
+admin       [  95% ] 0/1 VUs      3m18.9s/3m30s  0.03 iters/s
+browse      [  95% ] 002/048 VUs  3m18.9s/3m30s  90.00 iters/s
+checkout    [  95% ] 09/24 VUs    3m18.9s/3m30s  3.00 iters/s
+florist     [  95% ] 1 VUs        3m18.9s/3m30s 
+my_orders   [  95% ] 00/24 VUs    3m18.9s/3m30s  24.00 iters/s
+
+running (3m19.9s), 010/098 VUs, 21895 complete and 0 interrupted iterations
+admin       [  95% ] 0/1 VUs      3m19.9s/3m30s  0.03 iters/s
+browse      [  95% ] 001/048 VUs  3m19.9s/3m30s  90.00 iters/s
+checkout    [  95% ] 08/24 VUs    3m19.9s/3m30s  3.00 iters/s
+florist     [  95% ] 1 VUs        3m19.9s/3m30s 
+my_orders   [  95% ] 00/24 VUs    3m19.9s/3m30s  24.00 iters/s
+
+running (3m20.9s), 010/098 VUs, 22013 complete and 0 interrupted iterations
+admin       [  96% ] 0/1 VUs      3m20.9s/3m30s  0.03 iters/s
+browse      [  96% ] 001/048 VUs  3m20.9s/3m30s  90.00 iters/s
+checkout    [  96% ] 07/24 VUs    3m20.9s/3m30s  3.00 iters/s
+florist     [  96% ] 1 VUs        3m20.9s/3m30s 
+my_orders   [  96% ] 01/24 VUs    3m20.9s/3m30s  24.00 iters/s
+
+running (3m22.0s), 015/098 VUs, 22129 complete and 0 interrupted iterations
+admin       [  96% ] 0/1 VUs      3m22.0s/3m30s  0.03 iters/s
+browse      [  96% ] 003/048 VUs  3m22.0s/3m30s  90.00 iters/s
+checkout    [  96% ] 08/24 VUs    3m22.0s/3m30s  3.00 iters/s
+florist     [  96% ] 1 VUs        3m22.0s/3m30s 
+my_orders   [  96% ] 03/24 VUs    3m22.0s/3m30s  24.00 iters/s
+
+running (3m22.9s), 008/098 VUs, 22250 complete and 0 interrupted iterations
+admin       [  97% ] 0/1 VUs      3m23.0s/3m30s  0.03 iters/s
+browse      [  97% ] 001/048 VUs  3m23.0s/3m30s  90.00 iters/s
+checkout    [  97% ] 06/24 VUs    3m23.0s/3m30s  3.00 iters/s
+florist     [  97% ] 1 VUs        3m23.0s/3m30s 
+my_orders   [  97% ] 00/24 VUs    3m23.0s/3m30s  24.00 iters/s
+
+running (3m23.9s), 008/098 VUs, 22368 complete and 0 interrupted iterations
+admin       [  97% ] 0/1 VUs      3m23.9s/3m30s  0.03 iters/s
+browse      [  97% ] 001/048 VUs  3m23.9s/3m30s  90.00 iters/s
+checkout    [  97% ] 06/24 VUs    3m23.9s/3m30s  3.00 iters/s
+florist     [  97% ] 1 VUs        3m23.9s/3m30s 
+my_orders   [  97% ] 00/24 VUs    3m23.9s/3m30s  24.00 iters/s
+
+running (3m24.9s), 009/098 VUs, 22485 complete and 0 interrupted iterations
+admin       [  98% ] 0/1 VUs      3m24.9s/3m30s  0.03 iters/s
+browse      [  98% ] 001/048 VUs  3m24.9s/3m30s  90.00 iters/s
+checkout    [  98% ] 07/24 VUs    3m24.9s/3m30s  3.00 iters/s
+florist     [  98% ] 1 VUs        3m24.9s/3m30s 
+my_orders   [  98% ] 00/24 VUs    3m24.9s/3m30s  24.00 iters/s
+
+running (3m25.9s), 006/098 VUs, 22606 complete and 0 interrupted iterations
+admin       [  98% ] 0/1 VUs      3m25.9s/3m30s  0.03 iters/s
+browse      [  98% ] 001/048 VUs  3m25.9s/3m30s  90.00 iters/s
+checkout    [  98% ] 04/24 VUs    3m25.9s/3m30s  3.00 iters/s
+florist     [  98% ] 1 VUs        3m25.9s/3m30s 
+my_orders   [  98% ] 00/24 VUs    3m25.9s/3m30s  24.00 iters/s
+
+running (3m26.9s), 007/098 VUs, 22723 complete and 0 interrupted iterations
+admin       [  99% ] 0/1 VUs      3m26.9s/3m30s  0.03 iters/s
+browse      [  99% ] 001/048 VUs  3m26.9s/3m30s  90.00 iters/s
+checkout    [  99% ] 05/24 VUs    3m26.9s/3m30s  3.00 iters/s
+florist     [  99% ] 1 VUs        3m26.9s/3m30s 
+my_orders   [  99% ] 00/24 VUs    3m26.9s/3m30s  24.00 iters/s
+
+running (3m27.9s), 008/098 VUs, 22840 complete and 0 interrupted iterations
+admin       [  99% ] 0/1 VUs      3m27.9s/3m30s  0.03 iters/s
+browse      [  99% ] 000/048 VUs  3m27.9s/3m30s  90.00 iters/s
+checkout    [  99% ] 07/24 VUs    3m27.9s/3m30s  3.00 iters/s
+florist     [  99% ] 1 VUs        3m27.9s/3m30s 
+my_orders   [  99% ] 00/24 VUs    3m27.9s/3m30s  24.00 iters/s
+
+running (3m28.9s), 009/098 VUs, 22957 complete and 0 interrupted iterations
+admin       [  99% ] 0/1 VUs      3m28.9s/3m30s  0.03 iters/s
+browse      [  99% ] 001/048 VUs  3m28.9s/3m30s  90.00 iters/s
+checkout    [  99% ] 07/24 VUs    3m28.9s/3m30s  3.00 iters/s
+florist     [  99% ] 1 VUs        3m28.9s/3m30s 
+my_orders   [  99% ] 00/24 VUs    3m28.9s/3m30s  24.00 iters/s
+
+running (3m29.9s), 007/098 VUs, 23077 complete and 0 interrupted iterations
+admin       [ 100% ] 0/1 VUs      3m29.9s/3m30s  0.03 iters/s
+browse      [ 100% ] 001/048 VUs  3m29.9s/3m30s  90.00 iters/s
+checkout    [ 100% ] 05/24 VUs    3m29.9s/3m30s  3.00 iters/s
+florist     [ 100% ] 1 VUs        3m29.9s/3m30s 
+my_orders   [ 100% ] 00/24 VUs    3m29.9s/3m30s  24.00 iters/s
+
+running (3m30.9s), 003/098 VUs, 23088 complete and 0 interrupted iterations
+admin     ✓ [ 100% ] 0/1 VUs      3m30s  0.03 iters/s
+browse    ✓ [ 100% ] 000/048 VUs  3m30s  90.00 iters/s
+checkout  ↓ [ 100% ] 05/24 VUs    3m30s  3.00 iters/s
+florist   ✓ [ 100% ] 1 VUs        3m30s 
+my_orders ✓ [ 100% ] 00/24 VUs    3m30s  24.00 iters/s
+
+running (3m31.9s), 002/098 VUs, 23089 complete and 0 interrupted iterations
+admin     ✓ [ 100% ] 0/1 VUs      3m30s  0.03 iters/s
+browse    ✓ [ 100% ] 000/048 VUs  3m30s  90.00 iters/s
+checkout  ↓ [ 100% ] 05/24 VUs    3m30s  3.00 iters/s
+florist   ✓ [ 100% ] 1 VUs        3m30s 
+my_orders ✓ [ 100% ] 00/24 VUs    3m30s  24.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✗ 'rate>0.99' rate=98.45%
+
+    http_req_duration{name:catalog_item}
+    ✓ 'p(95)<100' p(95)=11.76ms
+
+    http_req_duration{name:catalog_list}
+    ✓ 'p(95)<100' p(95)=21.06ms
+
+    http_req_duration{name:order_create}
+    ✗ 'p(95)<2000' p(95)=6.18s
+
+    http_req_duration{name:order_get}
+    ✓ 'p(95)<300' p(95)=27.87ms
+
+    http_req_duration{name:orders_list}
+    ✓ 'p(95)<300' p(95)=44.91ms
+
+    http_req_duration{name:pay_confirm}
+    ✗ 'p(95)<500' p(95)=6.6s
+
+    http_req_failed
+    ✗ 'rate<0.005' rate=1.53%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 26625  125.303014/s
+    checks_succeeded...: 98.45% 26213 out of 26625
+    checks_failed......: 1.54%  412 out of 26625
+
+    ✓ catalog 200
+    ✓ advance 200/409
+    ✓ admin update 200
+    ✗ orders 200
+      ↳  99% — ✓ 4691 / ✗ 1
+    ✓ order card 200
+    ✗ slots 200
+      ↳  99% — ✓ 576 / ✗ 2
+    ✗ order accepted (201/202)
+      ↳  44% — ✓ 255 / ✗ 322
+    ✓ promo 200
+    ✗ payment confirmed (200)
+      ↳  65% — ✓ 164 / ✗ 87
+
+    CUSTOM
+    orders_paid....................: 164    0.77182/s
+
+    HTTP
+    http_req_duration..............: avg=92.63ms  min=319.08µs med=1.81ms  max=1m0s   p(90)=12.72ms p(95)=34.14ms
+      { expected_response:true }...: avg=68ms     min=319.08µs med=1.78ms  max=15.08s p(90)=11.51ms p(95)=28.73ms
+      { name:catalog_item }........: avg=45.63ms  min=319.08µs med=1.23ms  max=11.86s p(90)=5.91ms  p(95)=11.76ms
+      { name:catalog_list }........: avg=38.25ms  min=320.62µs med=1.45ms  max=9.01s  p(90)=9.12ms  p(95)=21.06ms
+      { name:order_create }........: avg=893.88ms min=2.42ms   med=22.69ms max=11.25s p(90)=3.26s   p(95)=6.18s  
+      { name:order_get }...........: avg=87.89ms  min=513.66µs med=2.06ms  max=9.01s  p(90)=10.3ms  p(95)=27.87ms
+      { name:orders_list }.........: avg=101.92ms min=762.58µs med=3.26ms  max=9.86s  p(90)=15.6ms  p(95)=44.91ms
+      { name:pay_confirm }.........: avg=855.97ms min=547.33µs med=11.03ms max=9.6s   p(90)=4.6s    p(95)=6.6s   
+    http_req_failed................: 1.53%  413 out of 26861
+    http_reqs......................: 26861  126.413681/s
+
+    EXECUTION
+    dropped_iterations.............: 24     0.112949/s
+    iteration_duration.............: avg=166.16ms min=358.33µs med=2.19ms  max=2m2s   p(90)=19.57ms p(95)=1s     
+    iterations.....................: 23091  108.671245/s
+    vus............................: 2      min=1            max=67
+    vus_max........................: 98     min=74           max=98
+
+    NETWORK
+    data_received..................: 146 MB 687 kB/s
+    data_sent......................: 8.2 MB 39 kB/s
+
+
+
+
+running (3m32.5s), 000/098 VUs, 23091 complete and 0 interrupted iterations
+admin     ✓ [ 100% ] 0/1 VUs      3m30s  0.03 iters/s
+browse    ✓ [ 100% ] 000/048 VUs  3m30s  90.00 iters/s
+checkout  ✓ [ 100% ] 00/24 VUs    3m30s  3.00 iters/s
+florist   ✓ [ 100% ] 1 VUs        3m30s 
+my_orders ✓ [ 100% ] 00/24 VUs    3m30s  24.00 iters/s
+time="2026-12-17T18:22:04Z" level=error msg="thresholds on metrics 'checks, http_req_duration{name:order_create}, http_req_duration{name:pay_confirm}, http_req_failed' have been crossed"
+
