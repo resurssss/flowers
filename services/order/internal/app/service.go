@@ -144,7 +144,7 @@ func (s *Service) apply(ctx context.Context, tx pgx.Tx, fx *effects, o *store.Or
 	if to == domain.OrderCancelled {
 		o.CancelReason = opt.cancelReason
 	}
-	if err := store.SaveOrder(ctx, tx, *o); err != nil {
+	if err := store.SaveOrder(ctx, tx, o); err != nil {
 		return err
 	}
 	if err := store.AddHistory(ctx, tx, o.ID, from, to, actor); err != nil {
@@ -187,7 +187,7 @@ func (s *Service) apply(ctx context.Context, tx pgx.Tx, fx *effects, o *store.Or
 func (s *Service) setRefund(ctx context.Context, tx pgx.Tx, fx *effects, o *store.Order, refund string) error {
 	o.RefundStatus = refund
 	o.Version++
-	if err := store.SaveOrder(ctx, tx, *o); err != nil {
+	if err := store.SaveOrder(ctx, tx, o); err != nil {
 		return err
 	}
 	if refund == domain.RefundRefunded {

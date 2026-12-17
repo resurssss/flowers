@@ -36,11 +36,18 @@ test: ## unit tests of pkg and all services (no Docker needed)
 	go test -race $(MODULES)
 
 test-integration: env ## tests against real PostgreSQL and RabbitMQ (docker compose up -d postgres rabbitmq first)
-	cd pkg && BLOOMY_TEST_PG='postgres://catalog:catalog@localhost:5433/catalog_db?sslmode=disable' \
-		BLOOMY_TEST_AMQP="amqp://bloomy:bloomy@localhost:5672/" BLOOMY_TEST_RABBIT_API="http://bloomy:bloomy@localhost:15672" go test -race -count=1 ./integration
-	BLOOMY_TEST_PG='postgres://catalog:catalog@localhost:5433/catalog_db?sslmode=disable' go test -race -count=1 ./services/account/...
-	BLOOMY_TEST_PG='postgres://payment:payment@localhost:5433/payment_db?sslmode=disable' go test -race -count=1 ./services/payment/...
-	BLOOMY_TEST_PG='postgres://order:order@localhost:5433/order_db?sslmode=disable' go test -race -count=1 ./services/order/...
+	@# own databases and RabbitMQ vhost: the running stand is not touched (INC-005)
+	@for u in account catalog order payment; do \
+		docker compose exec -T postgres psql -U postgres -tAc "SELECT 1 FROM pg_database WHERE datname = '$${u}_it'" | grep -q 1 || \
+		docker compose exec -T postgres psql -U postgres -qc "CREATE DATABASE $${u}_it OWNER $$u"; \
+	done
+	@docker compose exec -T rabbitmq rabbitmqctl -q add_vhost bloomy_it >/dev/null 2>&1 || true
+	@docker compose exec -T rabbitmq rabbitmqctl -q set_permissions -p bloomy_it bloomy '.*' '.*' '.*' >/dev/null
+	cd pkg && BLOOMY_TEST_PG='postgres://catalog:catalog@localhost:5433/catalog_it?sslmode=disable' \
+		BLOOMY_TEST_AMQP="amqp://bloomy:bloomy@localhost:5672/bloomy_it" BLOOMY_TEST_RABBIT_API="http://bloomy:bloomy@localhost:15672" go test -race -count=1 ./integration
+	BLOOMY_TEST_PG='postgres://account:account@localhost:5433/account_it?sslmode=disable' go test -race -count=1 ./services/account/...
+	BLOOMY_TEST_PG='postgres://payment:payment@localhost:5433/payment_it?sslmode=disable' go test -race -count=1 ./services/payment/...
+	BLOOMY_TEST_PG='postgres://order:order@localhost:5433/order_it?sslmode=disable' go test -race -count=1 ./services/order/...
 
 tidy: ## go mod tidy in every module
 	@for d in pkg services/*/; do [ -f $$d/go.mod ] && (cd $$d && go mod tidy); done; true
