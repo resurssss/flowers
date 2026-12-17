@@ -1,0 +1,14 @@
+# 2026-12-17T11:00:26Z
+GET /api/catalog/items/26734252-e807-4ba4-b8da-a6dfbb9c8ae0
+
+HTTP 404
+HTTP/1.1 404 Not Found
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:26 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 72
+Connection: keep-alive
+X-Request-ID: 96b713784d1ac89c9ad69d6b6b7d46fb
+
+{"error":{"code":"not_found","message":"Товар не найден"}}
+

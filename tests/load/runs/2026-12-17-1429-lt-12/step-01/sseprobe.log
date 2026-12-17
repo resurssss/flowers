@@ -1,0 +1,20 @@
+ Container bloomytest-sseprobe-run-0c2edad3b1f5 Creating 
+ Container bloomytest-sseprobe-run-0c2edad3b1f5 Created 
+11:30:05 streams open: 100 of 100
+11:30:05 paid orders ready: 10
+{
+  "advances": 104,
+  "expected_deliveries": 1040,
+  "received": 1040,
+  "missing": 0,
+  "p50_ms": 623.767,
+  "p95_ms": 627.483,
+  "p99_ms": 628.947,
+  "max_ms": 630.458,
+  "stream_drops": 0,
+  "streams": 100,
+  "advance_errors": 0,
+  "threshold_p95_ms": 2000,
+  "passed": true,
+  "duration_seconds": 210.004179971
+}

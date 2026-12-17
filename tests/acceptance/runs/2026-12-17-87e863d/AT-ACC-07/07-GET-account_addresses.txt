@@ -1,0 +1,14 @@
+# 2026-12-17T10:59:18Z
+GET /api/account/addresses
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:59:18 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 228
+Connection: keep-alive
+X-Request-ID: 8d616cf3e4335bc3c5df99747381b85c
+
+[{"id":"6c05a0f1-deef-4985-95f5-b684791542cc","label":"Работа","address_text":"Санкт-Петербург, Кронверкский пр., 49","recipient_name":"Анна","recipient_phone":"+79001110701","comment":""}]
+

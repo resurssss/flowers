@@ -1,0 +1,1 @@
+catalog-16  | {"time":"2026-12-17T18:47:26.674985136Z","level":"ERROR","msg":"request failed","service":"catalog","path":"/catalog/reservations","error":"context canceled","correlation_id":"580824dd0134ec61645c8639ee33f0da"}

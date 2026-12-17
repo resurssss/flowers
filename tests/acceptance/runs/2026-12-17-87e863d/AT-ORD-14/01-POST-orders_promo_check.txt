@@ -1,0 +1,15 @@
+# 2026-12-17T11:00:02Z
+POST /api/orders/promo/check
+{"code":"LOVE10"}
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:02 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 15
+Connection: keep-alive
+X-Request-ID: 265f302e10197892ac159d988f633bed
+
+{"percent":10}
+

@@ -1,0 +1,10 @@
+               order_id               |  status  
+--------------------------------------+----------
+ cba71e61-2e98-4e49-b8d0-ab533151c66f | released
+ 932b07ab-40ae-4e28-bc59-15db587205f7 | released
+ 26349f3d-ee83-41d4-b513-1507ef714922 | released
+ f92a425f-3196-4601-b34f-23ebde0a2e30 | released
+ f4739baf-2aa2-4049-8594-a683834c14c2 | released
+ bc7b91d8-423e-4ae6-b3d0-f10173878b52 | released
+(6 rows)
+

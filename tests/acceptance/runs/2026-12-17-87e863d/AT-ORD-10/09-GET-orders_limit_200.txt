@@ -1,0 +1,14 @@
+# 2026-12-17T11:00:55Z
+GET /api/orders?limit=200
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:55 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 814
+Connection: keep-alive
+X-Request-ID: 343b94172f28dfe0c9bbdf9cd95fa6c0
+
+[{"id":"c513daa1-03ad-45e5-8628-a385ab308cf4","status":"paid","refund_status":"none","fulfillment":"pickup","items":[{"item_id":"26734252-e807-4ba4-b8da-a6dfbb9c8ae0","type":"flower","name":"Тестовый цветок","price":15000,"qty":3},{"item_id":"0b0e0000-0000-4000-8000-000000000305","type":"ribbon","name":"Зелёная","price":0,"qty":1},{"item_id":"0b0e0000-0000-4000-8000-000000000201","type":"wrapping","name":"Крафт","price":0,"qty":1}],"items_total":45000,"discount":0,"delivery_price":0,"total":45000,"promo_code":"","address_text":"","recipient_name":"Тест Снимок","recipient_phone":"+79990000010","delivery_date":"2026-12-18","slot":"19-22","card_text":"","cancel_reason":"","version":3,"created_at":"2026-12-17T11:00:47.253195Z","updated_at":"2026-12-17T11:00:47.315699Z"}]
+

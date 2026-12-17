@@ -1,0 +1,15 @@
+# 2026-12-17T11:00:08Z
+POST /api/catalog/items
+{"type":"flower","name":"Тестовый цветок","description":"для приёмки","price":12345,"attributes":{}}
+
+HTTP 201
+HTTP/1.1 201 Created
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:08 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 279
+Connection: keep-alive
+X-Request-ID: d5b71ffd5698c0b4cb058ca6221667cd
+
+{"id":"26734252-e807-4ba4-b8da-a6dfbb9c8ae0","type":"flower","name":"Тестовый цветок","description":"для приёмки","price":12345,"stock":0,"reserved":0,"attributes":{},"photo_url":"","is_active":true,"version":1,"updated_at":"2026-12-17T11:00:08.269312Z"}
+

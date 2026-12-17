@@ -1,0 +1,7 @@
+OK   available stock never below zero: 0 items below zero []
+FAIL stock before − stock after = sold in paid orders since the start, per item: 1 mismatches [('0b0e0000-0000-4000-8000-000000000105', 100, 0, 109)]
+OK   paid orders = succeeded payments: orders 13422 / 5437152230 kop., payments 13422 / 5437152230 kop.
+OK   refunded orders = refunded payments: 0 / 0
+OK   no order left in reserving / awaiting_payment / payment_timeout: 0
+OK   outbox fully published: catalog 0, order 0, payment 0
+OK   dead letter queue bloomy.dlq is empty: 0

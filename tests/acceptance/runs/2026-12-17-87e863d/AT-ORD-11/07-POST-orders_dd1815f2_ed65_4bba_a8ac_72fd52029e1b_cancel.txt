@@ -1,0 +1,14 @@
+# 2026-12-17T10:59:14Z
+POST /api/orders/dd1815f2-ed65-4bba-a8ac-72fd52029e1b/cancel
+
+HTTP 404
+HTTP/1.1 404 Not Found
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:59:14 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 59
+Connection: keep-alive
+X-Request-ID: f55d26aec79171a57670a6125572fafb
+
+{"error":{"code":"not_found","message":"order not found"}}
+

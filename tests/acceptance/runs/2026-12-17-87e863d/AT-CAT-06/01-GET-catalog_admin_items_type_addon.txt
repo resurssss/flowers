@@ -1,0 +1,14 @@
+# 2026-12-17T10:57:39Z
+GET /api/catalog/admin/items?type=addon
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:57:39 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 1572
+Connection: keep-alive
+X-Request-ID: 303a4b2b8d57a49b3cc214d5992ecefc
+
+[{"id":"0b0e0000-0000-4000-8000-000000000402","type":"addon","name":"Ваза","description":"","price":129000,"stock":500,"reserved":0,"attributes":{"code":"vase"},"photo_url":"","is_active":true,"version":3,"updated_at":"2026-12-17T10:56:21.330183Z"},{"id":"0b0e0000-0000-4000-8000-000000000406","type":"addon","name":"Мягкая игрушка","description":"","price":99000,"stock":500,"reserved":0,"attributes":{"code":"bear"},"photo_url":"","is_active":true,"version":3,"updated_at":"2026-12-17T10:56:21.33767Z"},{"id":"0b0e0000-0000-4000-8000-000000000401","type":"addon","name":"Открытка","description":"","price":0,"stock":500,"reserved":0,"attributes":{"code":"card"},"photo_url":"","is_active":true,"version":3,"updated_at":"2026-12-17T10:56:21.344591Z"},{"id":"0b0e0000-0000-4000-8000-000000000404","type":"addon","name":"Свечи, 7 шт.","description":"","price":45000,"stock":500,"reserved":0,"attributes":{"code":"candles"},"photo_url":"","is_active":true,"version":3,"updated_at":"2026-12-17T10:56:21.351175Z"},{"id":"0b0e0000-0000-4000-8000-000000000405","type":"addon","name":"Шары, 7 шт.","description":"","price":69000,"stock":500,"reserved":0,"attributes":{"code":"balloons"},"photo_url":"","is_active":true,"version":3,"updated_at":"2026-12-17T10:56:21.357581Z"},{"id":"0b0e0000-0000-4000-8000-000000000403","type":"addon","name":"Шоколад, 100 г","description":"","price":59000,"stock":500,"reserved":0,"attributes":{"code":"choc"},"photo_url":"","is_active":true,"version":5,"updated_at":"2026-12-17T10:56:21.363783Z"}]
+

@@ -1,0 +1,15 @@
+# 2026-12-17T10:58:43Z
+POST /api/account/login
+{"email":"at-acc-04@test.bloomy","password":"Bloomy2026"}
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:43 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 600
+Connection: keep-alive
+X-Request-ID: 93d6b5d0527694f8e51c7cb6874e5e69
+
+{"token":"eyJhbGciOiJSUzI1NiIsImtpZCI6IjQzYmViYzU2MjJiOTk3MzQiLCJ0eXAiOiJKV1QifQ.eyJleHAiOjE3OTc1MDg3MjMsImlhdCI6MTc5NzUwNTEyMywiaXNzIjoiYmxvb215LWFjY291bnQiLCJyb2xlIjoiYnV5ZXIiLCJzdWIiOiJlMzhhNmE1MS05MjM0LTRhYzItYWY2Ni00ZTljMDJiMzliNjgifQ.XDSwDGAz8Q2bIun5V_mHOJHZfkI4KwTcs_wPuzkOvjcO20SfKixogaBg8a8LaUnhRRTkbvXpjgglLptsWKoTfygzxDItLD2yddHmZ8nhpMzcgvCcZbZ_0PqIlD27daM8Af0wrKULhyZtnr_oZ4caL-84uAEf3Ctywfgzgl31FzQgJQyIm8kYiAUSa0BXNLGq9z6-0566gNyzlLg-6js0Jzbfmv7KsLPENRvpuBW3qHsITa_44Z6XL_7DSESFHZK4HkY7oFbJCz8ZvRBbqYslQLF6yUGb7TodUhdj714iu2Qe-iQR5u5wJtl9mosfehd9qNC2_qS24Jpz09lBQoRqJQ","role":"buyer"}
+

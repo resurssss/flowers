@@ -1,0 +1,9 @@
+   status   | count 
+------------+-------
+ assembled  |     1
+ assembling |     3
+ cancelled  |     7
+ delivered  |     1
+ picked_up  |     1
+(5 rows)
+

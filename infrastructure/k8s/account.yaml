@@ -17,7 +17,8 @@ metadata:
   name: account
   labels: { app: account }
 spec:
-# one replica: without JWT_PRIVATE_KEY every replica would sign with its own temporary key
+# replicas share the signing key from the Secret bloomy-jwt (made by deploy.sh);
+# without it each replica would sign with its own temporary key
   replicas: 1
   selector:
     matchLabels: { app: account }
@@ -42,7 +43,7 @@ spec:
             - name: JWT_ISSUER
               valueFrom: { configMapKeyRef: { name: bloomy-config, key: JWT_ISSUER } }
             - name: JWT_PRIVATE_KEY
-              valueFrom: { secretKeyRef: { name: bloomy-secrets, key: JWT_PRIVATE_KEY } }
+              valueFrom: { secretKeyRef: { name: bloomy-jwt, key: JWT_PRIVATE_KEY, optional: true } }
             - name: SMTP_ADDR
               valueFrom: { configMapKeyRef: { name: bloomy-config, key: SMTP_ADDR } }
             - name: SMTP_FROM

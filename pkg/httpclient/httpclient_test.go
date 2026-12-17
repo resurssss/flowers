@@ -5,6 +5,7 @@ import (
 	"errors"
 	"io"
 	"log/slog"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"sync/atomic"
@@ -136,5 +137,48 @@ func TestBreakerHalfOpenAllowsOneTrialThenCloses(t *testing.T) {
 	res, err := c.Do(context.Background(), http.MethodGet, srv.URL, nil)
 	if err != nil || res.Failed || c.BreakerOpen() {
 		t.Fatalf("trial request should close the breaker: res=%+v err=%v", res, err)
+	}
+}
+
+// A service that is down (connection refused, name not resolved) cannot have
+// processed the request: Attempts stays 0, so the caller may answer "unavailable".
+func TestUnreachableIsNotSent(t *testing.T) {
+	srv := httptest.NewServer(http.NotFoundHandler())
+	url := srv.URL
+	srv.Close()
+	c := New(quiet(), fast(Options{Name: "t"}))
+	for _, u := range []string{url, "http://bloomy-no-such-host.invalid/x"} {
+		res, err := c.Do(context.Background(), http.MethodPost, u, nil)
+		if err == nil || res.Attempts != 0 {
+			t.Fatalf("%s: want an error and 0 sent attempts, got res=%+v err=%v", u, res, err)
+		}
+	}
+}
+
+// One copy that never accepts the connection costs dialTimeout, not the attempt:
+// the next address is tried.
+func TestSpreadDialSkipsDeadCopy(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {}))
+	defer srv.Close()
+	_, port, _ := net.SplitHostPort(srv.Listener.Addr().String())
+	// 10.255.255.1 is not routed: a dial there hangs like a copy whose network is not ready
+	var conns, dead int
+	for i := 0; i < 20; i++ {
+		start := time.Now()
+		conn, err := dialList(context.Background(), "tcp", []string{"10.255.255.1", "127.0.0.1"}, port)
+		if err != nil {
+			t.Fatal(err)
+		}
+		conn.Close()
+		conns++
+		if time.Since(start) >= dialTimeout {
+			dead++
+		}
+		if time.Since(start) > dialTimeout+time.Second {
+			t.Fatalf("dial took %v", time.Since(start))
+		}
+	}
+	if dead == 0 || dead == conns {
+		t.Fatalf("addresses are not shuffled: %d of %d dials went to the dead copy first", dead, conns)
 	}
 }

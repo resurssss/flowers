@@ -1,0 +1,14 @@
+# 2026-12-17T10:57:31Z
+POST /api/orders/d55cb55b-f694-4968-b214-cfefa55d5b90/advance
+
+HTTP 409
+HTTP/1.1 409 Conflict
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:57:31 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 95
+Connection: keep-alive
+X-Request-ID: e8fbadf9c6e84582fa63892307228286
+
+{"error":{"code":"advance_not_allowed","message":"the order cannot be moved from its status"}}
+

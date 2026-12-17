@@ -1,0 +1,14 @@
+# 2026-12-17T10:58:00Z
+GET /api/orders?limit=200&status=assembling
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:00 GMT
+Content-Type: application/json; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-Request-ID: 741fef58607a1a11fe013efd28bef772
+
+[{"id":"72a51e2f-7966-4544-a7fa-2ffb4e8182dc","status":"assembling","refund_status":"none","fulfillment":"pickup","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000101","type":"flower","name":"Роза Pink","price":25000,"qty":3},{"item_id":"0b0e0000-0000-4000-8000-000000000302","type":"ribbon","name":"Нежно-розовая","price":0,"qty":1},{"item_id":"0b0e0000-0000-4000-8000-000000000201","type":"wrapping","name":"Крафт","price":0,"qty":1}],"items_total":75000,"discount":0,"delivery_price":0,"total":75000,"promo_code":"","address_text":"","recipient_name":"Тест Флорист","recipient_phone":"+79990000013","delivery_date":"2026-12-18","slot":"13-16","card_text":"","cancel_reason":"","version":4,"created_at":"2026-12-17T10:57:51.324909Z","updated_at":"2026-12-17T10:57:56.659821Z"},{"id":"de07ad1b-1b09-48e0-8db1-015744ecd548","status":"assembling","refund_status":"none","fulfillment":"pickup","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000104","type":"flower","name":"Альстромерия","price":35000,"qty":3},{"item_id":"0b0e0000-0000-4000-8000-000000000301","type":"ribbon","name":"Коралловая","price":0,"qty":1},{"item_id":"0b0e0000-0000-4000-8000-000000000201","type":"wrapping","name":"Крафт","price":0,"qty":1}],"items_total":105000,"discount":0,"delivery_price":0,"total":105000,"promo_code":"","address_text":"","recipient_name":"k6","recipient_phone":"+79990000000","delivery_date":"2026-12-18","slot":"10-13","card_text":"С праздником!","cancel_reason":"","version":4,"created_at":"2026-12-17T10:55:43.997074Z","updated_at":"2026-12-17T10:55:59.635596Z"},{"id":"644c948d-d259-47df-9b96-5bf1013ad643","status":"assembling","refund_status":"none","fulfillment":"delivery","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000105","type":"flower","name":"Ранункулюс","price":29000,"qty":11},{"item_id":"0b0e0000-0000-4000-8000-000000000304","type":"ribbon","name":"Голубая","price":0,"qty":1},{"item_id":"0b0e0000-0000-4000-8000-000000000204","type":"wrapping","name":"Тканевая","price":50000,"qty":1}],"items_total":369000,"discount":0,"delivery_price":30000,"total":399000,"promo_code":"","address_text":"Санкт-Петербург, Невский пр., 28","recipient_name":"k6","recipient_phone":"+79990000000","delivery_date":"2026-12-18","slot":"10-13","card_text":"С праздником!","cancel_reason":"","version":4,"created_at":"2026-12-17T10:55:42.152294Z","updated_at":"2026-12-17T10:56:02.65527Z"}]
+

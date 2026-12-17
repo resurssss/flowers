@@ -1,0 +1,15 @@
+# 2026-12-17T10:57:39Z
+PUT /api/payment/flags
+{"decline_all":true}
+
+HTTP 403
+HTTP/1.1 403 Forbidden
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:57:39 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 61
+Connection: keep-alive
+X-Request-ID: b8f45906f4db2bc5a736d24592762789
+
+{"error":{"code":"forbidden","message":"not enough rights"}}
+

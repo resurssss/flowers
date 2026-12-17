@@ -1,0 +1,71 @@
+# Load test stand: added on top of the root docker-compose.yml by tests/load/run.sh
+# (docker compose -f docker-compose.yml -f tests/load/compose.loadtest.yaml ...).
+# Paths are relative to the repository root.
+#
+# - nginx: the same config with the per-IP limits raised (all k6 traffic comes from
+#   one container); run.sh generates it into tests/load/.generated/ from
+#   infrastructure/nginx. LT-09 checks the real limits without this file.
+# - prometheus: accepts k6 metrics (remote write) and scrapes the exporters.
+# - k6, sseprobe, postgres-exporter, redis-exporter: profile "loadtest".
+services:
+  nginx:
+    volumes:
+      - ./tests/load/.generated/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./tests/load/.generated/nginx/locations:/etc/nginx/locations:ro
+
+  prometheus:
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --web.enable-remote-write-receiver
+    volumes:
+      - ./tests/load/prometheus.loadtest.yml:/etc/prometheus/prometheus.yml:ro
+
+  k6:
+    image: grafana/k6:2.4.0
+    profiles: [loadtest]
+    user: "0"
+    cpus: ${K6_CPUS:-2}
+    working_dir: /scripts
+    volumes:
+      - ./tests/load/k6:/scripts:ro
+      - ./tests/load/runs:/results
+    environment:
+      BASE_URL: http://nginx
+      MAILPIT_URL: http://mailpit:8025
+      FLORIST_EMAIL: ${FLORIST_EMAIL}
+      FLORIST_PASSWORD: ${FLORIST_PASSWORD}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      K6_PROMETHEUS_RW_SERVER_URL: http://prometheus:9090/api/v1/write
+      K6_PROMETHEUS_RW_TREND_STATS: p(95),p(99),avg,max
+      K6_NO_USAGE_REPORT: "true"
+      # knobs of the scripts (README): DURATION for lt-05, STEP for lt-03
+      DURATION: ${DURATION:-}
+      STEP: ${STEP:-}
+
+  sseprobe:
+    build: ./tests/load/sseprobe
+    profiles: [loadtest]
+    volumes:
+      - ./tests/load/runs:/results
+    environment:
+      BASE_URL: http://nginx
+      FLORIST_EMAIL: ${FLORIST_EMAIL}
+      FLORIST_PASSWORD: ${FLORIST_PASSWORD}
+
+  postgres-exporter:
+    image: prometheuscommunity/postgres-exporter:v0.21.1
+    profiles: [loadtest]
+    environment:
+      DATA_SOURCE_URI: postgres:5432/postgres?sslmode=disable
+      DATA_SOURCE_USER: ${POSTGRES_USER}
+      DATA_SOURCE_PASS: ${POSTGRES_PASSWORD}
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  redis-exporter:
+    image: oliver006/redis_exporter:v1.99.0
+    profiles: [loadtest]
+    environment:
+      REDIS_ADDR: redis://redis:6379

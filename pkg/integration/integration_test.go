@@ -4,8 +4,9 @@
 //	docker compose up -d postgres rabbitmq
 //	make test-integration
 //
-// Point BLOOMY_TEST_PG at a development database: the tests create and drop the
-// tables it_items and schema_migrations, and fill outbox_events and inbox_events.
+// make test-integration points them at their own database (catalog_it) and
+// RabbitMQ vhost (bloomy_it): the tests create and drop tables, purge queues and
+// close connections, and must not touch the running stand.
 package integration
 
 import (
@@ -14,6 +15,7 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
+	"net/url"
 	"os"
 	"strings"
 	"sync/atomic"
@@ -319,7 +321,12 @@ func closeAllConnections(t *testing.T, api string) {
 	req, _ := http.NewRequest("GET", api+"/api/connections", nil)
 	user, pass, _ := strings.Cut(strings.TrimPrefix(strings.SplitN(api, "@", 2)[0], "http://"), ":")
 	base := "http://" + strings.SplitN(api, "@", 2)[1]
-	req, _ = http.NewRequest("GET", base+"/api/connections", nil)
+	// only the connections of the test vhost: the running services keep theirs
+	vhost := "%2F"
+	if u, err := url.Parse(os.Getenv("BLOOMY_TEST_AMQP")); err == nil && strings.Trim(u.Path, "/") != "" {
+		vhost = url.PathEscape(strings.Trim(u.Path, "/"))
+	}
+	req, _ = http.NewRequest("GET", base+"/api/vhosts/"+vhost+"/connections", nil)
 	req.SetBasicAuth(user, pass)
 	var conns []struct {
 		Name string `json:"name"`

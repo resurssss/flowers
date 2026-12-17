@@ -1,0 +1,15 @@
+# 2026-12-17T11:00:40Z
+POST /api/catalog/items/0b0e0000-0000-4000-8000-000000000108/photo-upload
+{"content_type":"image/webp","size":978}
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:40 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 504
+Connection: keep-alive
+X-Request-ID: 65cdeec8b2581d012761716462169263
+
+{"upload_url":"/media/bloomy-media/items/0b0e0000-0000-4000-8000-000000000108/88265b8e-4474-4569-b031-e014ee4c69ad/photo.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=bloomy%2F20261217%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261217T110040Z\u0026X-Amz-Expires=300\u0026X-Amz-SignedHeaders=host\u0026X-Amz-Signature=0aa58775ab8656ade0081facf633347386c44d711eb563eeca2ba5753568b2a9","key":"items/0b0e0000-0000-4000-8000-000000000108/88265b8e-4474-4569-b031-e014ee4c69ad/photo.webp"}
+

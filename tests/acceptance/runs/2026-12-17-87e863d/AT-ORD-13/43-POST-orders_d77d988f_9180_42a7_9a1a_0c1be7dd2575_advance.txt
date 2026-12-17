@@ -1,0 +1,14 @@
+# 2026-12-17T10:58:30Z
+POST /api/orders/d77d988f-9180-42a7-9a1a-0c1be7dd2575/advance
+
+HTTP 403
+HTTP/1.1 403 Forbidden
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:30 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 61
+Connection: keep-alive
+X-Request-ID: 748225b2ebba1b6ef4c3a37ed23ae516
+
+{"error":{"code":"forbidden","message":"not enough rights"}}
+

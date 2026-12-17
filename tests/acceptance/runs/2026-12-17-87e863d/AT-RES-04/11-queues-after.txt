@@ -1,0 +1,7 @@
+# 2026-12-17T11:25:42Z GET /api/queues
+amq.gen-MYtV2tDvQc-mCLZcy_T5wA messages 0 consumers 1
+amq.gen-sN__e2F4Qm-NjG8KaT0QOA messages 0 consumers 1
+bloomy.dlq messages 1 consumers 0
+catalog.events messages 0 consumers 1
+order.events messages 0 consumers 1
+payment.events messages 0 consumers 1

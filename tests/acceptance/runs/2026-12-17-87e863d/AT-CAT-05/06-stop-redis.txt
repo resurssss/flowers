@@ -1,0 +1,2 @@
+ Container bloomytest-redis-1 Stopping 
+ Container bloomytest-redis-1 Stopped 

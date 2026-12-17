@@ -1,0 +1,151 @@
+ Container bloomytest-k6-run-90118497c680 Creating 
+ Container bloomytest-k6-run-90118497c680 Created 
+time="2026-12-17T18:12:16Z" level=warning msg="experimental-prometheus-rw output has been deprecated and is planned for removal in k6 v3. We recommend using opentelemetry for all your metrics output."
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/lt-06-contention.js
+        output: Prometheus remote write (http://prometheus:9090/api/v1/write)
+
+     scenarios: (100.00%) 1 scenario, 300 max VUs, 3m30s max duration (incl. graceful stop):
+              * rush: 1 iterations for each of 300 VUs (maxDuration: 3m0s, gracefulStop: 30s)
+
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+running (0m15.9s), 000/300 VUs, 300 complete and 0 interrupted iterations
+rush ✓ [ 100% ] 300 VUs  0m00.6s/3m0s  300/300 iters, 1 per VU
+
+running (0m16.9s), 000/300 VUs, 300 complete and 0 interrupted iterations
+rush ✓ [ 100% ] 300 VUs  0m00.6s/3m0s  300/300 iters, 1 per VU
+
+running (0m17.9s), 000/300 VUs, 300 complete and 0 interrupted iterations
+rush ✓ [ 100% ] 300 VUs  0m00.6s/3m0s  300/300 iters, 1 per VU
+
+running (0m18.9s), 000/300 VUs, 300 complete and 0 interrupted iterations
+rush ✓ [ 100% ] 300 VUs  0m00.6s/3m0s  300/300 iters, 1 per VU
+
+running (0m19.9s), 000/300 VUs, 300 complete and 0 interrupted iterations
+rush ✓ [ 100% ] 300 VUs  0m00.6s/3m0s  300/300 iters, 1 per VU
+
+running (0m20.9s), 000/300 VUs, 300 complete and 0 interrupted iterations
+rush ✓ [ 100% ] 300 VUs  0m00.6s/3m0s  300/300 iters, 1 per VU
+
+running (0m21.9s), 000/300 VUs, 300 complete and 0 interrupted iterations
+rush ✓ [ 100% ] 300 VUs  0m00.6s/3m0s  300/300 iters, 1 per VU
+
+running (0m22.9s), 000/300 VUs, 300 complete and 0 interrupted iterations
+rush ✓ [ 100% ] 300 VUs  0m00.6s/3m0s  300/300 iters, 1 per VU
+
+running (0m23.9s), 000/300 VUs, 300 complete and 0 interrupted iterations
+rush ✓ [ 100% ] 300 VUs  0m00.6s/3m0s  300/300 iters, 1 per VU
+
+running (0m24.9s), 000/300 VUs, 300 complete and 0 interrupted iterations
+rush ✓ [ 100% ] 300 VUs  0m00.6s/3m0s  300/300 iters, 1 per VU
+
+running (0m25.9s), 000/300 VUs, 300 complete and 0 interrupted iterations
+rush ✓ [ 100% ] 300 VUs  0m00.6s/3m0s  300/300 iters, 1 per VU
+
+running (0m26.9s), 000/300 VUs, 300 complete and 0 interrupted iterations
+rush ✓ [ 100% ] 300 VUs  0m00.6s/3m0s  300/300 iters, 1 per VU
+time="2026-12-17T18:12:44Z" level=info msg="ranunculus after the rush: {\"stock\":0,\"reserved\":0}" source=console
+
+
+  █ THRESHOLDS 
+
+    checks{stockcheck:yes}
+    ✓ 'rate==1' rate=100.00%
+
+    orders_out_of_stock
+    ✓ 'count==200' count=200
+
+    orders_paid
+    ✓ 'count==100' count=100
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 402    14.514271/s
+    checks_succeeded...: 50.24% 202 out of 402
+    checks_failed......: 49.75% 200 out of 402
+
+    ✗ order accepted (201/202)
+      ↳  33% — ✓ 100 / ✗ 200
+    ✓ payment confirmed (200)
+    ✓ stock: ends at 0
+    ✓ stock: nothing reserved
+
+    CUSTOM
+    orders_out_of_stock............: 200    7.22103/s
+    orders_paid....................: 100    3.610515/s
+
+    HTTP
+    http_req_duration..............: avg=144.72ms min=932.66µs med=51.44ms  max=411.1ms  p(90)=345.46ms p(95)=372.77ms
+      { expected_response:true }...: avg=144.72ms min=932.66µs med=51.44ms  max=411.1ms  p(90)=345.46ms p(95)=372.77ms
+    http_req_failed................: 0.00%  0 out of 716
+    http_reqs......................: 716    25.851289/s
+
+    EXECUTION
+    iteration_duration.............: avg=382.49ms min=251.32ms med=384.17ms max=610.84ms p(90)=434.65ms p(95)=445.46ms
+    iterations.....................: 300    10.831546/s
+    vus............................: 0      min=0        max=0  
+    vus_max........................: 300    min=300      max=300
+
+    NETWORK
+    data_received..................: 534 kB 19 kB/s
+    data_sent......................: 430 kB 16 kB/s
+
+
+
+
+running (0m27.7s), 000/300 VUs, 300 complete and 0 interrupted iterations
+rush ✓ [ 100% ] 300 VUs  0m00.6s/3m0s  300/300 iters, 1 per VU

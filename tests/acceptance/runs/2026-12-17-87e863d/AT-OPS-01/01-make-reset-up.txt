@@ -1,0 +1,303 @@
+# start 2026-12-17T11:26:59Z COMPOSE_PROJECT_NAME=bloomytest: make reset && make up
+docker compose down -v
+ Container bloomytest-order-1 Stopping 
+ Container bloomytest-catalog-1 Stopping 
+ Container bloomytest-payment-1 Stopping 
+ Container bloomytest-nginx-1 Stopping 
+ Container bloomytest-grafana-1 Stopping 
+ Container bloomytest-order-1 Stopped 
+ Container bloomytest-order-1 Removing 
+ Container bloomytest-order-1 Removed 
+ Container bloomytest-grafana-1 Stopped 
+ Container bloomytest-grafana-1 Removing 
+ Container bloomytest-catalog-1 Stopped 
+ Container bloomytest-catalog-1 Removing 
+ Container bloomytest-grafana-1 Removed 
+ Container bloomytest-prometheus-1 Stopping 
+ Container bloomytest-payment-1 Stopped 
+ Container bloomytest-payment-1 Removing 
+ Container bloomytest-nginx-1 Stopped 
+ Container bloomytest-nginx-1 Removing 
+ Container bloomytest-catalog-1 Removed 
+ Container bloomytest-minio-init-1 Stopping 
+ Container bloomytest-redis-1 Stopping 
+ Container bloomytest-minio-init-1 Stopped 
+ Container bloomytest-minio-init-1 Removing 
+ Container bloomytest-payment-1 Removed 
+ Container bloomytest-rabbitmq-1 Stopping 
+ Container bloomytest-account-1 Stopping 
+ Container bloomytest-minio-init-1 Removed 
+ Container bloomytest-minio-1 Stopping 
+ Container bloomytest-nginx-1 Removed 
+ Container bloomytest-prometheus-1 Stopped 
+ Container bloomytest-prometheus-1 Removing 
+ Container bloomytest-prometheus-1 Removed 
+ Container bloomytest-account-1 Stopped 
+ Container bloomytest-account-1 Removing 
+ Container bloomytest-account-1 Removed 
+ Container bloomytest-mailpit-1 Stopping 
+ Container bloomytest-postgres-1 Stopping 
+ Container bloomytest-minio-1 Stopped 
+ Container bloomytest-minio-1 Removing 
+ Container bloomytest-minio-1 Removed 
+ Container bloomytest-rabbitmq-1 Stopped 
+ Container bloomytest-rabbitmq-1 Removing 
+ Container bloomytest-redis-1 Stopped 
+ Container bloomytest-redis-1 Removing 
+ Container bloomytest-rabbitmq-1 Removed 
+ Container bloomytest-redis-1 Removed 
+ Container bloomytest-postgres-1 Stopped 
+ Container bloomytest-postgres-1 Removing 
+ Container bloomytest-postgres-1 Removed 
+ Container bloomytest-mailpit-1 Stopped 
+ Container bloomytest-mailpit-1 Removing 
+ Container bloomytest-mailpit-1 Removed 
+ Volume bloomytest_rabbitmqdata Removing 
+ Volume bloomytest_pgdata Removing 
+ Volume bloomytest_prometheusdata Removing 
+ Volume bloomytest_miniodata Removing 
+ Volume bloomytest_grafanadata Removing 
+ Network bloomytest_default Removing 
+ Volume bloomytest_rabbitmqdata Removed 
+ Volume bloomytest_grafanadata Removed 
+ Volume bloomytest_prometheusdata Removed 
+ Volume bloomytest_miniodata Removed 
+ Volume bloomytest_pgdata Removed 
+ Network bloomytest_default Removed 
+docker compose up -d --build
+ Image bloomytest-account Building 
+ Image bloomytest-order Building 
+ Image bloomytest-payment Building 
+ Image bloomytest-catalog Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.23kB done
+#1 DONE 0.0s
+
+#2 [catalog internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.19kB done
+#2 DONE 0.0s
+
+#3 [order internal] load metadata for docker.io/library/alpine:3.21
+#3 DONE 2.3s
+
+#4 [payment internal] load metadata for docker.io/library/golang:1.26-alpine
+#4 DONE 2.5s
+
+#5 [order internal] load .dockerignore
+#5 transferring context: 92B done
+#5 DONE 0.0s
+
+#6 [account build 1/6] FROM docker.io/library/golang:1.26-alpine@sha256:d34389256c71ba781b9caf896befc399bc5327885fe91de8d3edf449a6c04b2c
+#6 resolve docker.io/library/golang:1.26-alpine@sha256:d34389256c71ba781b9caf896befc399bc5327885fe91de8d3edf449a6c04b2c done
+#6 DONE 0.0s
+
+#7 [account stage-1 1/3] FROM docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+#7 resolve docker.io/library/alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab done
+#7 DONE 0.0s
+
+#8 [catalog internal] load build context
+#8 transferring context: 8.12kB 0.0s done
+#8 DONE 0.0s
+
+#9 [catalog build 6/6] RUN --mount=type=cache,target=/go/pkg/mod     --mount=type=cache,target=/root/.cache/go-build     test -n "catalog" &&     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/catalog
+#9 CACHED
+
+#10 [catalog stage-1 3/3] COPY --from=build /out/service /usr/local/bin/service
+#10 CACHED
+
+#11 [order build 6/6] RUN --mount=type=cache,target=/go/pkg/mod     --mount=type=cache,target=/root/.cache/go-build     test -n "order" &&     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/order
+#11 CACHED
+
+#12 [order stage-1 3/3] COPY --from=build /out/service /usr/local/bin/service
+#12 CACHED
+
+#13 [payment build 6/6] RUN --mount=type=cache,target=/go/pkg/mod     --mount=type=cache,target=/root/.cache/go-build     test -n "payment" &&     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/payment
+#13 CACHED
+
+#14 [catalog build 2/6] WORKDIR /src
+#14 CACHED
+
+#15 [catalog build 5/6] COPY services ./services
+#15 CACHED
+
+#16 [account build 6/6] RUN --mount=type=cache,target=/go/pkg/mod     --mount=type=cache,target=/root/.cache/go-build     test -n "account" &&     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/service ./services/account
+#16 CACHED
+
+#17 [catalog build 3/6] COPY go.work* ./
+#17 CACHED
+
+#18 [catalog build 4/6] COPY pkg ./pkg
+#18 CACHED
+
+#19 [catalog stage-1 2/3] RUN apk add --no-cache ca-certificates tzdata 
+#19 CACHED
+
+#20 [payment stage-1 3/3] COPY --from=build /out/service /usr/local/bin/service
+#20 CACHED
+
+#21 [account stage-1 3/3] COPY --from=build /out/service /usr/local/bin/service
+#21 CACHED
+
+#22 [payment] exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:9b187806de07307467f965b8500250ebafeca17074d8a302feff82ba14f3aebe done
+#22 exporting config sha256:e05ea702c268a45ba5c17c938d8039433c060d69b91992ec39f9f1aaa5b892c1 done
+#22 exporting attestation manifest sha256:2936e16a21c2f2b2db27478a8f8e0305325622e3eb2b753f813848173dfa947f 0.0s done
+#22 exporting manifest list sha256:67d41b5753f3ef591f96d26d87b2dc78d96344f97b229f54053d1851aeb8d3a2
+#22 exporting manifest list sha256:67d41b5753f3ef591f96d26d87b2dc78d96344f97b229f54053d1851aeb8d3a2 0.0s done
+#22 naming to docker.io/library/bloomytest-payment:latest done
+#22 unpacking to docker.io/library/bloomytest-payment:latest done
+#22 DONE 0.1s
+
+#23 [catalog] exporting to image
+#23 exporting layers done
+#23 exporting manifest sha256:4c5666344a07ef21b5cfb381d5a589b445960652b80aa403a5c71e8751438c34 done
+#23 exporting config sha256:ef732018c19f4287a013f02c5f3e53f1b4089bda70edfd23104b44bd523afa68 done
+#23 exporting attestation manifest sha256:aaa54b150a2ab4cee90ac74ab6d44d8c6ba26c5928113c2bd743ca72e69767e5 0.0s done
+#23 exporting manifest list sha256:5fad9ae07c4389b51040156a959e10d5ca94718f5af01602448e3a2522ddd99d 0.0s done
+#23 naming to docker.io/library/bloomytest-catalog:latest done
+#23 unpacking to docker.io/library/bloomytest-catalog:latest done
+#23 DONE 0.1s
+
+#24 [order] exporting to image
+#24 exporting layers done
+#24 exporting manifest sha256:75564ee7368c8c99c6816bded8156626c342eb6b107fae37b9014e0feb4a635d done
+#24 exporting config sha256:6d57c49036d3a369f227f69d695ee9d8d7f161983270866aa47ce27e55bba126 done
+#24 exporting attestation manifest sha256:f1709fb83b9dafeb1711333d552cc733ca414f3070a484389760587592700202 0.0s done
+#24 exporting manifest list sha256:285874c67d94837608ad461fac02777d768262a00cf2cf90b5cfd6b5e351fa5c 0.0s done
+#24 naming to docker.io/library/bloomytest-order:latest done
+#24 unpacking to docker.io/library/bloomytest-order:latest done
+#24 DONE 0.1s
+
+#25 [account] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:299b58e9f911d88a6fb67fcab3742de0c7b4710a5e8bf1d58121da065931f3da done
+#25 exporting config sha256:0d415b082e2f252b8f6f37169d12cc0e9fa44c53d1c71f2d8ac271e983853921 done
+#25 exporting attestation manifest sha256:a48b8410ac1cc02911f721bd25c551a9ef7e0f1876e237bae4273aa970625d6d 0.0s done
+#25 exporting manifest list sha256:a78735b2387aaaa9e6d80058db5798196b5cda9e5214d33ba15390d3845b3c51 0.0s done
+#25 naming to docker.io/library/bloomytest-account:latest done
+#25 unpacking to docker.io/library/bloomytest-account:latest done
+#25 DONE 0.1s
+
+#26 [payment] resolving provenance for metadata file
+#26 DONE 0.0s
+
+#27 [catalog] resolving provenance for metadata file
+#27 DONE 0.0s
+
+#28 [order] resolving provenance for metadata file
+#28 DONE 0.0s
+
+#29 [account] resolving provenance for metadata file
+#29 DONE 0.0s
+ Image bloomytest-account Built 
+ Image bloomytest-order Built 
+ Image bloomytest-payment Built 
+ Image bloomytest-catalog Built 
+ Volume bloomytest_rabbitmqdata Creating 
+ Volume bloomytest_pgdata Creating 
+ Volume bloomytest_pgdata Creating 
+ Volume bloomytest_miniodata Creating 
+ Volume bloomytest_miniodata Creating 
+ Volume bloomytest_prometheusdata Creating 
+ Volume bloomytest_rabbitmqdata Creating 
+ Volume bloomytest_prometheusdata Creating 
+ Volume bloomytest_grafanadata Creating 
+ Network bloomytest_default Creating 
+ Network bloomytest_default Creating 
+ Volume bloomytest_grafanadata Creating 
+ Volume bloomytest_pgdata Created 
+ Volume bloomytest_pgdata Created 
+ Volume bloomytest_prometheusdata Created 
+ Volume bloomytest_prometheusdata Created 
+ Volume bloomytest_rabbitmqdata Created 
+ Volume bloomytest_rabbitmqdata Created 
+ Volume bloomytest_miniodata Created 
+ Volume bloomytest_miniodata Created 
+ Volume bloomytest_grafanadata Created 
+ Volume bloomytest_grafanadata Created 
+ Network bloomytest_default Created 
+ Network bloomytest_default Created 
+ Container bloomytest-mailpit-1 Creating 
+ Container bloomytest-minio-1 Creating 
+ Container bloomytest-prometheus-1 Creating 
+ Container bloomytest-postgres-1 Creating 
+ Container bloomytest-rabbitmq-1 Creating 
+ Container bloomytest-nginx-1 Creating 
+ Container bloomytest-redis-1 Creating 
+ Container bloomytest-minio-1 Created 
+ Container bloomytest-minio-init-1 Creating 
+ Container bloomytest-mailpit-1 Created 
+ Container bloomytest-prometheus-1 Created 
+ Container bloomytest-grafana-1 Creating 
+ Container bloomytest-nginx-1 Created 
+ Container bloomytest-rabbitmq-1 Created 
+ Container bloomytest-redis-1 Created 
+ Container bloomytest-postgres-1 Created 
+ Container bloomytest-account-1 Creating 
+ Container bloomytest-minio-init-1 Created 
+ Container bloomytest-grafana-1 Created 
+ Container bloomytest-account-1 Created 
+ Container bloomytest-catalog-1 Creating 
+ Container bloomytest-payment-1 Creating 
+ Container bloomytest-order-1 Creating 
+ Container bloomytest-order-1 Created 
+ Container bloomytest-payment-1 Created 
+ Container bloomytest-catalog-1 Created 
+ Container bloomytest-mailpit-1 Starting 
+ Container bloomytest-nginx-1 Starting 
+ Container bloomytest-minio-1 Starting 
+ Container bloomytest-postgres-1 Starting 
+ Container bloomytest-redis-1 Starting 
+ Container bloomytest-rabbitmq-1 Starting 
+ Container bloomytest-prometheus-1 Starting 
+ Container bloomytest-mailpit-1 Started 
+ Container bloomytest-nginx-1 Started 
+ Container bloomytest-minio-1 Started 
+ Container bloomytest-minio-1 Waiting 
+ Container bloomytest-postgres-1 Started 
+ Container bloomytest-postgres-1 Waiting 
+ Container bloomytest-mailpit-1 Waiting 
+ Container bloomytest-redis-1 Started 
+ Container bloomytest-rabbitmq-1 Started 
+ Container bloomytest-prometheus-1 Started 
+ Container bloomytest-grafana-1 Starting 
+ Container bloomytest-grafana-1 Started 
+ Container bloomytest-mailpit-1 Healthy 
+ Container bloomytest-postgres-1 Healthy 
+ Container bloomytest-account-1 Starting 
+ Container bloomytest-account-1 Started 
+ Container bloomytest-rabbitmq-1 Waiting 
+ Container bloomytest-account-1 Waiting 
+ Container bloomytest-postgres-1 Waiting 
+ Container bloomytest-rabbitmq-1 Waiting 
+ Container bloomytest-account-1 Waiting 
+ Container bloomytest-postgres-1 Waiting 
+ Container bloomytest-postgres-1 Healthy 
+ Container bloomytest-rabbitmq-1 Healthy 
+ Container bloomytest-postgres-1 Healthy 
+ Container bloomytest-rabbitmq-1 Healthy 
+ Container bloomytest-minio-1 Healthy 
+ Container bloomytest-minio-init-1 Starting 
+ Container bloomytest-minio-init-1 Started 
+ Container bloomytest-minio-1 Waiting 
+ Container bloomytest-minio-init-1 Waiting 
+ Container bloomytest-account-1 Waiting 
+ Container bloomytest-postgres-1 Waiting 
+ Container bloomytest-rabbitmq-1 Waiting 
+ Container bloomytest-redis-1 Waiting 
+ Container bloomytest-minio-init-1 Exited 
+ Container bloomytest-minio-1 Healthy 
+ Container bloomytest-account-1 Healthy 
+ Container bloomytest-redis-1 Healthy 
+ Container bloomytest-postgres-1 Healthy 
+ Container bloomytest-rabbitmq-1 Healthy 
+ Container bloomytest-catalog-1 Starting 
+ Container bloomytest-account-1 Healthy 
+ Container bloomytest-order-1 Starting 
+ Container bloomytest-account-1 Healthy 
+ Container bloomytest-payment-1 Starting 
+ Container bloomytest-catalog-1 Started 
+ Container bloomytest-order-1 Started 
+ Container bloomytest-payment-1 Started 
+# exit 0 at 2026-12-17T11:27:16Z

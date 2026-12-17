@@ -1,0 +1,14 @@
+# 2026-12-17T10:58:49Z
+GET /api/catalog/admin/items
+
+HTTP 401
+HTTP/1.1 401 Unauthorized
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:49 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 74
+Connection: keep-alive
+X-Request-ID: a0330a23c48c89369295973880414ea5
+
+{"error":{"code":"unauthorized","message":"token is missing or expired"}}
+

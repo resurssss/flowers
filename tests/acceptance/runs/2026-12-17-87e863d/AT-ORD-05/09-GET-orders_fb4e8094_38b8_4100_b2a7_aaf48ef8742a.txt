@@ -1,0 +1,14 @@
+# 2026-12-17T11:15:55Z
+GET /api/orders/fb4e8094-38b8-4100-b2a7-aaf48ef8742a
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:15:55 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 1102
+Connection: keep-alive
+X-Request-ID: 37b67a10f70caaa82283b840e41258c1
+
+{"id":"fb4e8094-38b8-4100-b2a7-aaf48ef8742a","status":"cancelled","refund_status":"none","fulfillment":"pickup","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000106","type":"flower","name":"Пион","price":59100,"qty":3},{"item_id":"0b0e0000-0000-4000-8000-000000000301","type":"ribbon","name":"Коралловая","price":0,"qty":1},{"item_id":"0b0e0000-0000-4000-8000-000000000201","type":"wrapping","name":"Крафт","price":0,"qty":1}],"items_total":177300,"discount":0,"delivery_price":0,"total":177300,"promo_code":"","address_text":"","recipient_name":"Тест Отказ","recipient_phone":"+79990000005","delivery_date":"2026-12-18","slot":"16-19","card_text":"","cancel_reason":"payment_failed","version":3,"created_at":"2026-12-17T11:15:46.781188Z","updated_at":"2026-12-17T11:15:46.788855Z","history":[{"from":"","to":"reserving","actor":"buyer","at":"2026-12-17T11:15:46.781188Z"},{"from":"reserving","to":"awaiting_payment","actor":"system","at":"2026-12-17T11:15:46.785977Z"},{"from":"awaiting_payment","to":"cancelled","actor":"system","at":"2026-12-17T11:15:46.788855Z"}]}
+

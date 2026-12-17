@@ -147,8 +147,12 @@ func (s *Server) handleReady(w http.ResponseWriter, r *http.Request) {
 // PublicHandler is Public wrapped with the middleware; Run uses it, tests can too.
 func (s *Server) PublicHandler() http.Handler { return s.wrap("public", s.Public, true) }
 
-// InternalHandler is Internal wrapped with the middleware.
-func (s *Server) InternalHandler() http.Handler { return s.wrap("internal", s.Internal, false) }
+// InternalHandler is Internal wrapped with the middleware. Calls between the
+// services are logged (with the correlation id); probes and scrapes are not.
+func (s *Server) InternalHandler() http.Handler { return s.wrap("internal", s.Internal, true) }
+
+// probeRoutes are polled by Kubernetes, Docker and Prometheus every few seconds.
+var probeRoutes = map[string]bool{"GET /health": true, "GET /ready": true, "GET /metrics": true}
 
 // Run starts both ports and blocks until ctx is cancelled or SIGINT/SIGTERM
 // arrives, then shuts down gracefully.
@@ -219,7 +223,7 @@ func (s *Server) wrap(port string, mux *http.ServeMux, withLog bool) http.Handle
 		elapsed := time.Since(start)
 		s.requests.WithLabelValues(port, r.Method, route, strconv.Itoa(rec.status)).Inc()
 		s.duration.WithLabelValues(port, r.Method, route).Observe(elapsed.Seconds())
-		if withLog || rec.status >= 500 {
+		if withLog && !probeRoutes[route] || rec.status >= 500 {
 			s.log.InfoContext(r.Context(), "http request",
 				"port", port, "method", r.Method, "path", r.URL.Path, "route", route,
 				"status", rec.status, "duration_ms", elapsed.Milliseconds())

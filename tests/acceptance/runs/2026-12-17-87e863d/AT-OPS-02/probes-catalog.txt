@@ -1,0 +1,39 @@
+## catalog /health
+  HTTP/1.1 200 OK
+  Content-Type: application/json; charset=utf-8
+  X-Request-Id: a2646efd-0ee3-42bc-a2f2-447c15071e2e
+  Date: Thu, 17 Dec 2026 10:59:34 GMT
+  Content-Length: 16
+  Connection: close
+  
+{"status":"ok"}
+
+exit=0
+## catalog /ready
+  HTTP/1.1 200 OK
+  Content-Type: application/json; charset=utf-8
+  X-Request-Id: 60f8d8f8-df08-4acd-a9ef-bae81086c45e
+  Date: Thu, 17 Dec 2026 10:59:34 GMT
+  Content-Length: 19
+  Connection: close
+  
+{"status":"ready"}
+
+exit=0
+## catalog /metrics | head
+# HELP bloomy_http_request_duration_seconds HTTP request duration.
+# TYPE bloomy_http_request_duration_seconds histogram
+bloomy_http_request_duration_seconds_bucket{method="DELETE",port="public",route="DELETE /catalog/items/{id}",service="catalog",le="0.005"} 1
+bloomy_http_request_duration_seconds_bucket{method="DELETE",port="public",route="DELETE /catalog/items/{id}",service="catalog",le="0.01"} 1
+bloomy_http_request_duration_seconds_bucket{method="DELETE",port="public",route="DELETE /catalog/items/{id}",service="catalog",le="0.025"} 1
+bloomy_http_request_duration_seconds_bucket{method="DELETE",port="public",route="DELETE /catalog/items/{id}",service="catalog",le="0.05"} 1
+bloomy_http_request_duration_seconds_bucket{method="DELETE",port="public",route="DELETE /catalog/items/{id}",service="catalog",le="0.1"} 1
+bloomy_http_request_duration_seconds_bucket{method="DELETE",port="public",route="DELETE /catalog/items/{id}",service="catalog",le="0.25"} 1
+bloomy_http_request_duration_seconds_bucket{method="DELETE",port="public",route="DELETE /catalog/items/{id}",service="catalog",le="0.5"} 1
+bloomy_http_request_duration_seconds_bucket{method="DELETE",port="public",route="DELETE /catalog/items/{id}",service="catalog",le="1"} 1
+## catalog /metrics | grep bloomy_http_requests_total | head -5
+# HELP bloomy_http_requests_total HTTP requests by route and status code.
+# TYPE bloomy_http_requests_total counter
+bloomy_http_requests_total{code="200",method="GET",port="internal",route="GET /health",service="catalog"} 37
+bloomy_http_requests_total{code="200",method="GET",port="internal",route="GET /metrics",service="catalog"} 69
+bloomy_http_requests_total{code="200",method="GET",port="internal",route="GET /ready",service="catalog"} 1

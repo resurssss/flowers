@@ -1,0 +1,2 @@
+GET /api/catalog/items -> 200 0.032071s
+25 items

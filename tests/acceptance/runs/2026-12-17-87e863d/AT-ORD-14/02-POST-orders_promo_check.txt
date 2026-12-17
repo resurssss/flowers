@@ -1,0 +1,15 @@
+# 2026-12-17T11:00:02Z
+POST /api/orders/promo/check
+{"code":"NOPE"}
+
+HTTP 400
+HTTP/1.1 400 Bad Request
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:02 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 93
+Connection: keep-alive
+X-Request-ID: 7209dfdd9092413823d28c205d40bfdf
+
+{"error":{"code":"promo_invalid","message":"there is no such promo code or it has expired"}}
+

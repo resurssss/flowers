@@ -1,0 +1,15 @@
+# 2026-12-17T11:15:46Z
+POST /api/orders
+@/private/tmp/claude-501/s/500036760033/scratchpad/ord05.json
+
+HTTP 
+HTTP/1.1 402 Payment Required
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:15:46 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 123
+Connection: keep-alive
+X-Request-ID: f99fa29e7696aebf01ff7d5bd5f6119c
+
+{"error":{"code":"payment_failed","message":"the payment was declined"},"order_id":"fb4e8094-38b8-4100-b2a7-aaf48ef8742a"}
+

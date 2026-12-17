@@ -1,0 +1,6 @@
+/api/account/docs/assets/swagger-ui-bundle.js 200 1806268B
+/api/account/docs/assets/swagger-ui.css 200 205828B
+/api/catalog/docs/assets/swagger-ui-bundle.js 200 1806268B
+/api/catalog/docs/assets/swagger-ui.css 200 205828B
+/api/orders/docs/assets/swagger-ui-bundle.js 200 1806268B
+/api/orders/docs/assets/swagger-ui.css 200 205828B

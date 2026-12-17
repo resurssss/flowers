@@ -1,0 +1,4 @@
+/api/account/docs/swagger.json HTTP 200: version=2.0 basePath=/api host=None paths=11 title=Bloomy Account API
+/api/catalog/docs/swagger.json HTTP 200: version=2.0 basePath=/api host=None paths=10 title=Bloomy Catalog API
+/api/orders/docs/swagger.json HTTP 200: version=2.0 basePath=/api host=None paths=9 title=Bloomy Order API
+/api/payment/docs/swagger.json HTTP 404: version=None basePath=None host=None paths=0 title=None

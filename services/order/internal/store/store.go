@@ -144,15 +144,16 @@ func InsertOrder(ctx context.Context, tx pgx.Tx, o Order) error {
 	return err
 }
 
-// SaveOrder writes the fields that change during the life of an order.
-func SaveOrder(ctx context.Context, tx pgx.Tx, o Order) error {
-	_, err := tx.Exec(ctx, `
+// SaveOrder writes the fields that change during the life of an order and
+// sets o.UpdatedAt to the stored time, so the answer shows it.
+func SaveOrder(ctx context.Context, tx pgx.Tx, o *Order) error {
+	return tx.QueryRow(ctx, `
 		UPDATE orders SET status = $2, refund_status = $3, items_total = $4, discount = $5, delivery_price = $6,
 			total = $7, promo_code = $8, cancel_reason = $9, version = $10, updated_at = now()
-		WHERE id = $1::uuid`,
+		WHERE id = $1::uuid
+		RETURNING updated_at`,
 		o.ID, o.Status, o.RefundStatus, o.ItemsTotal, o.Discount, o.DeliveryPrice, o.Total, o.PromoCode,
-		o.CancelReason, o.Version)
-	return err
+		o.CancelReason, o.Version).Scan(&o.UpdatedAt)
 }
 
 // ReplaceItems writes the snapshot of the composition.

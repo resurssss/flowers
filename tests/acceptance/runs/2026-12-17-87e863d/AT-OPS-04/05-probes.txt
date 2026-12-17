@@ -1,0 +1,4 @@
+account {'livenessProbe': '/health', 'readinessProbe': '/ready', 'startupProbe': '/health'}
+catalog {'livenessProbe': '/health', 'readinessProbe': '/ready', 'startupProbe': '/health'}
+order {'livenessProbe': '/health', 'readinessProbe': '/ready', 'startupProbe': '/health'}
+payment {'livenessProbe': '/health', 'readinessProbe': '/ready', 'startupProbe': '/health'}

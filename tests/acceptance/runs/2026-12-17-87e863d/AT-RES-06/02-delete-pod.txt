@@ -1,0 +1,10 @@
+# 17:41:57 pods before
+NAME                     READY   STATUS    RESTARTS   AGE   IP            NODE     NOMINATED NODE   READINESS GATES
+order-6c546cc597-sn7xb   1/1     Running   0          45s   10.244.0.21   bloomy   <none>           <none>
+order-6c546cc597-xxfrr   1/1     Running   0          39s   10.244.0.25   bloomy   <none>           <none>
+# 17:41:58 delete pod/order-6c546cc597-sn7xb
+pod "order-6c546cc597-sn7xb" deleted from bloomy namespace
+# 17:42:00 pods after
+NAME                     READY   STATUS    RESTARTS   AGE
+order-6c546cc597-gng5m   0/1     Running   0          2s
+order-6c546cc597-xxfrr   1/1     Running   0          42s

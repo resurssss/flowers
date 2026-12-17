@@ -1,0 +1,15 @@
+# 2026-12-17T10:57:51Z
+POST /api/orders
+{"flowers":[{"item_id":"0b0e0000-0000-4000-8000-000000000101","qty":3}],"wrapping":{"item_id":"0b0e0000-0000-4000-8000-000000000201","size":"S"},"ribbon":{"item_id":"0b0e0000-0000-4000-8000-000000000302"},"addons":[],"card_text":"","fulfillment":"delivery","address_text":"Санкт-Петербург, Кронверкский пр., 49","recipient_name":"Тест Флорист","recipient_phone":"+79990000013","delivery_date":"2026-12-18","slot":"13-16"}
+
+HTTP 202
+HTTP/1.1 202 Accepted
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:57:51 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 893
+Connection: keep-alive
+X-Request-ID: 9bd81af8c2f164f56bd0d71a083992d3
+
+{"id":"5c7f2713-5d58-4951-91a6-a9bf05bae14f","status":"awaiting_payment","refund_status":"none","fulfillment":"delivery","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000101","type":"flower","name":"Роза Pink","price":25000,"qty":3},{"item_id":"0b0e0000-0000-4000-8000-000000000302","type":"ribbon","name":"Нежно-розовая","price":0,"qty":1},{"item_id":"0b0e0000-0000-4000-8000-000000000201","type":"wrapping","name":"Крафт","price":0,"qty":1}],"items_total":75000,"discount":0,"delivery_price":30000,"total":105000,"promo_code":"","address_text":"Санкт-Петербург, Кронверкский пр., 49","recipient_name":"Тест Флорист","recipient_phone":"+79990000013","delivery_date":"2026-12-18","slot":"13-16","card_text":"","cancel_reason":"","version":2,"created_at":"2026-12-17T10:57:51.260299Z","updated_at":"2026-12-17T10:57:51.266325Z"}
+

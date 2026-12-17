@@ -1,0 +1,39 @@
+## payment /health
+  HTTP/1.1 200 OK
+  Content-Type: application/json; charset=utf-8
+  X-Request-Id: f3adc729-8b81-4778-a27c-a3fc4f7c0ccf
+  Date: Thu, 17 Dec 2026 10:59:35 GMT
+  Content-Length: 16
+  Connection: close
+  
+{"status":"ok"}
+
+exit=0
+## payment /ready
+  HTTP/1.1 200 OK
+  Content-Type: application/json; charset=utf-8
+  X-Request-Id: 901f72da-7f68-4a61-8c04-8e4e8ce004b6
+  Date: Thu, 17 Dec 2026 10:59:35 GMT
+  Content-Length: 19
+  Connection: close
+  
+{"status":"ready"}
+
+exit=0
+## payment /metrics | head
+# HELP bloomy_http_request_duration_seconds HTTP request duration.
+# TYPE bloomy_http_request_duration_seconds histogram
+bloomy_http_request_duration_seconds_bucket{method="GET",port="internal",route="GET /health",service="payment",le="0.005"} 38
+bloomy_http_request_duration_seconds_bucket{method="GET",port="internal",route="GET /health",service="payment",le="0.01"} 38
+bloomy_http_request_duration_seconds_bucket{method="GET",port="internal",route="GET /health",service="payment",le="0.025"} 38
+bloomy_http_request_duration_seconds_bucket{method="GET",port="internal",route="GET /health",service="payment",le="0.05"} 38
+bloomy_http_request_duration_seconds_bucket{method="GET",port="internal",route="GET /health",service="payment",le="0.1"} 38
+bloomy_http_request_duration_seconds_bucket{method="GET",port="internal",route="GET /health",service="payment",le="0.25"} 38
+bloomy_http_request_duration_seconds_bucket{method="GET",port="internal",route="GET /health",service="payment",le="0.5"} 38
+bloomy_http_request_duration_seconds_bucket{method="GET",port="internal",route="GET /health",service="payment",le="1"} 38
+## payment /metrics | grep bloomy_http_requests_total | head -5
+# HELP bloomy_http_requests_total HTTP requests by route and status code.
+# TYPE bloomy_http_requests_total counter
+bloomy_http_requests_total{code="200",method="GET",port="internal",route="GET /health",service="payment"} 38
+bloomy_http_requests_total{code="200",method="GET",port="internal",route="GET /metrics",service="payment"} 67
+bloomy_http_requests_total{code="200",method="GET",port="internal",route="GET /ready",service="payment"} 1

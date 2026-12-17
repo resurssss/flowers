@@ -1,0 +1,5 @@
+ Container bloomytest-sseprobe-run-095862d6554b Creating 
+ Container bloomytest-sseprobe-run-095862d6554b Created 
+18:18:42 streams open: 100 of 100
+18:18:48 buyer 0 order: POST /api/orders: HTTP 503 {"error":{"code":"catalog_unavailable","message":"the catalog is not available, try again later"},"order_id":"550d7520-e21f-47fa-8712-77b0407105c5"}
+

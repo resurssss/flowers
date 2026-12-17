@@ -1,0 +1,14 @@
+# 2026-12-17T11:06:30Z
+POST /api/orders/96243557-da0a-4d66-82b3-55f8e4872dbc/pay/confirm
+
+HTTP 409
+HTTP/1.1 409 Conflict
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:06:30 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 86
+Connection: keep-alive
+X-Request-ID: c526114a08d7a78b494f4440b7a4c7af
+
+{"error":{"code":"pay_not_allowed","message":"the order is not waiting for payment"}}
+

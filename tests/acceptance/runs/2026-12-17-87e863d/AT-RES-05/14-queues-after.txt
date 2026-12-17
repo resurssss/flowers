@@ -1,0 +1,7 @@
+# 2026-12-17T11:23:53Z GET /api/queues (30 s after publish)
+amq.gen-2d1yuC3XQUSJxLTAqW2olg messages 0 ready 0 unacked 0 consumers 1
+amq.gen-ljpqVfScTVS2AhoiqLa3ag messages 0 ready 0 unacked 0 consumers 1
+bloomy.dlq messages 1 ready 1 unacked 0 consumers 0
+catalog.events messages 0 ready 0 unacked 0 consumers 1
+order.events messages 0 ready 0 unacked 0 consumers 1
+payment.events messages 0 ready 0 unacked 0 consumers 1

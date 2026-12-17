@@ -1,0 +1,15 @@
+# 2026-12-17T11:18:01Z
+POST /api/orders
+@/private/tmp/claude-501/s/500036760033/scratchpad/res01.json
+
+HTTP 503
+HTTP/1.1 503 Service Unavailable
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:18:01 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 149
+Connection: keep-alive
+X-Request-ID: d9df6a940fc1bdf497ebce940222acf9
+
+{"error":{"code":"catalog_unavailable","message":"the catalog is not available, try again later"},"order_id":"2538fe0c-8de8-4d31-961b-848780f95cca"}
+

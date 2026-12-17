@@ -1,0 +1,11 @@
+2026-12-17T10:58:42Z
+ status | items_total | discount | delivery_price | total  
+--------+-------------+----------+----------------+--------
+ paid   |      270000 |    27000 |          30000 | 273000
+(1 row)
+
+  status   | amount 
+-----------+--------
+ succeeded | 273000
+(1 row)
+

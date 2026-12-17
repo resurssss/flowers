@@ -1,0 +1,6 @@
+header: {"alg": "RS256", "kid": "43bebc5622b99734", "typ": "JWT"}
+payload: {"exp": 1797508723, "iat": 1797505123, "iss": "bloomy-account", "role": "buyer", "sub": "e38a6a51-9234-4ac2-af66-4e9c02b39b68"}
+login request unix time: 1797505123
+exp - login time = 3600
+exp - iat = 3600
+JWT_ISSUER=bloomy-account

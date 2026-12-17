@@ -1,0 +1,7 @@
+test: lt-12 replicas, steps: 30, load: model × 3 for 30s + 3m, tuned: 1
+commit: 87e863d
+started: 2026-12-17T17:28:05Z
+host: Darwin 25.6.0 arm64
+docker: 10 CPUs, 8319504384 bytes
+postgres max_connections: 100
+postgres max_connections (tuned): 600

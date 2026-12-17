@@ -1,0 +1,10 @@
+# 2026-12-17T11:19:08Z
+                  id                  |   status   |    cancel_reason    |          created_at           
+--------------------------------------+------------+---------------------+-------------------------------
+ bad9c919-17a3-4a9d-aaa3-50090a26528e | assembling |                     | 2026-12-17 11:17:49.135467+00
+ ecab7b76-f713-4a07-a165-ed8e50bda951 | cancelled  | catalog_unavailable | 2026-12-17 11:18:00.402407+00
+ 1e4d109f-9f83-4e3b-b512-0d63956e8c98 | cancelled  | catalog_unavailable | 2026-12-17 11:18:01.142039+00
+ 2538fe0c-8de8-4d31-961b-848780f95cca | cancelled  | catalog_unavailable | 2026-12-17 11:18:01.887209+00
+ dc1884d8-53e5-4cd9-be3a-2aab9cd90efb | cancelled  | payment_failed      | 2026-12-17 11:19:00.516671+00
+(5 rows)
+

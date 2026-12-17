@@ -1,0 +1,5 @@
+# 2026-12-17T11:24:48Z ready endpoints
+order: {"status":"ready"}
+catalog: {"status":"ready"}
+payment: {"status":"ready"}
+account: {"status":"ready"}

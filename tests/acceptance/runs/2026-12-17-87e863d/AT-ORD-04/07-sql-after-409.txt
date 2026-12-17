@@ -1,0 +1,30 @@
+2026-12-17T10:59:23Z
+ order_id | count 
+----------+-------
+(0 rows)
+
+ count 
+-------
+     0
+(1 row)
+
+ count 
+-------
+     0
+(1 row)
+
+                  id                  |  status   | cancel_reason | total 
+--------------------------------------+-----------+---------------+-------
+ 75e8f410-6489-4247-b989-46e575640894 | cancelled | out_of_stock  |     0
+ 325207ce-bf43-4b9c-860c-75bd9b033324 | cancelled | out_of_stock  |     0
+(2 rows)
+
+ order_id | status 
+----------+--------
+(0 rows)
+
+  name   | stock 
+---------+-------
+ Эустома |    50
+(1 row)
+

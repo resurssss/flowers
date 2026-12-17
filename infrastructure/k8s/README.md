@@ -47,8 +47,10 @@ kubectl -n bloomy port-forward svc/rabbitmq 15672:15672   # bloomy / bloomy
   go through the outbox while the broker is down. A startup probe gives a service
   3 minutes to wait for its database and for Account (JWKS).
 - **Replicas.** Catalog and Order run two copies (every copy keeps its own SSE
-  clients and its own events queue). Account runs one: without `JWT_PRIVATE_KEY`
-  every copy would make its own temporary signing key. Payment runs one: its
+  clients and its own events queue). Account runs one but can be scaled: all
+  copies sign with the key from the Secret `bloomy-jwt`, which `deploy.sh` makes
+  once. PostgreSQL allows 600 connections, enough for 30 copies of each
+  service (tested: about 200 in use under load). Payment runs one: its
   settler is a single worker; two would be safe (rows are claimed with leases) but
   there is nothing to gain in dev.
 - **Images.** `bloomy-<service>:dev` are built inside the Minikube Docker, no

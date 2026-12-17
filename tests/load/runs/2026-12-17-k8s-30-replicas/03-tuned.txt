@@ -1,0 +1,25 @@
+# 17:44:39 postgres max_connections=600, account/payment 10, catalog/order 30
+
+deployment.apps/account scaled
+deployment.apps/payment scaled
+statefulset.apps/postgres patched
+Waiting for statefulset spec update to be observed...
+Waiting for partitioned roll out to finish: 0 out of 1 new pods have been updated...
+Waiting for 1 pods to be ready...
+Waiting for 1 pods to be ready...
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+600
+deployment "account" successfully rolled out
+deployment "catalog" successfully rolled out
+deployment "order" successfully rolled out
+deployment "payment" successfully rolled out
+# 17:44:42
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+account   10/10   10           10          7d9h
+catalog   30/30   30           30          7d9h
+order     30/30   30           30          7d9h
+payment   10/10   10           10          7d9h
+   1 Completed
+  88 Running
+35

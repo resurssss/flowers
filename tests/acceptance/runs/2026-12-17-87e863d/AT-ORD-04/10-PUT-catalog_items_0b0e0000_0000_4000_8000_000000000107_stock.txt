@@ -1,0 +1,15 @@
+# 2026-12-17T10:59:27Z
+PUT /api/catalog/items/0b0e0000-0000-4000-8000-000000000107/stock
+{"stock":500}
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:59:27 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 289
+Connection: keep-alive
+X-Request-ID: f9f42e8b470318b7d70c6b3c9de63fcb
+
+{"id":"0b0e0000-0000-4000-8000-000000000107","type":"flower","name":"Эустома","description":"","price":32000,"stock":500,"reserved":0,"attributes":{"code":"eust","tags":["Пастельные"]},"photo_url":"","is_active":true,"version":5,"updated_at":"2026-12-17T10:59:27.56532Z"}
+

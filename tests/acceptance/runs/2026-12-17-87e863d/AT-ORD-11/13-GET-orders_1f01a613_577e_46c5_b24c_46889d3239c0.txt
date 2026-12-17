@@ -1,0 +1,14 @@
+# 2026-12-17T10:59:14Z
+GET /api/orders/1f01a613-577e-46c5-b24c-46889d3239c0
+
+HTTP 404
+HTTP/1.1 404 Not Found
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:59:14 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 59
+Connection: keep-alive
+X-Request-ID: 1a27dc28474073fbffeb7f69f3d23736
+
+{"error":{"code":"not_found","message":"order not found"}}
+

@@ -1,0 +1,14 @@
+# 2026-12-17T10:57:39Z
+GET /api/catalog/admin/items
+
+HTTP 403
+HTTP/1.1 403 Forbidden
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:57:39 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 61
+Connection: keep-alive
+X-Request-ID: c5e1fd1fe91c2c0b1ec3bc10b83ac89c
+
+{"error":{"code":"forbidden","message":"not enough rights"}}
+

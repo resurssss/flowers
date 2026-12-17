@@ -1,0 +1,13 @@
+# 2026-12-17T10:58:17Z
+GET /api/unknown
+
+HTTP 404
+HTTP/1.1 404 Not Found
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:17 GMT
+Content-Type: application/json
+Content-Length: 56
+Connection: keep-alive
+X-Request-ID: ec0cd912fa80aef388ec62953a69be01
+
+{"error":{"code":"not_found","message":"unknown route"}}

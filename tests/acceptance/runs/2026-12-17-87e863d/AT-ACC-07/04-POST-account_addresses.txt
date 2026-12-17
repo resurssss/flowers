@@ -1,0 +1,15 @@
+# 2026-12-17T10:59:18Z
+POST /api/account/addresses
+{"label":"Дом","address_text":"Санкт-Петербург, Кронверкский пр., 49","recipient_name":"Анна","recipient_phone":"+79001110701","comment":""}
+
+HTTP 201
+HTTP/1.1 201 Created
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:59:18 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 220
+Connection: keep-alive
+X-Request-ID: 8be1f780cb0a1fd3fd36237f44818338
+
+{"id":"6c05a0f1-deef-4985-95f5-b684791542cc","label":"Дом","address_text":"Санкт-Петербург, Кронверкский пр., 49","recipient_name":"Анна","recipient_phone":"+79001110701","comment":""}
+

@@ -1,0 +1,5 @@
+# 2026-12-17T11:18:14Z
+instance=172.18.0.11:8081,job=bloomy,service=order,target=catalog 2
+instance=172.18.0.11:8081,job=bloomy,service=order,target=payment 0
+instance=172.18.0.11:8081,job=bloomy,service=order,target=catalog 2
+instance=172.18.0.11:8081,job=bloomy,service=order,target=payment 0

@@ -5,6 +5,9 @@ services:
   postgres:
     image: postgres:17.12-alpine
     restart: unless-stopped
+    # every copy of a service keeps its own pool (up to 10 connections): the
+    # default 100 runs out at about 10 copies of each (LT-12, 30 copies: ~200 used)
+    command: ["postgres", "-c", "max_connections=600"]
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -91,7 +94,9 @@ services:
         set -e
         mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"
         mc mb --ignore-existing "local/$$MINIO_BUCKET"
-        mc anonymous set download "local/$$MINIO_BUCKET"
+        # anonymous: read single objects only, no listing of the bucket
+        printf '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"AWS":["*"]},"Action":["s3:GetObject"],"Resource":["arn:aws:s3:::%s/*"]}]}' "$$MINIO_BUCKET" > /tmp/policy.json
+        mc anonymous set-json /tmp/policy.json "local/$$MINIO_BUCKET"
     restart: "no"
 
   mailpit:

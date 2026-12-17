@@ -1,0 +1,20 @@
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:45 GMT
+Content-Type: application/xml
+Content-Length: 642
+Connection: keep-alive
+Accept-Ranges: bytes
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Vary: Origin
+Vary: Accept-Encoding
+X-Amz-Id-2: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8
+X-Amz-Request-Id: 18F2057F3C09C666
+X-Content-Type-Options: nosniff
+X-Ratelimit-Limit: 1750
+X-Ratelimit-Remaining: 1750
+X-Xss-Protection: 1; mode=block
+X-Request-ID: 34c542d8ebec743144e762c72909ad07
+
+<?xml version="1.0" encoding="UTF-8"?>
+<ListBucketResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Name>bloomy-media</Name><Prefix></Prefix><Marker></Marker><MaxKeys>1000</MaxKeys><IsTruncated>false</IsTruncated><Contents><Key>items/0b0e0000-0000-4000-8000-000000000108/f058e5a0-4af8-401c-9950-bc9f1eb65ee6/photo.webp</Key><LastModified>2026-12-17T11:00:38.054Z</LastModified><ETag>&#34;213fd8dc6e57b77061068d943c37570e&#34;</ETag><Size>8930</Size><Owner><ID>02d6176db174dc93cb1b899f7c6078f08654445fe8cf1b6ce98d8855f66bdbf4</ID><DisplayName>minio</DisplayName></Owner><StorageClass>STANDARD</StorageClass></Contents></ListBucketResult>

@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:39 GMT
+Content-Length: 0
+Connection: keep-alive
+Accept-Ranges: bytes
+ETag: "29cf5a8d897a171597d1fb0f0be7e521"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Vary: Origin
+Vary: Accept-Encoding
+X-Amz-Id-2: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8
+X-Amz-Request-Id: 18F2057DDCA4F225
+X-Content-Type-Options: nosniff
+X-Ratelimit-Limit: 1750
+X-Ratelimit-Remaining: 1750
+X-Xss-Protection: 1; mode=block
+X-Request-ID: 49ab309ed735e780d4a5b75c13b90869
+

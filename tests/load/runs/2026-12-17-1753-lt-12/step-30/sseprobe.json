@@ -1,0 +1,16 @@
+{
+  "advances": 104,
+  "expected_deliveries": 1040,
+  "received": 1040,
+  "missing": 0,
+  "p50_ms": 70.378,
+  "p95_ms": 121.687,
+  "p99_ms": 122.902,
+  "max_ms": 124.061,
+  "stream_drops": 0,
+  "streams": 100,
+  "advance_errors": 0,
+  "threshold_p95_ms": 2000,
+  "passed": true,
+  "duration_seconds": 210.00431493
+}

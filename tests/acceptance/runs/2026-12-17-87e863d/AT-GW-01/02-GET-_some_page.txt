@@ -1,0 +1,1703 @@
+# 2026-12-17T10:58:17Z
+GET /some/page
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:17 GMT
+Content-Type: text/html
+Content-Length: 149517
+Last-Modified: Wed, 16 Dec 2026 10:58:41 GMT
+Connection: keep-alive
+ETag: "6b226ee1-2480d"
+X-Request-ID: 595e59d199ba9b6f806666cade792c22
+Accept-Ranges: bytes
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloomy — собери букет</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, airy flower shop — soft and calm, like the mobile mockups.
+   IDEA: a florist's order form: you pick stems, paper, ribbon and a card on a counter.
+   PICTURE: big bouquet photo on mint paper; live bouquet summary that follows you through the steps.
+   COLOUR and TYPE: powder page #FDF8F7, mint and blush fields, deep sage green #5E8162 for actions; Great Vibes script titles + Manrope text.
+   LAYOUT: sticky header, 5-step stepper, content left + sticky “Ваш букет” panel right; stacks below 900px. */
+:root{color-scheme:light;--bg:#FDF8F7;--sf:#fff;--mint:#E6EFE5;--pink:#F9E7E5;--beige:#F4ECE4;--g:#5E8162;--gd:#4C6B50;--gs:#E3ECE2;--ink:#2B2A2A;--mu:#8D8886;--line:#ECE5E2;--warn:#B4533C}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #9DB89F;outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+.muted{color:var(--mu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:14px;border:1.5px solid var(--g);background:var(--g);color:#fff;font-weight:600;font-size:15px;transition:background .15s,transform .15s}
+.btn:hover{background:var(--gd)}.btn:active{transform:scale(.98)}
+.btn.out{background:var(--sf);color:var(--g)}.btn.out:hover{background:var(--gs)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.wide{width:100%}
+.link{background:none;border:0;color:var(--g);font-weight:600;padding:6px 0}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:24px;padding:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:28px;color:var(--g);background:none;border:0;padding:0;letter-spacing:-.5px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav button{background:none;border:0;padding:10px 14px;border-radius:12px;font-weight:500}
+.nav button:hover,.nav button.on{background:var(--gs);color:var(--gd)}
+.prof{display:flex;align-items:center;gap:10px;background:var(--bg);border:0;border-radius:30px;padding:6px 16px 6px 6px;font-weight:600;font-size:15px}
+.prof:hover,.prof.on{background:var(--gs)}
+.hlink{background:none;border:0;font-weight:600;padding:10px 14px;border-radius:12px;color:var(--g)}
+.hlink:hover,.hlink.on{background:var(--gs)}
+.btn.sm{min-height:42px;padding:0 18px;font-size:14px;border-radius:12px}
+.prof i{width:36px;height:36px;border-radius:50%;background:var(--gs);color:var(--g);display:grid;place-items:center;font-style:normal}
+.cnt[hidden]{display:none}
+.cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--g);color:#fff;font-size:12px;margin-left:6px;padding:0 6px}
+@media(max-width:760px){.prof span{display:none}.nav button{padding:8px 10px;font-size:14px}}
+</style>
+<header class="hdr"><div class="wrap">
+  <button class="logo" data-go="home" aria-label="Bloomy, на главную">Bloomy</button>
+  <nav class="nav" aria-label="Основное меню">
+    <button data-go="flowers" data-nav="build">Собрать букет</button>
+    <button data-go="orders" data-nav="orders">Мои заказы<span class="cnt" id="ordCnt" hidden></span></button>
+    <button data-go="florist" data-nav="florist" hidden>Заказы и склад</button>
+    <button data-go="admin" data-nav="admin" hidden>Товары и оплата</button>
+    <button data-go="home" data-anchor="info" data-nav="info">Доставка и оплата</button>
+    <button data-go="home" data-anchor="about" data-nav="about">О нас</button>
+  </nav>
+  <div id="authArea" class="row" style="gap:8px"></div>
+</div></header>
+
+<main id="app">
+
+<style>
+.view{display:none;padding:40px 0 72px}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.tag{display:inline-block;background:var(--gs);color:var(--g);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:600}
+.hero h1{font-size:clamp(52px,6.4vw,84px);margin:20px 0 18px}
+.hero p{font-size:17px;color:var(--mu);max-width:470px;margin:0 0 28px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.feats{display:flex;gap:32px;flex-wrap:wrap;margin-top:34px}
+.feats b{display:block;font-weight:600}.feats span{font-size:13px;color:var(--mu)}
+.heroPic{border-radius:32px;background:var(--mint);aspect-ratio:1.07;overflow:hidden}
+.heroPic img{width:100%;height:100%;object-fit:cover;display:block}
+.sec{margin-top:72px}
+.sec h2{font-size:clamp(40px,4.4vw,54px);margin-bottom:24px}
+.how{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.how .card{padding:22px}
+.num{width:38px;height:38px;border-radius:50%;background:var(--gs);color:var(--g);display:grid;place-items:center;font-weight:700;margin-bottom:14px}
+.how b{display:block;font-size:17px;font-weight:600}.how span{font-size:14px;color:var(--mu)}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.info .card{background:var(--mint);border-color:transparent}
+.info b{display:block;font-size:18px;}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;background:var(--pink);border-radius:32px;padding:40px}
+.about p{margin:0;color:#6d6563;font-size:17px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mu);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:28px}.heroPic{order:-1;aspect-ratio:1.4}.how{grid-template-columns:repeat(2,minmax(0,1fr))}.info,.about{grid-template-columns:1fr}}
+@media(max-width:520px){.how{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-home"><div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="tag">Цветочная мастерская · Санкт-Петербург</span>
+      <h1>Цветы, подаренные с любовью</h1>
+      <p>Соберите неповторимый букет на ваш вкус всего за пять шагов: цветы, упаковка, открытка, доставка и оплата.</p>
+      <div class="row">
+        <button class="btn" data-go="flowers">Собрать новый букет <span aria-hidden="true">›</span></button>
+        <button class="btn out" data-go="orders">К моим заказам</button>
+      </div>
+      <div class="feats">
+        <div><b>5 шагов</b><span>от цветка до открытки</span></div>
+        <div><b>Доставка сегодня</b><span>в удобный трёхчасовой слот</span></div>
+        <div><b>Оплата по СБП</b><span>быстро и без комиссии</span></div>
+      </div>
+    </div>
+    <div class="heroPic"><img data-img="hero" alt="Букет из пионов и маттиолы в розовой упаковке"></div>
+  </div>
+  <div class="sec">
+    <h2>Как собрать букет</h2>
+    <div class="how" id="how"></div>
+  </div>
+  <div class="sec" id="info">
+    <h2>Доставка и оплата</h2>
+    <div class="info">
+      <div class="card"><b>Курьером по городу</b><span class="muted">300 ₽ по Санкт-Петербургу. Слоты по три часа с 9:00 до 21:00, можно в день заказа.</span></div>
+      <div class="card"><b>Самовывоз</b><span class="muted">Бесплатно из мастерской. Заберите букет, когда он будет собран: мы сразу покажем это в «Моих заказах».</span></div>
+      <div class="card"><b>Оплата по СБП</b><span class="muted">Оплата в приложении вашего банка. Отменить заказ можно, пока курьер не выехал, деньги вернутся автоматически.</span></div>
+    </div>
+  </div>
+  <div class="sec" id="about">
+    <div class="about">
+      <h2 style="margin:0">Bloomy: букет, который вы собрали сами</h2>
+      <p>Мы небольшая цветочная мастерская. Вы выбираете каждый стебель, бумагу, ленту и слова на открытке, а наши флористы бережно собирают букет и привозят его в выбранное время.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.stepper{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:36px}
+.stepper button{background:none;border:0;padding:0;text-align:left;font-size:14px;color:var(--mu)}
+.stepper button::before{content:"";display:block;height:4px;border-radius:2px;background:var(--line);margin-bottom:10px}
+.stepper button.done{color:var(--g)}.stepper button.done::before{background:var(--g)}
+.stepper button.cur{color:var(--g);font-weight:700}
+.stepper button[disabled]{cursor:default}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start}
+.ttl h1{font-size:clamp(44px,5vw,60px)}.ttl p{margin:6px 0 24px;color:var(--mu)}
+.aside{position:sticky;top:100px;display:flex;flex-direction:column;gap:16px}
+.aside h3,.h3{font-size:22px;font-weight:700;margin:0}
+.ln{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mu)}
+.ln b{color:var(--ink);font-weight:600;white-space:nowrap}
+.ln.green b{color:var(--g)}
+.hr{height:1px;background:var(--line)}
+.tot small{display:block;font-size:12px;color:var(--mu)}.tot b{font-size:30px;font-weight:800;white-space:nowrap}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs img,.thumbs span{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:var(--pink)}
+.thumbs span{border:1.5px dashed var(--line);background:var(--bg)}
+.prevImg{width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:16px;background:var(--mint);display:block}
+.center{text-align:center;font-size:12px;color:var(--mu)}
+.empty{font-size:14px;color:var(--mu);background:var(--bg);border-radius:14px;padding:14px}
+@media(max-width:900px){.lay{grid-template-columns:1fr}.aside{position:static}.stepper button{font-size:12px}}
+@media(max-width:520px){.stepper span{display:none}}
+</style>
+
+<style>
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--sf);border-radius:22px;padding:9px 16px;font-weight:600;font-size:15px;min-height:44px}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.fl{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s}
+.fl.sel{border:2px solid var(--g);padding:11px 11px 13px}
+.fl img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.fl b{font-weight:500}.fl small{display:block;color:var(--mu);font-size:14px}
+.ctr{display:flex;align-items:center;justify-content:space-between}
+.rnd{width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;font-size:20px;line-height:1;background:var(--g);color:#fff}
+.rnd.minus{background:var(--gs);color:var(--g)}.rnd[disabled]{background:var(--bg);color:#cfc8c5;cursor:default}
+.ctr output{font-weight:600}
+@media(max-width:1100px){.grid4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+</style>
+<section class="view" id="v-flowers"><div class="wrap">
+  <nav class="stepper" data-step="1"></nav>
+  <div class="lay">
+    <div>
+      <div class="ttl"><h1>Выберите цветы</h1><p>Добавьте цветы в ваш букет, можно смешивать любые сорта</p></div>
+      <div class="chips" id="chips"></div>
+      <div class="grid4" id="flGrid"></div>
+    </div>
+    <aside class="aside" data-aside="1"></aside>
+  </div>
+</div></section>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:28px;align-items:start}
+.lbl{font-size:17px;font-weight:600;margin:0 0 12px}
+.wraps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.wr{position:relative;background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:12px 12px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.wr.sel{border:2px solid var(--g);padding:11px 11px 13px}
+.wr .sw{width:100%;height:56px;border-radius:12px;margin-bottom:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);display:grid;place-items:center;margin-bottom:6px}
+.wr b{font-weight:600;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wr small{font-size:12px;color:var(--mu)}
+.wr .ck{position:absolute;z-index:1;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;font-size:13px;display:none;place-items:center}
+.wr.sel .ck{display:grid}
+.ribs{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.rib{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.rib.sel{box-shadow:0 0 0 3px var(--g)}
+.tip{background:var(--gs);color:var(--g);border-radius:16px;padding:16px 20px;font-size:14px;margin-top:24px}
+.preview{background:var(--mint);border-radius:28px;padding:16px;text-align:center}
+.fl .qty{width:56px;border:0;background:transparent;text-align:center;font:inherit;font-size:18px;font-weight:500;color:inherit;-moz-appearance:textfield;border-radius:8px;padding:4px 0}
+.fl .qty:focus{outline:2px solid var(--g);background:#fff}.fl .qty::-webkit-inner-spin-button,.fl .qty::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.fl .stk{font-size:12px}.fl .warn{color:#B7791F}.fl .out{color:#C0392B}
+.cap{display:flex;flex-direction:column;gap:6px}.capT{display:flex;justify-content:space-between;font-size:13px;color:var(--mu)}
+.capB{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.capB i{display:block;height:100%;background:var(--g);transition:width .3s}
+.cap small{font-size:12px;color:#B7791F}
+.bqStage{position:relative;width:100%;aspect-ratio:1/1.12;container-type:inline-size;background:radial-gradient(ellipse at 50% 92%,rgba(0,0,0,.07),transparent 38%),var(--mint);border-radius:20px;overflow:hidden}
+.bqWorld{position:absolute;inset:0;transform-origin:50cqw 112cqw;transition:transform .45s ease}
+.bqStage .ly{position:absolute;height:auto;max-width:none;pointer-events:none}
+.bqStage .bqEmpty{position:absolute;left:10%;right:10%;top:10%;text-align:center;font-size:13px;color:var(--mu)}
+.bqStage .bqFl{position:absolute;left:-100cqw;top:-100cqw;width:300cqw;height:312cqw;z-index:3;pointer-events:none}
+.bqStage .bqBadge{position:absolute;right:12px;top:12px;background:#fff;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;color:var(--g);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+img.adL{object-fit:contain!important;padding:8px;background:var(--mint)!important}
+.bqStage img.ly{aspect-ratio:auto!important;border-radius:0!important;object-fit:fill!important;display:block;margin:0!important}
+.preview .bqStage{border-radius:20px}
+.preview>img{width:100%;aspect-ratio:.88;object-fit:cover;border-radius:20px;display:block}
+.preview .script{font-size:32px;margin-top:12px}
+.preview .bow{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-right:6px}
+@media(max-width:1100px){.split{grid-template-columns:1fr}.preview{max-width:420px}}
+@media(max-width:1100px){.wraps{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:560px){.wraps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="view" id="v-wrap"><div class="wrap">
+  <nav class="stepper" data-step="2"></nav>
+  <div class="lay">
+    <div>
+      <div class="ttl"><h1>Выберите упаковку</h1><p>Бумага и лента завершат образ вашего букета</p></div>
+      <div class="split">
+        <div>
+          <p class="lbl">Упаковка</p><div class="wraps" id="wraps"></div>
+          <p class="lbl">Цвет ленты</p><div class="ribs" id="ribs" role="radiogroup" aria-label="Цвет ленты"></div>
+        </div>
+        <div class="preview"><div id="bqBig"></div></div>
+      </div>
+    </div>
+    <aside class="aside" data-aside="2"></aside>
+  </div>
+</div></section>
+
+<style>
+.cardBox{margin-top:24px}.cardBox[hidden]{display:none}
+.cardrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:24px;margin-bottom:28px}
+textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--sf);font-size:16px}
+textarea:disabled{background:var(--bg);color:var(--mu)}
+.cnt2{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;color:var(--mu)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--g)}
+.postcard{background:var(--beige);border-radius:20px;padding:26px 28px;min-height:190px}
+.postcard small{color:var(--mu);font-size:12px}
+.postcard .script{font-size:30px;margin-top:10px;overflow-wrap:anywhere}
+.adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ad{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.ad.sel{border:2px solid var(--g);padding:11px 11px 13px}
+.ad img{width:100%;aspect-ratio:1.3;object-fit:cover;border-radius:12px;display:block}
+.ad b{font-weight:600;font-size:15px}
+.ad .ctr small{color:var(--mu);font-size:14px}
+.ad .ctr i{width:30px;height:30px;border-radius:50%;background:var(--gs);color:var(--g);display:grid;place-items:center;font-style:normal;font-size:18px}
+.ad.sel .ctr i{background:var(--g);color:#fff;font-size:14px}
+@media(max-width:1100px){.adds{grid-template-columns:repeat(3,minmax(0,1fr))}.cardrow{grid-template-columns:1fr}}
+@media(max-width:520px){.adds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="view" id="v-card"><div class="wrap">
+  <nav class="stepper" data-step="3"></nav>
+  <div class="lay">
+    <div>
+      <div class="ttl"><h1>Дополнения</h1><p>Открытка и приятные мелочи к букету</p></div>
+      <div class="adds" id="adds"></div>
+      <div class="cardBox" id="cardBox" hidden>
+        <label class="lbl" for="cardText" style="display:block">Текст открытки</label>
+        <textarea id="cardText" maxlength="200" placeholder="Напишите несколько тёплых слов"></textarea>
+        <div class="cnt2"><span>Можно оставить пустой — подпишете сами</span><span id="cardCnt">0 / 200</span></div>
+      </div>
+    </div>
+    <aside class="aside" data-aside="3"></aside>
+  </div>
+</div></section>
+
+<style>
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--beige);border-radius:14px;padding:4px;gap:4px;margin-bottom:24px}
+.seg button{border:0;background:none;border-radius:11px;min-height:46px;font-weight:600;color:var(--mu)}
+.seg button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.fld{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.fld>span{font-weight:600;font-size:15px}
+.inp{display:flex;align-items:center;gap:12px;background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:0 16px;min-height:52px}
+.inp:focus-within{border-color:var(--g)}
+.inp input{border:0;outline:0;background:none;flex:1;font-size:16px;min-height:50px}
+.inp svg{flex:none;color:var(--mu)}
+.inp.ro{background:var(--bg)}
+.fld.err .inp{border-color:var(--warn)}.fld .em{display:none;color:var(--warn);font-size:13px}.fld.err .em{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.days,.slots{display:grid;gap:10px}
+.days{grid-template-columns:repeat(7,minmax(0,1fr))}
+.slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pill{border:1px solid var(--line);background:var(--sf);border-radius:14px;min-height:52px;padding:6px 4px;font-weight:600;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.pill small{font-size:11px;font-weight:500;color:var(--mu)}
+.pill.on{background:var(--g);border-color:var(--g);color:#fff}.pill.on small{color:#dfe9df}
+.pill[disabled]{background:var(--bg);color:var(--mu);cursor:not-allowed}
+.shop{background:var(--mint);border-radius:16px;padding:18px 20px;margin-bottom:22px}
+@media(max-width:700px){.two{grid-template-columns:1fr}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="view" id="v-delivery"><div class="wrap">
+  <nav class="stepper" data-step="4"></nav>
+  <div class="lay">
+    <div>
+      <div class="ttl"><h1>Доставка</h1><p>Куда и когда доставить ваш букет?</p></div>
+      <form class="card" id="delForm" novalidate style="padding:32px">
+        <div class="seg" role="tablist"><button type="button" data-type="courier">Курьером</button><button type="button" data-type="pickup">Самовывоз из мастерской</button></div>
+        <div id="courierOnly">
+          <label class="fld" id="fAddr"><span>Адрес доставки</span><div class="inp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 18s6-5.2 6-10a6 6 0 10-12 0c0 4.8 6 10 6 10z" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg><input id="addr" autocomplete="street-address" placeholder="Город, улица, дом, квартира"></div><small class="em">Укажите адрес доставки</small></label>
+        </div>
+        <div class="savedAddr" id="savedAddr"></div>
+        <div class="shop" id="pickupOnly"><b>Мастерская Bloomy</b><br><span class="muted">Санкт-Петербург, адрес мастерской. Самовывоз бесплатный, букет будет ждать вас в выбранный слот.</span></div>
+        <div class="fld"><span>Дата</span><div class="days" id="days"></div></div>
+        <div class="fld" id="fSlot"><span>Время</span><div class="slots" id="slots"></div><small class="em">Выберите свободный слот</small></div>
+        <div class="two">
+          <label class="fld" id="fName"><span>Имя получателя</span><div class="inp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 17c1-3.2 3.6-4.8 6.5-4.8s5.5 1.6 6.5 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="rname" autocomplete="name" placeholder="Анна"></div><small class="em">Как зовут получателя?</small></label>
+          <label class="fld" id="fPhone"><span>Телефон получателя</span><div class="inp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M6.5 3h-2A1.5 1.5 0 003 4.6C3.4 11.6 8.4 16.6 15.4 17a1.5 1.5 0 001.6-1.5v-2l-3.3-1.4-1.6 1.6a9.5 9.5 0 01-4.8-4.8l1.6-1.6L6.5 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><input id="phone" type="tel" autocomplete="tel" placeholder="+7 912 345-67-89"></div><small class="em">Нужен номер из 11 цифр</small></label>
+        </div>
+        <label class="fld" style="margin:0"><span>Комментарий курьеру</span><div class="inp"><input id="comment" placeholder="Например: позвонить за 30 минут"></div></label>
+      </form>
+    </div>
+    <aside class="aside" data-aside="4"></aside>
+  </div>
+</div></section>
+
+<style>
+.stack{display:flex;flex-direction:column;gap:20px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.hd b{font-size:17px;font-weight:600}
+.bq{display:flex;gap:24px}.bq .pic{width:150px;flex:none}
+.bq>img{width:150px;height:170px;object-fit:cover;border-radius:16px;background:var(--pink);flex:none}
+.bq p{margin:0 0 4px;font-size:14px;color:var(--mu)}
+.price{font-size:22px;font-weight:700;color:var(--g)}
+.pay{display:flex;gap:14px;align-items:center;background:var(--gs);border-radius:14px;padding:14px 16px}
+.radio{width:20px;height:20px;border-radius:50%;border:6px solid var(--g);background:#fff;flex:none}
+.promo{display:flex;gap:8px}
+.promo .inp{flex:1;min-height:50px}
+.promo .inp.ok{background:var(--gs);border-color:transparent}
+.promo button{border:1px solid var(--g);background:var(--sf);color:var(--g);border-radius:14px;padding:0 16px;font-weight:600}
+.msg{font-size:13px;margin-top:6px}.msg.ok{color:var(--g)}.msg.bad{color:var(--warn)}
+.spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media(max-width:520px){.bq{flex-direction:column}.bq>img{width:100%;height:220px}.bq .pic{width:100%;max-width:240px}}
+</style>
+<section class="view" id="v-checkout"><div class="wrap">
+  <nav class="stepper" data-step="5"></nav>
+  <div class="lay">
+    <div>
+      <div class="ttl"><h1>Оформление заказа</h1><p>Проверьте детали и оформите заказ</p></div>
+      <div class="stack" id="coMain"></div>
+    </div>
+    <aside class="aside card" id="coAside"></aside>
+  </div>
+</div></section>
+
+<style>
+.done{max-width:780px;margin:0 auto;text-align:center;padding:48px}
+.done img{width:240px;height:240px;border-radius:50%;object-fit:cover;display:block;margin:0 auto}
+.done h1{font-size:clamp(52px,6vw,72px);margin:18px 0 10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.facts div{background:var(--bg);border-radius:16px;padding:14px 18px;text-align:left}
+.facts small{display:block;font-size:12px;color:var(--mu)}.facts b{font-weight:600}
+.tl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:8px 0 14px}
+.tl div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--mu);position:relative}
+.tl div::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:2px;background:var(--line);z-index:0}
+.tl div:first-child::before{display:none}
+.tl div.pass::before,.tl div.cur::before{background:var(--g)}
+.tl i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;position:relative;z-index:1}
+.tl div{text-align:center;line-height:1.25;padding:0 2px}.det .tl div{font-size:12px}
+.tl .pass{color:var(--ink)}.tl .pass i{background:var(--g);border-color:var(--g);color:#fff}
+.tl .cur{color:var(--ink);font-weight:700}.tl .cur i{border-color:var(--g);background:var(--gs)}.tl .cur i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--g)}
+.tl.cancel .cur i{border-color:var(--warn);background:#fbe9e5}.tl.cancel .cur i::after{background:var(--warn)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--g)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g);animation:pulse 1.6s ease infinite}
+@keyframes pulse{50%{opacity:.25}}
+.demo{font-size:12px;color:var(--mu);margin-top:6px}
+@media(max-width:640px){.done{padding:28px 18px}.facts{grid-template-columns:1fr}.tl{font-size:11px}.tl div{font-size:11px}}
+</style>
+<section class="view" id="v-done"><div class="wrap"><div class="card done" id="doneBox"></div></div></section>
+
+<style>
+.bank{max-width:460px;margin:0 auto;text-align:center;padding:32px 30px}
+.bank .bk{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;color:var(--mu);letter-spacing:.04em;font-size:13px;text-transform:uppercase}
+.bank .bk i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#5b2bd6,#e2358f 55%,#f6a21a);display:inline-block}
+.bank .sum{font-size:clamp(44px,8vw,58px);line-height:1.1;margin:18px 0 4px;font-weight:700}
+.bank .qr{width:188px;height:188px;margin:18px auto 14px;padding:10px;border:1px solid var(--line,#e6e0d8);border-radius:14px;background:#fff}
+.bank .qr svg{width:100%;height:100%;display:block}
+.bank .left{font-size:15px;color:var(--mu);margin-bottom:20px}
+.bank .left b{color:var(--tx,#222);font-variant-numeric:tabular-nums}
+.bank .left.late b{color:#c0392b}
+.bank .btns{display:flex;flex-direction:column;gap:10px}
+.bank .sm{font-size:12px;color:var(--mu);margin-top:16px}
+</style>
+<section class="view" id="v-bank"><div class="wrap"><div class="card bank" id="bankBox"></div></div></section>
+
+<style>
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin:22px 0 28px;flex-wrap:wrap}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;font-weight:600;color:var(--mu);margin-bottom:-1px;min-height:44px}
+.tabs button.on{color:var(--g);border-color:var(--g)}
+.olay{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;align-items:start}
+.acc{display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px;align-items:start}
+.side{position:sticky;top:100px;display:flex;flex-direction:column;gap:4px;background:var(--sf);border:1px solid var(--line);border-radius:24px;padding:16px}
+.side .who{display:flex;gap:12px;align-items:center;padding:8px 8px 16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.ava{width:48px;height:48px;border-radius:50%;background:var(--gs);color:var(--g);display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.side .who b{display:block;font-weight:700}.side .who small{color:var(--mu);font-size:13px;overflow-wrap:anywhere}
+.side button{display:flex;justify-content:space-between;align-items:center;background:none;border:0;border-radius:12px;padding:12px 14px;text-align:left;font-weight:500;min-height:46px}
+.side button:hover{background:var(--bg)}.side button.on{background:var(--gs);color:var(--gd);font-weight:600}
+.side button.out{color:var(--warn);margin-top:8px}
+.side .cnt{margin:0}
+.pg h1{font-size:clamp(44px,5vw,60px);margin-bottom:24px}
+.sect{display:flex;flex-direction:column;gap:20px;margin-bottom:24px}
+.sect .card{padding:28px}
+.sect h3{font-size:20px;font-weight:700;margin:0 0 4px}
+.sect .lead{margin:0 0 18px;color:var(--mu);font-size:14px}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stats div{background:var(--bg);border-radius:16px;padding:12px 18px}.stats b{display:block;font-size:22px}.stats small{color:var(--mu);font-size:13px}
+.inp.ro input{color:var(--mu)}
+.eye{background:none;border:0;color:var(--mu);padding:6px;font-size:13px;font-weight:600}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:13px;color:var(--mu);margin:-8px 0 20px;padding:0;list-style:none}
+.rules li::before{content:"○ ";color:#c9c2bf}.rules li.ok{color:var(--g)}.rules li.ok::before{content:"✓ ";color:var(--g)}
+.ok-badge{display:inline-flex;gap:6px;align-items:center;background:var(--gs);color:var(--g);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600}
+.addrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ad2{display:flex;flex-direction:column;gap:6px;background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:22px}
+.ad2.def{border:2px solid var(--g);padding:21px}
+.ad2 .t{display:flex;justify-content:space-between;gap:8px;align-items:center}.ad2 b{font-size:17px}
+.ad2 p{margin:0;color:var(--mu);font-size:14px}
+.ad2 .acts{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.ad2 .acts button{background:none;border:0;padding:6px 0;font-weight:600;color:var(--g);font-size:14px}
+.ad2 .acts button.del{color:var(--warn)}
+.addNew{border:1.5px dashed #d8cfcb;background:transparent;border-radius:20px;min-height:150px;font-weight:600;color:var(--g);display:grid;place-items:center}
+.addNew:hover{background:var(--sf)}
+.minis{display:flex;flex-direction:column;gap:10px}
+.pic{display:block;flex:none;border-radius:12px;overflow:hidden}.pic .bqStage{border-radius:inherit}.mini .pic{width:56px}.oi .pic{width:96px}.det .comp .pic{width:120px}
+.mini{display:flex;gap:14px;align-items:center;background:var(--bg);border:0;border-radius:16px;padding:10px;text-align:left;width:100%}
+.mini>img{width:56px;height:64px;border-radius:10px;object-fit:cover;flex:none}
+.mini div{flex:1}.mini b{display:block;font-weight:600}.mini small{color:var(--mu);font-size:13px}
+.savedAddr{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 22px}
+@media(max-width:1180px){.olay{grid-template-columns:1fr}}
+@media(max-width:900px){.acc{grid-template-columns:1fr}.side{position:static;flex-direction:row;flex-wrap:wrap}.side .who{display:none}.side button{flex:1 1 auto}}
+@media(max-width:600px){.addrs{grid-template-columns:1fr}.rules{grid-template-columns:1fr}}
+.olist{display:flex;flex-direction:column;gap:14px}
+.oi{display:flex;gap:16px;background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;width:100%}
+.oi.sel{border:2px solid var(--g);padding:15px}
+.oi>img{width:96px;height:112px;border-radius:12px;object-fit:cover;background:var(--pink);flex:none}
+.oi .top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.oi b{font-size:17px;font-weight:600}.oi p{margin:2px 0;font-size:14px;color:var(--mu)}
+.badge{display:inline-block;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;white-space:nowrap}
+.st-blue{background:#E2F0F6;color:#3D7A8D}.st-green{background:#E3EFE2;color:#4C6B50}.st-yellow{background:#FBF0D9;color:#9A6A12}.st-gray{background:#EFEDEC;color:#7A7573}.st-red{background:#FBE9E5;color:#B4533C}
+.det{display:flex;flex-direction:column;gap:18px;padding:32px}
+.det .h{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.det .h b{font-size:22px}
+.det .comp{display:flex;gap:20px}.det .comp>img{width:120px;height:136px;border-radius:16px;object-fit:cover;background:var(--pink);flex:none}
+.det p{margin:0 0 3px;font-size:14px;color:var(--mu)}
+.det .sub{font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.noo{padding:40px;text-align:center;color:var(--mu)}
+@media(max-width:1000px){.olay{grid-template-columns:1fr}}
+@media(max-width:520px){.det{padding:20px}.det .comp{flex-direction:column}}
+</style>
+<section class="view" id="v-orders"><div class="wrap"><div class="acc"><nav class="side" aria-label="Личный кабинет"></nav><div class="pg">
+  <h1 style="margin-bottom:0">Мои заказы</h1>
+  <div class="tabs" id="tabs"></div>
+  <div class="olay"><div class="olist" id="olist"></div><div id="odet"></div></div>
+</div></div></div></section>
+
+<style>
+.auth{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:40px;align-items:stretch}
+.auth form{padding:40px;display:flex;flex-direction:column;gap:0}
+.auth h1{font-size:clamp(44px,5vw,58px);margin-bottom:6px}
+.auth .lead{color:var(--mu);margin:0 0 26px}
+.auth .fld{margin-bottom:18px}
+.authPic{border-radius:32px;background:var(--mint);overflow:hidden;position:relative;min-height:520px}
+.authPic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.authPic .script{position:absolute;left:32px;right:32px;bottom:28px;font-size:44px;color:var(--ink);background:rgba(255,255,255,.82);border-radius:20px;padding:14px 22px;backdrop-filter:blur(4px)}
+.alert{display:none;background:#FBE9E5;color:var(--warn);border-radius:14px;padding:12px 16px;font-size:14px;margin-bottom:18px}
+.alert.on{display:block}
+.between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:-4px 0 18px}
+.alt{text-align:center;color:var(--mu);font-size:15px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.fine{font-size:13px;color:var(--mu);margin:-4px 0 18px}
+.chk.top{align-items:flex-start}.chk.top input{margin-top:2px;flex:none}
+.flag{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;cursor:pointer}
+.flag b{display:block;font-size:17px;margin-bottom:6px}.flag small{display:block;font-size:14px;line-height:1.5}
+.tgl{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:30px;margin:2px 0 0;border-radius:15px;background:#D9D3D0;position:relative;cursor:pointer;transition:background .2s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.tgl:checked{background:var(--g)}.tgl:checked::after{transform:translateX(22px)}
+@media(max-width:900px){.auth{grid-template-columns:1fr}.authPic{min-height:220px;order:-1}.authPic .script{font-size:32px}.auth form{padding:24px}}
+</style>
+<section class="view" id="v-login"><div class="wrap"><div class="auth">
+  <form class="card" id="loginForm" novalidate>
+    <h1>Вход</h1><p class="lead">Войдите, чтобы оформить заказ и следить за ним</p>
+    <div class="alert" id="loginErr" role="alert"></div>
+    <label class="fld" id="lgM"><span>Почта</span><div class="inp"><input id="lgMail" type="email" autocomplete="email" placeholder="name@mail.ru"></div><small class="em">Проверьте адрес почты</small></label>
+    <label class="fld" id="lgP"><span>Пароль</span><div class="inp"><input id="lgPass" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye="lgPass">Показать</button></div><small class="em">Введите пароль</small></label>
+    <div class="between"><label class="chk"><input type="checkbox" id="lgRem" checked> Запомнить меня</label><button type="button" class="link" id="lgForgot">Забыли пароль?</button></div>
+    <button class="btn wide" id="lgBtn">Войти</button>
+    <div class="alt">Нет аккаунта? <button type="button" class="link" data-go="register">Зарегистрироваться</button></div>
+  </form>
+  <div class="authPic"><img data-img="hero" alt=""><div class="script">Рады видеть вас снова</div></div>
+</div></div></section>
+
+<section class="view" id="v-register"><div class="wrap"><div class="auth">
+  <form class="card" id="regForm" novalidate>
+    <h1>Регистрация</h1><p class="lead">Аккаунт нужен, чтобы оформлять заказы, сохранять адреса и видеть статусы</p>
+    <div class="alert" id="regErr" role="alert"></div>
+    <label class="fld" id="rgN"><span>Имя</span><div class="inp"><input id="rgName" autocomplete="given-name" placeholder="Как к вам обращаться"></div><small class="em">Введите имя</small></label>
+    <label class="fld" id="rgT"><span>Телефон</span><div class="inp"><input id="rgPhone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></div><small class="em">Нужен номер из 11 цифр</small></label>
+    <label class="fld" id="rgM"><span>Почта</span><div class="inp"><input id="rgMail" type="email" autocomplete="email" placeholder="name@mail.ru"></div><small class="em">Проверьте адрес почты</small></label>
+    <label class="fld" id="rgP"><span>Пароль</span><div class="inp"><input id="rgPass" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="rgPass">Показать</button></div><small class="em">Пароль не подходит под требования</small></label>
+    <ul class="rules" id="rgRules"></ul>
+    <label class="chk top" id="rgC" style="margin-bottom:18px"><input type="checkbox" id="rgAgree"> <span style="font-size:14px">Согласен на обработку персональных данных и с условиями сервиса</span></label>
+    <button class="btn wide" id="rgBtn">Зарегистрироваться</button>
+    <p class="fine" style="margin:12px 0 0;text-align:center">Мы пришлём на почту код, чтобы подтвердить её</p>
+    <div class="alt">Уже есть аккаунт? <button type="button" class="link" data-go="login">Войти</button></div>
+  </form>
+  <div class="authPic"><img data-img="bouquet" alt=""><div class="script">Добро пожаловать в Bloomy</div></div>
+</div></div></section>
+
+<section class="view" id="v-account"><div class="wrap"><div class="acc"><nav class="side" aria-label="Личный кабинет"></nav><div class="pg">
+  <h1>Личные данные</h1>
+  <div class="sect">
+    <div class="card"><div class="row" style="gap:18px"><div class="ava" id="bigAva" style="width:72px;height:72px;font-size:30px"></div><div style="flex:1"><b style="font-size:22px" id="accName"></b><div class="muted" id="accMail" style="font-size:14px"></div></div><div class="stats" id="accStats"></div></div></div>
+    <form class="card" id="profForm" novalidate>
+      <h3>Контакты</h3><p class="lead">Подставим эти данные при оформлении, чтобы не вводить их заново</p>
+      <div class="two">
+        <label class="fld" id="pFirst"><span>Имя</span><div class="inp"><input id="pf_first" autocomplete="given-name"></div><small class="em">Введите имя</small></label>
+        <label class="fld" hidden><span>Фамилия</span><div class="inp"><input id="pf_last" autocomplete="family-name" placeholder="Необязательно"></div></label>
+        <label class="fld" id="pPhone"><span>Телефон</span><div class="inp"><input id="pf_phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></div><small class="em">Нужен номер из 11 цифр</small></label>
+        <label class="fld" hidden><span>Дата рождения</span><div class="inp"><input id="pf_birth" type="date"></div></label>
+      </div>
+      <div class="fld"><span>Почта</span><div class="inp ro"><input id="pf_mail" readonly aria-label="Почта"><button type="button" class="link" data-go="security" style="flex:none">Изменить</button></div></div>
+      <div class="row"><button class="btn" id="profSave" disabled>Сохранить изменения</button><span class="muted" style="font-size:14px" id="profHint"></span></div>
+    </form>
+    <div class="card"><div class="hd"><b style="font-size:20px">Последние заказы</b><button class="link" data-go="orders">Все заказы</button></div><div class="minis" id="accOrders"></div></div>
+  </div>
+</div></div></div></section>
+
+<section class="view" id="v-addresses"><div class="wrap"><div class="acc"><nav class="side" aria-label="Личный кабинет"></nav><div class="pg">
+  <h1>Адреса доставки</h1>
+  <p class="muted" style="margin:-12px 0 24px">Основной адрес подставится в доставку автоматически, остальные можно выбрать в один клик</p>
+  <div class="addrs" id="addrs"></div>
+</div></div></div></section>
+
+<section class="view" id="v-security"><div class="wrap"><div class="acc"><nav class="side" aria-label="Личный кабинет"></nav><div class="pg">
+  <h1>Настройки и безопасность</h1>
+  <div class="sect">
+    <div class="card" id="mailCard"></div>
+    <form class="card" id="passForm" novalidate>
+      <h3>Смена пароля</h3><p class="lead">Если вы помните текущий пароль</p>
+      <label class="fld" id="fCur"><span>Текущий пароль</span><div class="inp"><input id="pw_cur" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye="pw_cur">Показать</button></div><small class="em">Введите текущий пароль</small></label>
+      <div class="two">
+        <label class="fld" id="fNew"><span>Новый пароль</span><div class="inp"><input id="pw_new" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="pw_new">Показать</button></div><small class="em">Пароль не подходит под требования</small></label>
+        <label class="fld" id="fRep"><span>Повторите пароль</span><div class="inp"><input id="pw_rep" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="pw_rep">Показать</button></div><small class="em">Пароли не совпадают</small></label>
+      </div>
+      <ul class="rules" id="rules"></ul>
+      <div class="row"><button class="btn" id="passBtn">Сменить пароль</button><button type="button" class="link" id="forgotBtn">Не помню пароль</button></div>
+    </form>
+  </div>
+</div></div></div></section>
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.pc{display:flex;flex-direction:column;gap:6px}.pc .h{display:flex;justify-content:space-between;align-items:center;gap:10px}.pc p{margin:0;font-size:14px}
+.flrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.pwrap{overflow-x:auto;padding:8px 12px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{font-size:13px;color:var(--mu);font-weight:600}
+.tbl td,.tbl th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.tbl tr:last-child td{border-bottom:0}
+.tbl img,.tbl .ph{width:44px;height:44px;object-fit:cover;border-radius:10px;background:var(--mint);display:block}
+.tbl input[type=number]{width:96px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.tbl .acts{white-space:nowrap}.tbl .acts .link{margin-right:12px}
+.inp select{width:100%;border:0;background:none;outline:0;min-height:44px}
+#dlgBox input[type=file]{padding:10px 0}
+</style>
+<section class="view" id="v-florist"><div class="wrap">
+  <h1 style="margin-bottom:18px">Панель флориста</h1>
+  <div class="tabs" id="flTabs"></div>
+  <div id="flBody" style="margin-top:18px"></div>
+</div></section>
+<section class="view" id="v-admin"><div class="wrap">
+  <h1 style="margin-bottom:18px">Панель администратора</h1>
+  <div class="tabs" id="adTabs"></div>
+  <div id="adBody" style="margin-top:18px"></div>
+</div></section>
+</main>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(31,28,28,.45);display:none;align-items:flex-start;justify-content:center;padding:120px 16px 16px;z-index:50;overflow:auto}
+.modal.on{display:flex;animation:fade .2s}
+.mbox{background:var(--sf);border-radius:28px;padding:40px;width:min(560px,100%);display:flex;flex-direction:column;gap:18px}
+.mbox h2{font-size:52px}
+.opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:500;min-height:52px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--g)}
+.opt:has(input:checked){border-color:var(--g);background:var(--gs)}
+.note{background:var(--bg);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--mu)}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:#fff;border-radius:14px;padding:14px 20px;font-size:15px;z-index:60;transition:.25s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:520px){.mbox{padding:24px}.mbtns{grid-template-columns:1fr}}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <h2 id="mTitle">Отмена заказа</h2>
+    <div class="muted" id="mInfo" style="font-size:14px"></div>
+    <b>Укажите причину отмены</b>
+    <div style="display:flex;flex-direction:column;gap:10px" id="reasons"></div>
+    <div class="note">Деньги вернутся тем же способом оплаты, а цветы и время доставки освободятся для других заказов.</div>
+    <div class="mbtns"><button class="btn out" id="mCancel">Отменить заказ</button><button class="btn" id="mBack">Назад</button></div>
+  </div>
+</div>
+<style>
+.code{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:380px}
+.code input{height:60px;text-align:center;font-size:26px;font-weight:700;border:1px solid var(--line);border-radius:14px;background:var(--sf);width:100%}
+.code input:focus{border-color:var(--g);outline:0;box-shadow:0 0 0 3px var(--gs)}
+.code.bad input{border-color:var(--warn)}
+.dsteps{display:flex;gap:6px}.dsteps i{height:4px;flex:1;border-radius:2px;background:var(--line)}.dsteps i.on{background:var(--g)}
+.dlgx{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);font-size:20px}
+.ttlchips{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<div class="modal" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="mbox" style="position:relative" id="dlgBox"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer><div class="wrap"><span>© Bloomy, цветочная мастерская</span></div></footer>
+
+<script>
+{
+const IMG = {"rose": "assets/img/rose.jpg","hydr": "assets/img/hydr.jpg","lily": "assets/img/lily.jpg","alst": "assets/img/alst.jpg","ranun": "assets/img/ranun.jpg","peony": "assets/img/peony.jpg","eust": "assets/img/eust.jpg","tulip": "assets/img/tulip.jpg","vase": "assets/img/vase.jpg","choc": "assets/img/choc.jpg","candles": "assets/img/candles.jpg","balloons": "assets/img/balloons.jpg","bear": "assets/img/bear.jpg","lilyok": "assets/img/lilyok.jpg","bouqthumb": "assets/img/bouqthumb.jpg","hero": "assets/img/hero.jpg","bouquet": "assets/img/bouquet.jpg","L_rose": "assets/img/L_rose.webp","L_hydr": "assets/img/L_hydr.webp","L_lily": "assets/img/L_lily.webp","L_alst": "assets/img/L_alst.webp","L_ranun": "assets/img/L_ranun.webp","L_peony": "assets/img/L_peony.webp","L_eust": "assets/img/L_eust.webp","L_tulip": "assets/img/L_tulip.webp","L_bow_pink": "assets/img/L_bow_pink.webp","L_bow_coral": "assets/img/L_bow_coral.webp","L_bow_cream": "assets/img/L_bow_cream.webp","L_bow_blue": "assets/img/L_bow_blue.webp","L_bow_green": "assets/img/L_bow_green.webp","L_bow_lilac": "assets/img/L_bow_lilac.webp","L_vase": "assets/img/L_vase.webp","L_choc": "assets/img/L_choc.webp","L_candles": "assets/img/L_candles.webp","L_balloons": "assets/img/L_balloons.webp","L_bear": "assets/img/L_bear.webp","L_w_clear": "assets/img/L_w_clear.webp","L_w_fabric": "assets/img/L_w_fabric.webp","L_w_kraft": "assets/img/L_w_kraft.webp","L_w_matte": "assets/img/L_w_matte.webp","L_w_kraft_m": "assets/img/L_w_kraft_m.webp","L_w_kraft_l": "assets/img/L_w_kraft_l.webp","L_w_matte_m": "assets/img/L_w_matte_m.webp","L_w_matte_l": "assets/img/L_w_matte_l.webp","L_w_clear_m": "assets/img/L_w_clear_m.webp","L_w_clear_l": "assets/img/L_w_clear_l.webp","L_w_fabric_m": "assets/img/L_w_fabric_m.webp","L_w_fabric_l": "assets/img/L_w_fabric_l.webp"};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const imgOf = (x, p = '') => x.photo || IMG[p + x.id] || IMG.bouquet;
+const rub = n => n.toLocaleString('ru-RU') + ' ₽';
+for (const im of $$('img[data-img]')) im.src = IMG[im.dataset.img];
+
+const LAYOUT = {
+  size:{rose:1,hydr:1.25,lily:1.15,alst:1.05,ranun:.95,peony:1.2,eust:1,tulip:.85},
+  big:['hydr','peony','lily','rose','eust','alst','ranun','tulip'],
+  tiers:{
+    s:{id:'s', rim:.2, ar:1.46, cy:.055, ry:1, tip:102, bow:.42, knot:.75, vase:.53, clip:'0 21%,9% 33%,26% 41%,59% 45%,78% 37%,88% 30%,100% 20%,100% 100%,0 100%'},
+    m:{id:'m', rim:.24, ar:.85, cy:.22, ry:.95, k:.43, tip:99, bow:.28, knot:.86, vase:.62, clip:'0 25%,11% 40%,24% 50%,51% 57%,74% 51%,90% 40%,100% 25%,100% 100%,0 100%'},
+    l:{id:'l', rim:.24, ar:.56, cy:.36, ry:.72, k:.37, tip:95, bow:.23, knot:.87, vase:.66, clip:'0 24%,13% 47%,28% 57%,53% 63%,74% 55%,90% 40%,100% 24%,100% 100%,0 100%'}},
+  bow:['coral','pink','cream','blue','green','lilac'], max:121};
+function bqHash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return ((h >>> 0) % 10000) / 10000; }
+function bqStage(o) { // o: {q:{id:n}, wrap, rib, adds:[]}
+  const L = LAYOUT, kinds = L.big.filter(id => o.q[id] > 0);
+  const N = kinds.reduce((a, k) => a + o.q[k], 0), R = Math.min(N, L.max);
+  // how many of each kind to draw (proportional when capped)
+  const alloc = {}; let sum = 0;
+  for (const k of kinds) { alloc[k] = N <= L.max ? o.q[k] : Math.max(1, Math.round(o.q[k] * R / N)); sum += alloc[k]; }
+  while (sum > R) { const k = kinds.reduce((a, b) => alloc[a] >= alloc[b] ? a : b); alloc[k]--; sum--; }
+  const items = [];
+  for (const k of kinds) for (let j = 0; j < alloc[k]; j++) items.push({id:k, key:L.big.indexOf(k) * .12 + bqHash(k + j)});
+  items.sort((a, b) => a.key - b.key); // big kinds lean to the centre, stable as you add
+  // world units: stage width = 100, height = 112; bouquet tip at y=104
+  const g = N <= 7 ? 1 : 1 + .34 * Math.log2(N / 7), gw = Math.pow(g, .6);
+  const T = N <= 15 ? L.tiers.s : N <= 50 ? L.tiers.m : L.tiers.l;
+  const rx = 24 * g, ry = 15 * g * T.ry;
+  const wW = T.id === 's' ? 50 * gw : rx / T.k, wH = wW * T.ar, wTop = T.tip - wH, wL = 50 - wW / 2;
+  const cx = 50, cy = wTop + T.cy * wH;
+  const cell = Math.sqrt(Math.PI * rx * ry / Math.max(R, 1));
+  const fl = items.map((it, i) => {
+    const r = R === 1 ? 0 : Math.sqrt((i + .5) / R), t = i * 2.39996;
+    const w = Math.min(32 * g, cell * 2.05) * L.size[it.id];
+    return {id:it.id, x:cx + rx * r * Math.cos(t), y:cy + ry * r * Math.sin(t) - (1 - r * r) * 5 * (g - 1), w};
+  }).sort((a, b) => a.y - b.y);
+  // Keep every bloom over the wrap: a head may not reach past the wrap's side edges (the picture of a flower
+  // has a transparent margin, so 90% of its width counts; the edges of the wrap picture are thin petal tips,
+  // so 5% on each side is left out). A head wider than the wrap is made smaller.
+  for (const f of fl) {
+    f.w = Math.min(f.w, wW);
+    const half = f.w * .45, lo = wL + wW * .05 + half, hi = wL + wW * .95 - half;
+    f.x = Math.min(Math.max(f.x, lo), hi);
+  }
+  const ad = new Set(o.adds), vase = ad.has('vase'), wrap = 'L_w_' + o.wrap + (T.id === 's' ? '' : '_' + T.id);
+  const p = (k, x, y, w, z, cls = '', st = '') => `<img class="ly ${cls}" src="${IMG[k]}" alt="" style="left:${x}cqw;top:${y}cqw;width:${w}cqw;z-index:${z};${st}">`;
+  const box = {x0:wL, x1:wL + wW, y0:wTop}, grow = (x0, x1, y0) => { box.x0 = Math.min(box.x0, x0); box.x1 = Math.max(box.x1, x1); box.y0 = Math.min(box.y0, y0); };
+  for (const f of fl) grow(f.x - f.w / 2, f.x + f.w / 2, f.y - f.w * .33);
+  let h = '';
+  if (ad.has('balloons')) { const x = Math.min(-1, box.x0 - 4), y = box.y0 - 2; h += p('L_balloons', x, y, 31, 1); grow(x, x + 31, y); }
+  h += p(wrap, wL, wTop, wW, 2);
+  // Layers: the whole wrap (its back), the flowers (above the rim, below it only inside the wrap's
+  // silhouette), then the wrap again clipped to its front fold, which covers the stems and the lower blooms.
+  // T.clip traces the front fold of each wrap picture (S, M, L), in % of the picture.
+  const O = 100, rimY = wTop + T.rim * wH + O;
+  const mk = `linear-gradient(#000,#000) 0 0/100% ${rimY}cqw no-repeat,url(${IMG[wrap]}) ${wL + O}cqw ${wTop + O}cqw/${wW}cqw auto no-repeat`;
+  h += `<div class="bqFl" style="-webkit-mask:${mk};mask:${mk}">` + fl.map(f => p('L_' + f.id, f.x - f.w / 2 + O, f.y - f.w * .33 + O, f.w, 3)).join('') + '</div>';
+  h += p(wrap, wL, wTop, wW, 4, 'front', `clip-path:polygon(${T.clip})`);
+  const bw = T.bow * wW;
+  const vw = T.id === 's' ? 36 * gw : .42 * wW;
+  if (vase) h += p('L_vase', 50 - vw / 2, wTop + T.vase * wH, vw, 5);
+  if (o.bow !== false) h += p('L_bow_' + (L.bow.includes(RIBS[o.rib]?.code) ? RIBS[o.rib].code : 'pink'), 50 - bw / 2, wTop + (vase ? T.vase - .03 : T.knot) * wH - .36 * bw, bw, 6); // knot sits where the wrap gathers at the stems
+  if (ad.has('bear')) { const x = Math.min(0, wL - 25); h += p('L_bear', x, 78, 27, 7); grow(x, x + 27, 78); }
+  const right = Math.max(73, wL + wW - 2);
+  if (ad.has('candles')) { const x = right + (ad.has('choc') ? 5 : 8); h += p('L_candles', x, ad.has('choc') ? 66 : 82, 15, 5); grow(x, x + 15, 66); }
+  if (ad.has('choc')) { h += p('L_choc', right, 88, 25, 7); grow(right, right + 25, 88); }
+  // zoom out to fit everything into the stage, anchored at the bottom
+  const z = Math.min(1, 96 / (box.x1 - box.x0), 106 / (112 - box.y0));
+  const shift = z < 1 ? 50 - (box.x0 + box.x1) / 2 : 0;
+  const badge = N > 15 ? `<span class="bqBadge">${N} шт.</span>` : '';
+  return `<div class="bqStage" role="img" aria-label="Превью вашего букета"><div class="bqWorld" style="transform:scale(${z.toFixed(3)}) translateX(${shift.toFixed(1)}cqw)">${h}</div>${badge}${N ? '' : '<span class="bqEmpty">Добавьте цветы — букет соберётся здесь</span>'}</div>`;
+}
+
+// preview shows only the bouquet: bow from step 2; add-ons are listed in the receipt, not drawn
+IMG.L_card = 'data:image/svg+xml,' + '%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20160%22%3E%3Cg%20transform%3D%22rotate%28-6%20100%2080%29%22%3E%3Crect%20x%3D%2252%22%20y%3D%2222%22%20width%3D%2296%22%20height%3D%22120%22%20rx%3D%226%22%20fill%3D%22%23FFFDF8%22%20stroke%3D%22%23E7DCCB%22%20stroke-width%3D%222%22/%3E%3Crect%20x%3D%2260%22%20y%3D%2230%22%20width%3D%2280%22%20height%3D%22104%22%20rx%3D%223%22%20fill%3D%22none%22%20stroke%3D%22%238FAF92%22%20stroke-width%3D%221.5%22%20stroke-dasharray%3D%223%203%22/%3E%3Cpath%20d%3D%22M100%2070c-6-10-22-8-22%204%200%2010%2014%2018%2022%2026%208-8%2022-16%2022-26%200-12-16-14-22-4z%22%20fill%3D%22%23F2B8BC%22/%3E%3Cpath%20d%3D%22M76%20112h48M84%20120h32%22%20stroke%3D%22%23C9B9A3%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E';
+// The picture of a placed order is drawn from its own composition, like the preview. An item that has left the
+// showcase cannot be drawn: then the stock picture stays.
+function orderPic(o) {
+  const by = (list, id) => list.find(x => x.uid === id), q = {}, ad = []; let wrap, rib = -1;
+  for (const i of o.parts || []) {
+    if (i.type === 'flower') { const f = by(FLOWERS, i.id); if (f) q[f.id] = (q[f.id] || 0) + i.qty; }
+    else if (i.type === 'wrapping') wrap = by(WRAPS, i.id)?.id;
+    else if (i.type === 'ribbon') rib = RIBS.findIndex(r => r.uid === i.id);
+    else if (i.type === 'addon') { const a = by(ADDS, i.id); if (a) ad.push(a.id); }
+  }
+  if (!Object.keys(q).length || !wrap) return `<img src="${IMG.bouquet}" alt="">`;
+  return `<span class="pic">${bqStage({q, wrap, rib: Math.max(0, rib), bow: true, adds: ad})}</span>`;
+}
+const liveBq = step => bqStage({q:S.q, wrap:S.wrap, rib:S.rib, bow:step >= 2, adds:[]});
+
+let FLOWERS = [
+  {id:'rose',stock:300,name:'Роза Pink',price:250,tags:['Розы','Пастельные']},
+  {id:'hydr',stock:25,name:'Гортензия',price:780,tags:['Пастельные']},
+  {id:'lily',stock:60,name:'Лилия',price:650,tags:['Лилии']},
+  {id:'alst',stock:80,name:'Альстромерия',price:350,tags:['Пастельные']},
+  {id:'ranun',stock:70,name:'Ранункулюс',price:290,tags:['Сезонные']},
+  {id:'peony',stock:40,name:'Пион',price:590,tags:['Сезонные','Пастельные']},
+  {id:'eust',stock:90,name:'Эустома',price:320,tags:['Пастельные']},
+  {id:'tulip',stock:150,name:'Тюльпан',price:180,tags:['Сезонные']}];
+let WRAPS = [{id:'kraft',name:'Крафт',price:0,col:'#C9A27A'},{id:'matte',name:'Матовая',price:300,col:'#F2C4C6'},{id:'clear',name:'Прозрачная',price:300,col:'linear-gradient(135deg,#F4F6F8,#E4E9EE 50%,#F7F8FA)'},{id:'fabric',name:'Тканевая',price:500,col:'#E6D9C3'}];
+let RIBS = [{code:'coral',n:'коралловая',c:'#E88265'},{code:'pink',n:'нежно-розовая',c:'#F7B3B8'},{code:'cream',n:'кремовая',c:'#F6D08F'},{code:'blue',n:'голубая',c:'#A9D3F5'},{code:'green',n:'зелёная',c:'#5E8162'},{code:'lilac',n:'сиреневая',c:'#BF73C9'}];
+let ADDS = [{id:'card',name:'Открытка',price:0},{id:'vase',name:'Ваза',price:1290},{id:'choc',name:'Шоколад, 100 г',price:590},{id:'candles',name:'Свечи, 7 шт.',price:450},{id:'balloons',name:'Шары, 7 шт.',price:690},{id:'bear',name:'Мягкая игрушка',price:990}];
+const STEPS = ['flowers','wrap','card','delivery','checkout'], STEPN = ['Цветы','Упаковка','Дополнения','Доставка','Оформление'];
+const ST_C = ['Ожидает оплаты','Принят','Собирается','Собран','Передан в доставку','Доставлен'], ST_P = ['Ожидает оплаты','Принят','Собирается','Собран','Выдан'];
+const BADGE = {'Ожидает оплаты':'gray','Принят':'blue','Собирается':'yellow','Собран':'yellow','Передан в доставку':'blue','Доставлен':'green','Выдан':'green','Отменён':'red'};
+const SLOTS = ['10:00–13:00','13:00–16:00','16:00–19:00','19:00–22:00'], SLOT_CODES = ['10-13','13-16','16-19','19-22'];
+
+const day = off => { const d = new Date(); d.setDate(d.getDate() + off); return d; };
+const dLong = d => d.toLocaleDateString('ru-RU', {day:'numeric', month:'long'});
+const blank = () => ({q:{}, wrap:'kraft', rib:1, text:'', adds:[], type:'courier', addr:'', day:1, slot:1, rname:'', phone:'', comment:'', promo:'', promoOk:false, promoPct:10, idem:'', filter:'Все', maxStep:1});
+let S = blank(), ORDERS = [], sel = null, tab = 'all';
+/* Аккаунт, адреса и заказы живут на сервере (Account, Order). Здесь только то, что сайт показывает вошедшему,
+   и собираемый букет (он хранится в браузере, пока заказ не оформлен). */
+const GUEST = () => ({first:'', last:'', phone:'', birth:'', email:'', role:'', id:''});
+let PROF = GUEST(), ADDR = [];
+try { const d = JSON.parse(localStorage.getItem('bloomy-v3') || 'null'); if (d) S = Object.assign(blank(), d.S); } catch (e) {}
+const save = () => { try { localStorage.setItem('bloomy-v3', JSON.stringify({S})); } catch (e) {} };
+let RET = null;
+const fullAddr = a => [a.addr, a.flat && 'кв. ' + a.flat].filter(Boolean).join(', ');
+
+const calc = () => {
+  const fl = FLOWERS.filter(f => S.q[f.id] > 0).map(f => ({...f, n:S.q[f.id]}));
+  const flSum = fl.reduce((a, f) => a + f.price * f.n, 0);
+  const w = WRAPS.find(x => x.id === S.wrap) || WRAPS[0] || {id:'', name:'', price:0, col:'#eee'};
+  const ad = ADDS.filter(a => S.adds.includes(a.id));
+  const bouquet = flSum + w.price + ad.reduce((a, x) => a + x.price, 0);
+  const delivery = S.type === 'courier' ? 300 : 0;
+  const discount = S.promoOk ? Math.floor(Math.round(bouquet * 100) * (S.promoPct || 10) / 100) / 100 : 0;
+  return {fl, flSum, w, ad, bouquet, delivery, discount, total: bouquet + delivery - discount, count: fl.reduce((a, f) => a + f.n, 0)};
+};
+const MAX_FL = 121;
+const flTotal = () => FLOWERS.reduce((a, f) => a + (S.q[f.id] || 0), 0);
+const room = id => Math.max(0, Math.min(FLOWERS.find(f => f.id === id).stock - (S.q[id] || 0), MAX_FL - flTotal()));
+const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return n + ' ' + (m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c); };
+
+function limitMsg(id) {
+  const f = FLOWERS.find(x => x.id === id);
+  toast(flTotal() >= MAX_FL ? `В одном букете максимум ${MAX_FL} ${plural(MAX_FL, 'цветок', 'цветка', 'цветков').split(' ')[1]}` : `${f.name}: на складе только ${f.stock} шт.`);
+}
+document.addEventListener('change', e => {
+  const el = e.target.closest('[data-qty]'); if (!el) return;
+  const id = el.dataset.qty, cur = S.q[id] || 0, want = Math.max(0, Math.floor(+el.value || 0)), max = cur + room(id);
+  S.q[id] = Math.min(want, max); if (want > max) limitMsg(id); save(); rFlowers();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('[data-qty]')) e.target.blur(); });
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 3200); }
+
+function stepper() {
+  for (const nav of $$('.stepper')) {
+    const cur = +nav.dataset.step;
+    nav.innerHTML = STEPN.map((n, i) => `<button ${i + 1 > S.maxStep ? 'disabled' : ''} class="${i + 1 < cur ? 'done' : ''}${i + 1 === cur ? ' done cur' : ''}" data-go="${STEPS[i]}">${i + 1}.<span> ${n}</span></button>`).join('');
+  }
+}
+
+function aside(step) {
+  const c = calc(), el = $(`[data-aside="${step}"]`); if (!el) return;
+  const lines = [];
+  if (step === 1) c.fl.forEach(f => lines.push([`${f.name} × ${f.n}`, rub(f.price * f.n)]));
+  else lines.push([`Цветы, ${plural(c.count, 'шт.', 'шт.', 'шт.')}`, rub(c.flSum)]);
+  if (step >= 2) { lines.push([`Упаковка ${c.w.name.toLowerCase()}`, rub(c.w.price)]); lines.push([`Лента ${RIBS[S.rib].n}`, rub(0)]); }
+  if (step >= 3) { c.ad.forEach(a => lines.push([a.name, rub(a.price)])); }
+  if (step >= 4) lines.push([S.type === 'courier' ? 'Доставка курьером' : 'Самовывоз', rub(c.delivery)]);
+  const total = step >= 4 ? c.bouquet + c.delivery : c.bouquet;
+  const thumbs = (step === 2 ? '' : liveBq(step)) + (step === 1 ? `<div class="cap"><div class="capT"><span>В букете ${plural(c.count, 'цветок', 'цветка', 'цветков')}</span><span>макс. ${MAX_FL}</span></div><div class="capB"><i style="width:${Math.min(100, c.count / MAX_FL * 100)}%"></i></div>${c.count >= MAX_FL ? '<small>Это максимум для одного букета. Для большего заказа соберите второй букет.</small>' : ''}</div>` : '');
+  const can = c.count > 0;
+  el.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:16px"><h3>Ваш букет</h3>${thumbs}
+    ${c.count ? lines.map(([a, b]) => `<div class="ln"><span>${esc(a)}</span><b>${b}</b></div>`).join('') : '<div class="empty">Пока пусто: добавьте хотя бы один цветок</div>'}
+    <div class="hr"></div><div class="tot"><small>Итого</small><b>${rub(total)}</b></div>
+    <button class="btn wide" data-next="${step}" ${can ? '' : 'disabled'}>Продолжить <span aria-hidden="true">›</span></button>
+    ${step > 1 ? `<button class="link" data-go="${STEPS[step - 2]}" style="color:var(--mu)">Назад</button>` : ''}
+    <div class="center">Шаг ${step} из 5</div></div>`;
+}
+
+function rFlowers() {
+  $('#chips').innerHTML = ['Все', 'Розы', 'Лилии', 'Сезонные', 'Пастельные'].map(t => `<button class="chip ${S.filter === t ? 'on' : ''}" data-filter="${t}">${t}</button>`).join('');
+  $('#flGrid').innerHTML = FLOWERS.filter(f => S.filter === 'Все' || f.tags.includes(S.filter)).map(f => { const n = S.q[f.id] || 0; return `
+    <div class="fl ${n ? 'sel' : ''}"><img src="${imgOf(f)}" alt="${esc(f.name)}"><div><b>${esc(f.name)}</b><small>${rub(f.price)} / шт.</small><small class="stk ${f.stock - n ? 'warn' : 'out'}">${f.stock - n > 20 ? '&nbsp;' : f.stock - n ? 'в наличии ещё ' + (f.stock - n) : 'все в букете'}</small></div>
+    <div class="ctr"><button class="rnd minus" data-dec="${f.id}" ${n ? '' : 'disabled'} aria-label="Убрать ${esc(f.name)}">−</button><input class="qty" type="number" inputmode="numeric" min="0" max="${n + room(f.id)}" value="${n}" data-qty="${f.id}" aria-label="Количество: ${esc(f.name)}"><button class="rnd" data-inc="${f.id}" ${room(f.id) ? '' : 'disabled'} aria-label="Добавить ${esc(f.name)}">+</button></div></div>`; }).join('');
+  aside(1);
+}
+function rWrap() {
+  $('#wraps').innerHTML = WRAPS.map(w => `<button class="wr ${S.wrap === w.id ? 'sel' : ''}" data-wrap="${w.id}" aria-pressed="${S.wrap === w.id}"><span class="ck">✓</span><span class="sw" style="background:${w.col}"></span><b>${w.name}</b><small>${w.price ? '+ ' + rub(w.price) : 'Бесплатно'}</small></button>`).join('');
+  $('#ribs').innerHTML = RIBS.map((r, i) => `<button class="rib ${S.rib === i ? 'sel' : ''}" style="background:${r.c}" data-rib="${i}" role="radio" aria-checked="${S.rib === i}" aria-label="Лента ${r.n}"></button>`).join('');
+  $('#bqBig').innerHTML = liveBq(2);
+  aside(2);
+}
+function rCard() {
+  const ta = $('#cardText'); if (document.activeElement !== ta) ta.value = S.text;
+  $('#cardBox').hidden = !S.adds.includes('card');
+  $('#cardCnt').textContent = `${S.text.length} / 200`;
+  $('#adds').innerHTML = ADDS.map(a => { const on = S.adds.includes(a.id); return `<button class="ad ${on ? 'sel' : ''}" data-add="${a.id}" aria-pressed="${on}"><img class="adL" src="${imgOf(a, 'L_')}" alt=""><b>${a.name}</b><span class="ctr"><small>${rub(a.price)}</small><i aria-hidden="true">${on ? '✓' : '+'}</i></span></button>`; }).join('');
+  aside(3);
+}
+function rDelivery() {
+  $$('.seg button').forEach(b => b.classList.toggle('on', b.dataset.type === S.type));
+  if (!S.addr && ADDR.length) S.addr = fullAddr(ADDR.find(a => a.def) || ADDR[0]);
+  if (!S.rname && PROF.first) S.rname = PROF.first;
+  if (!S.phone && PROF.phone) S.phone = PROF.phone;
+  $('#courierOnly').hidden = S.type !== 'courier'; $('#pickupOnly').hidden = S.type !== 'pickup';
+  $('#savedAddr').hidden = S.type !== 'courier' || !ADDR.length;
+  $('#savedAddr').innerHTML = ADDR.map(a => `<button type="button" class="chip ${S.addr === fullAddr(a) ? 'on' : ''}" data-pick="${a.id}">${esc(a.title)}</button>`).join('') + '<button type="button" class="chip" data-go="addresses">+ Адрес</button>';
+  for (const [id, k] of [['#addr', 'addr'], ['#rname', 'rname'], ['#phone', 'phone'], ['#comment', 'comment']]) if (document.activeElement !== $(id)) $(id).value = S[k];
+  $('#days').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(o => { const d = day(o); const t = o === 0 ? 'Сегодня' : o === 1 ? 'Завтра' : d.toLocaleDateString('ru-RU', {weekday:'short'}); return `<button type="button" class="pill ${S.day === o ? 'on' : ''}" data-day="${o}">${d.getDate()}<small>${t}</small></button>`; }).join('');
+  $('#slots').innerHTML = SLOTS.map((t, i) => { const ok = slotAvail(S.day, i); return `<button type="button" class="pill ${S.slot === i && ok ? 'on' : ''}" data-slot="${i}" ${ok ? '' : 'disabled'}>${t}${ok ? '' : '<small>недоступно</small>'}</button>`; }).join('');
+  loadSlots(S.day);
+  aside(4);
+}
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const SLOT_AV = {};   // date -> [true/false x4] from GET /orders/slots (needs a signed-in buyer)
+// Without an answer from Order (a guest, or before it arrives): a slot is free if it starts in 2+ hours.
+const slotAvail = (off, i) => {
+  const a = SLOT_AV[ymd(day(off))]; if (a) return a[i];
+  if (off > 0) return true;
+  const n = new Date(); return [10, 13, 16, 19][i] * 60 >= n.getHours() * 60 + n.getMinutes() + 120;
+};
+const slotOk = () => slotAvail(S.day, S.slot);
+async function loadSlots(off) {
+  const date = ymd(day(off)); if (!AUTH.token || SLOT_AV[date] || SLOT_AV.busy === date) return;
+  SLOT_AV.busy = date;
+  try {
+    const r = await http('GET', '/orders/slots?date=' + date);
+    SLOT_AV[date] = SLOT_CODES.map(c => !!r.find(x => x.slot === c)?.available);
+    if (current() === 'delivery') rDelivery();
+  } catch (e) { /* the fallback above stays */ } finally { SLOT_AV.busy = ''; }
+}
+function validDelivery() {
+  const r = {fAddr: S.type === 'courier' && S.addr.trim().length < 5, fSlot: !slotOk(), fName: !S.rname.trim(), fPhone: S.phone.replace(/\D/g, '').length !== 11};
+  for (const [k, v] of Object.entries(r)) $('#' + k).classList.toggle('err', v);
+  return !Object.values(r).some(Boolean);
+}
+function rCheckout() {
+  const c = calc();
+  const comp = [c.fl.map(f => `${f.name} × ${f.n}`).join(', '), `Упаковка ${c.w.name.toLowerCase()}, лента ${RIBS[S.rib].n}`, ...(() => { const o = c.ad.filter(a => a.id !== 'card'); return o.length ? ['Дополнения: ' + o.map(a => a.name.toLowerCase()).join(', ')] : []; })(), ...(S.adds.includes('card') ? [S.text.trim() ? `Открытка: «${S.text.length > 48 ? S.text.slice(0, 48) + '…' : S.text}»` : 'Открытка без текста'] : [])]; if (comp.length === 2) comp.push('Без дополнений');
+  $('#coMain').innerHTML = `
+    <div class="card"><div class="bq"><span class="pic">${bqStage({q:S.q, wrap:S.wrap, rib:S.rib, bow:true, adds:S.adds})}</span><div style="flex:1"><div class="hd"><b>Авторский букет</b><button class="link" data-go="flowers">Изменить</button></div>${comp.map(x => `<p>${esc(x)}</p>`).join('')}<div class="price">${rub(c.bouquet)}</div></div></div></div>
+    <div class="card"><div class="hd"><b>${S.type === 'courier' ? 'Доставка курьером' : 'Самовывоз из мастерской'}</b><button class="link" data-go="delivery">Изменить</button></div>
+      <div style="font-weight:500">${dLong(day(S.day))}, ${SLOTS[S.slot]}</div>${S.type === 'courier' ? `<p class="muted" style="margin:4px 0 0;font-size:14px">${esc(S.addr)}</p>` : ''}<p class="muted" style="margin:2px 0 0;font-size:14px">Получатель: ${esc(S.rname)}, ${esc(S.phone)}</p></div>
+    <div class="card"><div class="hd"><b>Оплата</b></div><div class="pay"><span class="radio"></span><div><b style="font-weight:600">СБП</b><div class="muted" style="font-size:14px">Оплата в приложении вашего банка по QR-коду или ссылке</div></div></div></div>`;
+  $('#coAside').innerHTML = `<h3>Итого к оплате</h3>
+    <div><b style="font-size:15px">Промокод</b><form class="promo" id="promoF" style="margin-top:8px"><div class="inp ${S.promoOk ? 'ok' : ''}"><input id="promo" value="${esc(S.promo)}" placeholder="Например, LOVE10" aria-label="Промокод" ${S.promoOk ? 'readonly' : ''}></div><button>${S.promoOk ? 'Убрать' : 'Применить'}</button></form><div class="msg" id="promoMsg">${S.promoOk ? `<span class="msg ok">Скидка ${S.promoPct}% на букет применена</span>` : ''}</div></div>
+    <div class="ln"><span>Букет и дополнения</span><b>${rub(c.bouquet)}</b></div>
+    <div class="ln"><span>${S.type === 'courier' ? 'Доставка' : 'Самовывоз'}</span><b>${rub(c.delivery)}</b></div>
+    ${c.discount ? `<div class="ln green"><span>Скидка ${S.promoPct}%</span><b>−${rub(c.discount)}</b></div>` : ''}
+    <div class="hr"></div><div class="tot"><small>Итого</small><b>${rub(c.total)}</b></div>
+    <button class="btn wide" id="pay">${AUTH.token ? 'Оформить заказ' : 'Войти и оформить'} <span aria-hidden="true">›</span></button>${AUTH.token ? '' : '<div class="center">Чтобы следить за заказом, нужен аккаунт</div>'}
+    <div class="center">Цветы и время доставки резервируются, пока идёт оплата</div>
+    <button class="link" data-go="delivery" style="color:var(--mu)">Назад</button><div class="center">Шаг 5 из 5</div>`;
+}
+
+const steps = o => o.type === 'courier' ? ST_C : ST_P;
+const tl = o => { const list = steps(o); if (o.status === 'Отменён') { const k = list.indexOf(o.cancelAt || 'Принят'); return `<div class="tl cancel">${list.slice(0, k + 1).map((s, i) => `<div class="${i < k ? 'pass' : ''}"><i>${i < k ? '✓' : ''}</i>${s}</div>`).join('')}<div class="cur"><i></i>Отменён</div></div>`; }
+  const k = list.indexOf(o.status); return `<div class="tl">${list.map((s, i) => `<div class="${i < k ? 'pass' : i === k ? 'cur' : ''}"><i>${i < k ? '✓' : ''}</i>${s}</div>`).join('')}</div>`; };
+const fin = o => ['Доставлен', 'Выдан', 'Отменён'].includes(o.status);
+const canCancel = o => ['Ожидает оплаты', 'Принят', 'Собирается', 'Собран'].includes(o.status);
+const total = o => o.bouquet + o.delivery - o.discount;
+
+function rDone() {
+  const o = ORDERS.find(x => x.num === sel) || ORDERS[0]; if (!o) return;
+  const wait = o.raw === 'awaiting_payment' || o.raw === 'payment_timeout';
+  $('#doneBox').innerHTML = `<img src="${IMG.lilyok}" alt="Розовая лилия"><h1>Заказ оформлен</h1>
+    <p class="muted" style="max-width:520px;margin:0 auto">${wait ? 'Ждём подтверждение оплаты от банка. Статус обновится сам, как только оплата пройдёт.' : 'Оплата прошла успешно. Флорист скоро начнёт собирать ваш букет, а статус можно отслеживать в «Моих заказах».'}</p>
+    <div class="facts"><div><small>Номер заказа</small><b>№ ${o.num}</b></div><div><small>${o.type === 'courier' ? 'Дата доставки' : 'Самовывоз'}</small><b>${o.date}, ${o.slot}</b></div><div><small>${wait ? 'К оплате' : 'Оплачено'}</small><b>${rub(total(o))}</b></div></div>
+    ${tl(o)}<span class="live">Статус обновляется автоматически</span>
+    <div class="row" style="justify-content:center;margin-top:26px">${o.raw === 'awaiting_payment' ? `<button class="btn" data-bank="${o.id}">Перейти к оплате <span aria-hidden="true">›</span></button>` : ''}<button class="btn ${o.raw === 'awaiting_payment' ? 'out' : ''}" data-go="orders" data-sel="${o.num}">К моим заказам <span aria-hidden="true">›</span></button>${canCancel(o) ? `<button class="btn out" data-cancel="${o.num}">Отменить заказ</button>` : ''}</div>`;
+}
+// ---- the bank page: a payment waits for the buyer, who confirms or refuses it (POST /orders/{id}/pay/...) ----
+let BANK = null, bankTimer = null;
+const PAY_WINDOW = 5 * 60e3;   // Order voids a payment that hangs longer (board, 5b)
+function qrSvg(seed) {          // a picture, not a real QR code: three finder squares and a pattern from the order id
+  let h = 2166136261; for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  const n = 25, cell = [], isEye = (x, y) => (x < 8 && y < 8) || (x >= n - 8 && y < 8) || (x < 8 && y >= n - 8);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+    if (!isEye(x, y) && h % 100 < 48) cell.push(`<rect x="${x}" y="${y}" width="1" height="1"/>`);
+  }
+  const eye = (x, y) => `<path fill-rule="evenodd" d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
+  return `<svg viewBox="0 0 ${n} ${n}" fill="#1d1a16" shape-rendering="crispEdges" role="img" aria-label="QR-код оплаты">${cell.join('')}${eye(0, 0)}${eye(n - 7, 0)}${eye(0, n - 7)}</svg>`;
+}
+function rBank() {
+  clearInterval(bankTimer);
+  const o = ORDERS.find(x => x.id === BANK);
+  if (!o) { location.hash = 'orders'; return; }
+  if (o.raw !== 'awaiting_payment') {   // the answer came (an event, another tab, the five minutes ran out)
+    sel = o.num; go(o.paid ? 'done' : 'orders'); return;
+  }
+  const end = o.created + PAY_WINDOW;
+  $('#bankBox').innerHTML = `<div class="bk"><i></i>Оплата по СБП</div>
+    <div class="sum">${rub(total(o))}</div><div class="muted">Заказ № ${o.num} · Bloomy</div>
+    <div class="qr">${qrSvg(o.id)}</div>
+    <div class="left" id="bankLeft"></div>
+    <div class="btns"><button class="btn wide" data-pay-yes>Оплатить ${rub(total(o))}</button><button class="btn out wide" data-pay-no>Отклонить платёж</button></div>
+    <div class="sm">Имитация банка: деньги не списываются. Если не подтвердить оплату за 5 минут, заказ отменится сам, а цветы вернутся в наличие.</div>`;
+  let polled = 0;
+  const tick = () => {
+    const ms = end - Date.now(), el = $('#bankLeft'); if (!el) return clearInterval(bankTimer);
+    if (ms > 0) { const s = Math.ceil(ms / 1000); el.className = 'left'; el.innerHTML = `Платёж ждёт подтверждения: <b>${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</b>`; return; }
+    el.className = 'left late'; el.innerHTML = '<b>Время вышло.</b> Проверяем платёж…';
+    if (Date.now() - polled > 3000) { polled = Date.now(); refreshOrder(o.id); }
+  };
+  tick(); bankTimer = setInterval(tick, 1000);
+}
+async function bankAnswer(yes, btn) {
+  const o = ORDERS.find(x => x.id === BANK); if (!o) return;
+  $$('#bankBox button').forEach(b => b.disabled = true); busy(btn, yes ? 'Проводим оплату…' : 'Отклоняем…');
+  try {
+    const n = mapOrder(await http('POST', `/orders/${o.id}/pay/${yes ? 'confirm' : 'decline'}`));
+    n.cancelAt = o.status; ORDERS[ORDERS.indexOf(o)] = n; sel = n.num;
+    if (n.raw === 'cancelled') toast(`Заказ № ${n.num} отменён: ${yes ? 'время на оплату вышло' : 'оплата отклонена'}`);
+    go(n.raw === 'cancelled' ? 'orders' : 'done');
+  } catch (err) {
+    toast(errText(err)); await refreshOrder(o.id);
+    if (current() === 'bank') rBank();
+  }
+}
+
+function rOrders() {
+  const act = ORDERS.filter(o => !fin(o)), dn = ORDERS.filter(fin);
+  $('#tabs').innerHTML = [['all', 'Все', ORDERS.length], ['act', 'Активные', act.length], ['fin', 'Завершённые', dn.length]].map(([k, t, n]) => `<button class="${tab === k ? 'on' : ''}" data-tab="${k}">${t} · ${n}</button>`).join('');
+  const list = tab === 'all' ? ORDERS : tab === 'act' ? act : dn;
+  if (!list.find(o => o.num === sel)) sel = list[0]?.num;
+  $('#olist').innerHTML = list.length ? list.map(o => `<button class="oi ${o.num === sel ? 'sel' : ''}" data-order="${o.num}">${orderPic(o)}<div style="flex:1"><div class="top"><b>№ ${o.num}</b><span class="badge st-${BADGE[o.status]}">${o.status}</span></div><p>Авторский букет</p><p>${o.date}, ${o.slot} · ${o.type === 'courier' ? 'Курьером' : 'Самовывоз'}</p><div class="price" style="font-size:20px">${rub(total(o))}</div></div></button>`).join('') : '<div class="card noo">Здесь пока пусто</div>';
+  const o = ORDERS.find(x => x.num === sel);
+  $('#odet').innerHTML = !o ? '' : `<div class="card det">
+    <div class="h"><b>Заказ № ${o.num}</b><span class="badge st-${BADGE[o.status]}">${o.status}</span></div>
+    <p>Оформлен ${new Date(o.created).toLocaleString('ru-RU', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'})}${o.paid ? ' · оплачен по СБП' : ''}</p>
+    ${tl(o)}${fin(o) ? '' : '<span class="live">Статус обновляется автоматически, обновлять страницу не нужно</span>'}
+    ${o.note ? `<div class="note">${esc(o.note)}</div>` : ''}
+    <div class="hr"></div>
+    <div class="comp">${orderPic(o)}<div><div class="sub">Авторский букет</div>${o.items.map(i => `<p>${esc(i)}</p>`).join('')}</div></div>
+    <div><div class="sub">${o.type === 'courier' ? 'Доставка' : 'Самовывоз'}</div><div style="font-weight:500">${o.date}, ${o.slot}</div>${o.type === 'courier' ? `<p>${esc(o.addr)}</p>` : '<p>Мастерская Bloomy</p>'}<p>Получатель: ${esc(o.rname)}, ${esc(o.phone)}</p></div>
+    <div class="hr"></div>
+    <div class="ln"><span>Букет и дополнения</span><b>${rub(o.bouquet)}</b></div><div class="ln"><span>Доставка</span><b>${rub(o.delivery)}</b></div>${o.discount ? `<div class="ln green"><span>Скидка</span><b>−${rub(o.discount)}</b></div>` : ''}
+    <div class="ln" style="font-size:17px;color:var(--ink)"><span>Итого</span><b style="font-size:22px">${rub(total(o))}</b></div>
+    ${fin(o) ? '' : `<div class="row">${o.raw === 'awaiting_payment' ? `<button class="btn" data-bank="${o.id}">Оплатить ${rub(total(o))}</button>` : ''}<button class="btn out" data-cancel="${o.num}" ${canCancel(o) ? '' : 'disabled'}>Отменить заказ</button><span class="muted" style="font-size:14px">${canCancel(o) ? 'Отменить можно, пока курьер не выехал' : 'Курьер уже в пути, отменить заказ нельзя'}</span></div>`}</div>`;
+  const n = act.length; $('#ordCnt').hidden = !n; $('#ordCnt').textContent = n;
+}
+
+function render() {
+  const v = current();
+  stepper();
+  ({flowers: rFlowers, wrap: rWrap, card: rCard, delivery: rDelivery, checkout: rCheckout, done: rDone, bank: rBank, orders: rOrders, account: rAccount, addresses: rAddr, security: rSec, florist: rFlorist, admin: rAdmin})[v]?.();
+  if (v !== 'orders') { const n = ORDERS.filter(o => !fin(o)).length; $('#ordCnt').hidden = !n; $('#ordCnt').textContent = n; }
+  if (ACC.includes(v)) rSide(v);
+  if (v === 'register') $('#rgRules').innerHTML = rulesHtml($('#rgPass').value);
+  $('#authArea').innerHTML = AUTH.token
+    ? `<button class="prof ${ACC.includes(v) && v !== 'orders' ? 'on' : ''}" data-go="account" aria-label="Личный кабинет"><i>${esc((PROF.first || 'Г')[0].toUpperCase())}</i><span>${esc(PROF.first || 'Профиль')}</span></button>`
+    : `<button class="hlink ${v === 'login' ? 'on' : ''}" data-go="login">Войти</button><button class="btn sm ${v === 'register' ? '' : 'out'}" data-go="register">Регистрация</button>`;
+  const staff = isStaff();
+  $$('.nav [data-nav]').forEach(b => { const k = b.dataset.nav;
+    b.hidden = (staff && ['build', 'orders', 'info', 'about'].includes(k)) || (k === 'florist' && AUTH.role !== 'florist') || (k === 'admin' && AUTH.role !== 'admin');
+    b.classList.toggle('on', (k === 'orders' && v === 'orders') || (k === 'build' && STEPS.includes(v)) || k === v); });
+}
+const ACC = ['account', 'orders', 'addresses', 'security'];
+const VIEWS = ['home', ...STEPS, 'done', 'bank', ...ACC, 'login', 'register', 'florist', 'admin'];
+const isStaff = () => AUTH.role === 'florist' || AUTH.role === 'admin';
+const current = () => { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : 'home'; };
+function show() {
+  let v = current();
+  const si = STEPS.indexOf(v);
+  if (si >= 0 && si + 1 > S.maxStep && !isStaff()) { location.hash = STEPS[S.maxStep - 1]; return; }
+  if ((ACC.includes(v) || v === 'done' || v === 'bank' || v === 'florist' || v === 'admin') && !AUTH.token) { RET = v; location.hash = 'login'; return; }
+  if (isStaff() && (si >= 0 || ['home', 'orders', 'addresses', 'done', 'bank'].includes(v))) { location.hash = AUTH.role; return; }
+  if ((v === 'florist' || v === 'admin') && AUTH.role !== v) { location.hash = 'home'; return; }
+  if (v === 'done' && !ORDERS[0]) { location.hash = 'orders'; return; }
+  if (v === 'bank' && !ORDERS.find(o => o.id === BANK && o.raw === 'awaiting_payment')) { location.hash = 'orders'; return; }
+  if ((v === 'login' || v === 'register') && AUTH.token) { location.hash = isStaff() ? AUTH.role : 'account'; return; }
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  render(); window.scrollTo(0, 0);
+}
+function go(v, anchor) { if (current() === v) { show(); } else location.hash = v; if (anchor) setTimeout(() => document.getElementById(anchor)?.scrollIntoView({behavior:'smooth'}), 60); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const d = t.dataset;
+  if (d.go) { if (d.sel) sel = d.sel; go(d.go, d.anchor); return; }
+  if (d.inc) { if (!room(d.inc)) { limitMsg(d.inc); return; } S.q[d.inc] = (S.q[d.inc] || 0) + 1; save(); rFlowers(); return; }
+  if (d.dec) { S.q[d.dec] = Math.max(0, (S.q[d.dec] || 0) - 1); save(); rFlowers(); return; }
+  if (d.filter) { S.filter = d.filter; rFlowers(); return; }
+  if (d.wrap) { S.wrap = d.wrap; save(); rWrap(); return; }
+  if (d.rib) { S.rib = +d.rib; save(); rWrap(); return; }
+  if (d.add) { S.adds = S.adds.includes(d.add) ? S.adds.filter(x => x !== d.add) : [...S.adds, d.add]; save(); rCard(); return; }
+  if (d.type) { S.type = d.type; save(); rDelivery(); return; }
+  if (d.day) { S.day = +d.day; if (!slotOk()) S.slot = [0, 1, 2, 3].find(i => slotAvail(S.day, i)) ?? 1; save(); rDelivery(); return; }
+  if (d.slot) { S.slot = +d.slot; save(); rDelivery(); $('#fSlot').classList.remove('err'); return; }
+  if (d.next) { const n = +d.next; if (n === 4 && !validDelivery()) { toast('Проверьте поля доставки'); return; } S.maxStep = Math.max(S.maxStep, n + 1); save(); go(STEPS[n]); return; }
+  if (d.tab) { tab = d.tab; rOrders(); return; }
+  if (d.order) { sel = d.order; rOrders(); return; }
+  if (d.bank) { BANK = d.bank; go('bank'); return; }
+  if (d.payYes !== undefined) { bankAnswer(true, t); return; }
+  if (d.payNo !== undefined) { bankAnswer(false, t); return; }
+  if (d.cancel) { openCancel(d.cancel); return; }
+  if (d.pick) { const a = ADDR.find(x => x.id === d.pick); if (a) { S.addr = fullAddr(a); save(); rDelivery(); $('#fAddr').classList.remove('err'); } return; }
+  if (d.eye) { const i = document.getElementById(d.eye); const show = i.type === 'password'; i.type = show ? 'text' : 'password'; t.textContent = show ? 'Скрыть' : 'Показать'; return; }
+  if (d.logout !== undefined) { askLogout(); return; }
+  if (d.addAddr !== undefined) { addrForm(); return; }
+  if (d.editAddr) { addrForm(ADDR.find(a => a.id === d.editAddr)); return; }
+  if (d.defAddr) { localStorage.setItem(defAddrKey(), d.defAddr); ADDR.forEach(a => a.def = a.id === d.defAddr); rAddr(); toast('Основной адрес изменён'); return; }
+  if (d.delAddr) { delAddr(d.delAddr); return; }
+  if (d.changeMail !== undefined) { mailFlow(); return; }
+});
+$('#cardText').addEventListener('input', e => { S.text = e.target.value; save(); $('#cardCnt').textContent = `${S.text.length} / 200`; });
+for (const [id, k] of [['#addr', 'addr'], ['#rname', 'rname'], ['#phone', 'phone'], ['#comment', 'comment']]) $(id).addEventListener('input', e => { S[k] = e.target.value; save(); });
+$('#delForm').addEventListener('submit', e => e.preventDefault());
+$('#coAside').addEventListener('submit', async e => { e.preventDefault();
+  if (S.promoOk) { S.promoOk = false; S.promo = ''; save(); rCheckout(); return; }
+  S.promo = $('#promo').value.trim().toUpperCase();
+  if (!S.promo) { $('#promoMsg').innerHTML = '<span class="msg bad">Введите промокод</span>'; return; }
+  if (!AUTH.token) { $('#promoMsg').innerHTML = '<span class="msg bad">Войдите, чтобы применить промокод</span>'; return; }
+  try { const r = await http('POST', '/orders/promo/check', {code: S.promo}); S.promoOk = true; S.promoPct = r.percent; save(); rCheckout(); toast(`Промокод применён: −${r.percent}% на букет`); }
+  catch (err) { S.promoOk = false; $('#promoMsg').innerHTML = `<span class="msg bad">${esc(errText(err))}</span>`; } });
+$('#coAside').addEventListener('click', e => { if (!e.target.closest('#pay')) return; if (!AUTH.token) { RET = 'checkout'; toast('Войдите или зарегистрируйтесь, чтобы оформить заказ'); go('login'); return; } pay(e.target.closest('#pay')); });
+
+// POST /orders: the saga runs inside the request (reserve, pay, confirm). The Idempotency-Key stays the
+// same only while the answer is unknown (no network, a gateway timeout): then a repeat cannot make a
+// second order. After any definite answer the next try is a new order with a new key.
+async function pay(btn) {
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Обрабатываем оплату…';
+  let body;
+  try { body = orderBody(calc()); } catch (e) { return payFail(e); }
+  S.idem = S.idem || uuid(); save();
+  try {
+    const o = await http('POST', '/orders', body, {'Idempotency-Key': S.idem});
+    const m = mapOrder(o); ORDERS.unshift(m); sel = m.num; S = blank(); save();
+    if (m.raw === 'awaiting_payment') { BANK = m.id; go('bank'); } else go('done');
+  } catch (e) { payFail(e); }
+}
+function payFail(e) {
+  if (e.status && e.status !== 502 && e.status !== 504) { S.idem = ''; save(); }
+  if (e.code === 'out_of_stock') { toast('Не хватило цветов: наличие обновлено, измените состав букета'); loadCatalog().then(() => go('flowers')); }
+  else { toast(errText(e)); rCheckout(); }
+  if (e.data?.order_id) loadOrders().then(() => render()).catch(() => {});
+}
+function orderBody(c) {
+  const rib = RIBS[S.rib];
+  if ([...c.fl, c.w, rib, ...c.ad].some(x => !x?.uid)) throw new ApiError(0, 'catalog_offline', 'Каталог не загрузился. Обновите страницу');
+  const size = c.count <= 15 ? 'S' : c.count <= 50 ? 'M' : 'L';   // the size follows the number of flowers (board, O1)
+  const comment = S.comment.trim();
+  return {
+    flowers: c.fl.map(f => ({item_id: f.uid, qty: f.n})),
+    wrapping: {item_id: c.w.uid, size},
+    ribbon: {item_id: rib.uid},
+    addons: c.ad.map(a => ({item_id: a.uid, qty: 1})),
+    card_text: S.adds.includes('card') ? S.text.trim() : '',
+    fulfillment: S.type === 'courier' ? 'delivery' : 'pickup',
+    address_text: S.type === 'courier' ? [S.addr.trim(), comment && `(${comment})`].filter(Boolean).join(' ') : '',
+    recipient_name: S.rname.trim(), recipient_phone: S.phone.trim(),
+    delivery_date: ymd(day(S.day)), slot: SLOT_CODES[S.slot],
+    ...(S.promoOk ? {promo_code: S.promo} : {})
+  };
+}
+
+let cancelNum = null;
+function openCancel(num) {
+  const o = ORDERS.find(x => x.num === num); if (!o || !canCancel(o)) return; cancelNum = num;
+  $('#mInfo').textContent = `Заказ № ${o.num} · Авторский букет · ${rub(total(o))}`;
+  $('#reasons').innerHTML = ['Ошибка при оформлении заказа', 'Заказ не актуален', 'Слишком долгое ожидание', 'Другая причина'].map((r, i) => `<label class="opt"><input type="radio" name="rs" value="${r}" ${i ? '' : 'checked'}>${r}</label>`).join('');
+  $('#modal').classList.add('on'); $('#mBack').focus();
+}
+const closeM = () => { $('#modal').classList.remove('on'); cancelNum = null; };
+$('#mBack').addEventListener('click', closeM);
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeM(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#modal').classList.contains('on')) closeM(); });
+$('#mCancel').addEventListener('click', async () => {
+  const o = ORDERS.find(x => x.num === cancelNum); if (!o) { closeM(); return; }
+  const b = $('#mCancel'); busy(b, 'Отменяем…');
+  const reason = $('input[name=rs]:checked')?.value || '';
+  try {
+    const n = mapOrder(await http('POST', `/orders/${o.id}/cancel`));
+    n.cancelAt = o.status; ORDERS[ORDERS.indexOf(o)] = n;
+    toast(`Заказ № ${n.num} отменён${n.refund === 'pending' ? ', возврат оформлен' : ''}`);
+    void reason; // the API has no field for the reason: it is only a question to the buyer
+  } catch (err) { toast(errText(err)); await refreshOrder(o.id); }
+  idle(b); closeM(); sel = o.num; if (current() !== 'orders') go('orders'); else rOrders();
+});
+
+/* ---------- API: настоящий бэкенд через шлюз (/api/...) ---------- */
+const mask = e => { const [u, d] = e.split('@'); return (u.length > 2 ? u[0] + '•'.repeat(Math.min(u.length - 2, 6)) + u.slice(-1) : u) + '@' + d; };
+const AUTH = {token: null, role: ''};
+let BOOTED = false;
+
+class ApiError extends Error {
+  constructor(status, code, message, data) { super(message); this.status = status; this.code = code; this.data = data; }
+}
+// What the services answer in English (Order) or by code is shown in Russian.
+const ERR_RU = {
+  promo_invalid: 'Такого промокода нет или он истёк', no_flowers: 'Добавьте хотя бы один цветок',
+  too_many_flowers: `В одном букете максимум ${MAX_FL} цветок`, wrap_size_mismatch: 'Размер упаковки не подходит к числу цветов',
+  slot_too_soon: 'Это время уже недоступно, выберите слот позже', bad_slot: 'Выберите время доставки',
+  bad_date: 'Выберите дату доставки: от сегодняшней до недели вперёд', date_too_far: 'Доставка возможна не дальше чем на неделю вперёд',
+  bad_address: 'Укажите адрес доставки', bad_phone: 'Проверьте телефон получателя', bad_recipient: 'Укажите имя получателя',
+  card_too_long: 'Текст открытки: не больше 200 символов', bad_qty: 'Проверьте количество', bad_item: 'Такого товара больше нет, обновите страницу',
+  item_rejected: 'Каталог не принял часть состава, обновите страницу', duplicate_item: 'Один товар указан дважды',
+  pay_not_allowed: 'Заказ уже не ждёт оплаты: он оплачен или отменён', out_of_stock: 'Не хватило цветов в наличии', payment_failed: 'Оплата отклонена. Попробуйте ещё раз',
+  payment_unavailable: 'Платёжный сервис временно недоступен, заказ отменён. Попробуйте позже',
+  catalog_unavailable: 'Каталог временно недоступен, заказ отменён. Попробуйте позже',
+  cancel_not_allowed: 'Этот заказ уже нельзя отменить', advance_not_allowed: 'Этот заказ нельзя перевести дальше',
+  code_too_soon: 'Код уже отправлен. Новый можно запросить через минуту', not_found: 'Не найдено', order_cancelled: 'Заказ отменён', idempotency_key_required: 'Не удалось оформить заказ, обновите страницу'};
+const STATUS_ERR = {0: 'Нет связи с сервером. Проверьте интернет и попробуйте ещё раз', 401: 'Войдите в аккаунт', 403: 'Для этого действия нет прав',
+  429: 'Слишком много запросов. Подождите немного и попробуйте снова', 502: 'Сервис временно недоступен, попробуйте позже',
+  503: 'Сервис временно недоступен, попробуйте позже', 504: 'Сервис долго не отвечает, попробуйте позже'};
+const errText = e => ERR_RU[e.code] || (/[а-яё]/i.test(e.message || '') ? e.message : STATUS_ERR[e.status] || 'Что-то пошло не так. Попробуйте ещё раз');
+
+async function http(method, path, body, headers = {}) {
+  const h = {Accept: 'application/json', ...headers};
+  if (body !== undefined) h['Content-Type'] = 'application/json';
+  if (AUTH.token) h.Authorization = 'Bearer ' + AUTH.token;
+  let res;
+  try { res = await fetch('/api' + path, {method, headers: h, body: body === undefined ? undefined : JSON.stringify(body)}); }
+  catch { throw new ApiError(0, 'network', STATUS_ERR[0]); }
+  const text = await res.text(); let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { /* not JSON (a gateway page) */ }
+  if (!res.ok) {
+    if (res.status === 401 && AUTH.token) expired();
+    throw new ApiError(res.status, data?.error?.code || '', data?.error?.message || res.statusText, data);
+  }
+  return data;
+}
+
+/* The token lives 1 hour (board, A2). It is kept in the browser: localStorage with "remember me", else sessionStorage. */
+const TOKEN_KEY = 'bloomy-token';
+const claims = t => { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch { return {}; } };
+function setSession(token, remember) {
+  AUTH.token = token; AUTH.role = claims(token).role || '';
+  (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, token);
+  (remember ? sessionStorage : localStorage).removeItem(TOKEN_KEY);
+}
+function clearSession() {
+  AUTH.token = null; AUTH.role = ''; sseStop();
+  localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
+  PROF = GUEST(); ADDR = []; ORDERS = []; sel = null;
+}
+function restoreSession() {
+  const t = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY); if (!t) return;
+  const c = claims(t);
+  if (!c.exp || c.exp * 1000 < Date.now() + 30e3) { localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); return; }
+  AUTH.token = t; AUTH.role = c.role || '';
+}
+function expired() {
+  if (!AUTH.token) return;
+  clearSession(); toast('Сессия истекла, войдите снова');
+  if (BOOTED) { RET = ['account', 'orders', 'florist', 'admin'].includes(current()) ? current() : null; go('login'); }
+}
+
+const normPhone = p => { const d = String(p).replace(/\D/g, ''); return d.length === 11 ? '+7' + d.slice(1) : d.length === 10 ? '+7' + d : String(p).trim(); };
+const uuid = () => crypto.randomUUID ? crypto.randomUUID() : ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+
+const api = {
+  register: async d => {
+    const go = () => http('POST', '/account/register', {name: d.name, phone: d.phone, email: d.email, password: d.password});
+    await go(); return {sentTo: d.email, retryAfter: 60, resend: go};
+  },
+  confirmRegister: (ch, code) => http('POST', '/account/register/confirm', {email: ch.sentTo, code}),
+  login: (email, password) => http('POST', '/account/login', {email, password}),
+  forgotPassword: async email => {
+    const go = () => http('POST', '/account/password/forgot', {email});
+    await go(); return {sentTo: email, retryAfter: 60, resend: go};
+  },
+  resetPassword: (email, code, new_password) => http('POST', '/account/password/reset', {email, code, new_password}),
+  changePassword: (old_password, new_password) => http('PUT', '/account/password', {old_password, new_password}),
+  changeEmail: async (new_email, password) => {
+    const go = () => http('POST', '/account/email/change', {new_email, password});
+    await go(); return {sentTo: new_email, retryAfter: 60, resend: go};
+  },
+  confirmEmail: code => http('POST', '/account/email/confirm', {code}),
+  saveProfile: p => http('PUT', '/account/me', {name: p.first, phone: p.phone ? normPhone(p.phone) : ''}),
+};
+
+/* ---------- data from the services ---------- */
+const defAddrKey = () => 'bloomy-defaddr-' + PROF.id;
+async function loadMe() {
+  const p = await http('GET', '/account/me');
+  PROF = {first: p.name, last: '', phone: p.phone || '', birth: '', email: p.email, role: p.role, id: p.id};
+  AUTH.role = p.role;
+  if (p.role === 'buyer') { await Promise.all([loadAddr(), loadOrders()]); sseStart(); }
+}
+async function loadAddr() {
+  const l = await http('GET', '/account/addresses');
+  ADDR = l.map(a => ({id: a.id, title: a.label || 'Адрес', addr: a.address_text, flat: '', entr: '', floor: '', note: a.comment || '', def: false}));
+  const d = ADDR.find(a => a.id === localStorage.getItem(defAddrKey())) || ADDR[0]; if (d) d.def = true;
+}
+async function loadOrders() {
+  const l = await http('GET', '/orders?limit=200');
+  // a cancelled order needs its history: from which status it was cancelled
+  ORDERS = await Promise.all(l.map(o => o.status === 'cancelled' ? http('GET', '/orders/' + o.id).then(mapOrder, () => mapOrder(o)) : mapOrder(o)));
+}
+async function refreshOrder(id) {
+  let d; try { d = await http('GET', '/orders/' + id); } catch { return; }
+  const n = mapOrder(d), i = ORDERS.findIndex(x => x.id === id);
+  if (i < 0) ORDERS.unshift(n);
+  else { if (ORDERS[i].status !== n.status) toast(`Заказ № ${n.num}: ${n.status.toLowerCase()}`); ORDERS[i] = n; }
+  const v = current(); if (v === 'orders') rOrders(); else if (v === 'done') rDone(); else if (v === 'bank') rBank(); else render();
+}
+
+// Order codes (pkg/domain) -> names of the board (5b) shown to the buyer.
+const ST = {reserving: 'Ожидает оплаты', awaiting_payment: 'Ожидает оплаты', payment_timeout: 'Ожидает оплаты', paid: 'Принят', assembling: 'Собирается',
+  assembled: 'Собран', handed_over: 'Передан в доставку', delivered: 'Доставлен', picked_up: 'Выдан', cancelled: 'Отменён'};
+const REASON_RU = {buyer_cancelled: 'заказ отменён вами', out_of_stock: 'не хватило цветов в наличии', payment_failed: 'оплата отклонена',
+  payment_timeout: 'оплата не подтвердилась вовремя', payment_unavailable: 'платёжный сервис был недоступен', catalog_unavailable: 'каталог был недоступен', catalog_rejected: 'каталог не принял состав'};
+const SLOT_LABEL = Object.fromEntries(SLOT_CODES.map((c, i) => [c, SLOTS[i]]));
+
+function mapOrder(o) {
+  const by = t => o.items.filter(i => i.type === t), low = i => (i?.name || '').toLowerCase();
+  const adds = by('addon').filter(i => i.name !== 'Открытка');
+  const items = [by('flower').map(i => `${i.name} × ${i.qty}`).join(', '), `Упаковка ${low(by('wrapping')[0])}, лента ${low(by('ribbon')[0])}`];
+  if (adds.length) items.push('Дополнения: ' + adds.map(low).join(', '));
+  if (o.card_text) items.push(`Открытка: «${o.card_text}»`);
+  const wasPaid = !['reserving', 'awaiting_payment', 'payment_timeout'].includes(o.status) && !(o.status === 'cancelled' && o.refund_status === 'none');
+  const toCancel = [...(o.history || [])].reverse().find(h => h.to === 'cancelled');
+  const reason = o.status === 'cancelled' ? REASON_RU[o.cancel_reason] : '';
+  const refund = o.refund_status === 'pending' ? `Возврат ${rub(o.total / 100)} оформлен, деньги вернутся тем же способом оплаты.` : o.refund_status === 'refunded' ? `Деньги (${rub(o.total / 100)}) возвращены.` : '';
+  return {id: o.id, num: o.id.slice(0, 8).toUpperCase(), status: ST[o.status], raw: o.status, refund: o.refund_status,
+    type: o.fulfillment === 'delivery' ? 'courier' : 'pickup', date: dLong(new Date(o.delivery_date + 'T12:00:00')), slot: SLOT_LABEL[o.slot] || o.slot,
+    addr: o.address_text, rname: o.recipient_name, phone: o.recipient_phone, items, bouquet: o.items_total / 100, delivery: o.delivery_price / 100,
+    parts: o.items.map(i => ({id: i.item_id, type: i.type, qty: i.qty})), discount: o.discount / 100, live: !['delivered', 'picked_up', 'cancelled'].includes(o.status), img: 'bouquet', created: Date.parse(o.created_at),
+    paid: wasPaid, cancelAt: toCancel ? ST[toCancel.from] : undefined,
+    note: [reason && `Причина отмены: ${reason}.`, refund].filter(Boolean).join(' ')};
+}
+
+// live = a push from the stream: redraw only the screens that show the catalog, never a form somebody is typing in
+const CATALOG_VIEWS = ['home', 'flowers', 'wrap', 'card'];
+async function loadCatalog(live) {
+  let items;
+  try { items = await http('GET', '/catalog/items'); } catch (e) { toast(errText(e)); return; }
+  const code = i => i.attributes?.code || 'i' + i.id.slice(0, 8), of = t => items.filter(i => i.type === t);
+  const base = i => ({id: code(i), uid: i.id, name: i.name, price: i.price / 100, photo: i.photo_url || '', stock: Math.max(0, i.stock - i.reserved)});
+  FLOWERS = of('flower').map(i => ({...base(i), tags: i.attributes?.tags || []}));
+  WRAPS = of('wrapping').map(i => ({...base(i), col: i.attributes?.code === 'clear' ? 'linear-gradient(135deg,#F4F6F8,#E4E9EE 50%,#F7F8FA)' : i.attributes?.color || '#eee'}));
+  // The bow picture is chosen by the ribbon's code, not by its place in the list: the API sends ribbons in any order.
+  RIBS = of('ribbon').map(i => ({...base(i), code: i.attributes?.code, n: i.name.toLowerCase(), c: i.attributes?.color || '#ccc'}))
+    .sort((a, b) => (LAYOUT.bow.indexOf(a.code) + 99) % 99 - (LAYOUT.bow.indexOf(b.code) + 99) % 99); // unknown codes go last
+  ADDS = of('addon').map(base);
+  // the free wrap is the default, so the price starts at 0; an empty draft always starts from it
+  const free = WRAPS.find(w => w.price === 0) || WRAPS[0];
+  if (!WRAPS.some(w => w.id === S.wrap) || !Object.values(S.q).some(n => n > 0)) S.wrap = free?.id || '';
+  S.rib = Math.min(S.rib, Math.max(0, RIBS.length - 1));
+  S.adds = S.adds.filter(id => ADDS.some(a => a.id === id));
+  for (const f of FLOWERS) if (S.q[f.id] > f.stock) S.q[f.id] = f.stock;
+  save(); if (BOOTED && (!live || CATALOG_VIEWS.includes(current()))) render();
+}
+
+async function boot() {
+  restoreSession();
+  await Promise.allSettled([loadCatalog(), AUTH.token ? loadMe() : null]);
+  BOOTED = true;
+  listenCatalog();
+}
+
+const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+const RULES = [['8+ символов', p => p.length >= 8], ['Есть буква', p => /[a-zа-яё]/i.test(p)], ['Есть цифра', p => /\d/.test(p)], ['Без пробелов', p => p.length > 0 && !/\s/.test(p)]];
+const passOk = p => RULES.every(([, f]) => f(p));
+const rulesHtml = p => RULES.map(([t, f]) => `<li class="${f(p) ? 'ok' : ''}">${t}</li>`).join('');
+
+function rSide(v) {
+  const staff = isStaff();
+  const act = ORDERS.filter(o => !fin(o)).length;
+  for (const s of $$('.side')) s.innerHTML = `<div class="who"><div class="ava">${esc((PROF.first || 'Г')[0].toUpperCase())}</div><div><b>${esc([PROF.first, PROF.last].filter(Boolean).join(' ') || 'Гость')}</b><small>${esc(PROF.email)}</small></div></div>
+    ${[['account', 'Личные данные'], ['orders', 'Мои заказы'], ['addresses', 'Адреса'], ['security', 'Настройки и безопасность']].filter(([k]) => !staff || k === 'account' || k === 'security').map(([k, t]) => `<button class="${v === k ? 'on' : ''}" data-go="${k}">${t}${k === 'orders' && act ? `<span class="cnt">${act}</span>` : ''}</button>`).join('')}
+    <button class="out" data-logout>Выйти</button>`;
+}
+function rAccount() {
+  const nm = [PROF.first, PROF.last].filter(Boolean).join(' ') || 'Гость';
+  $('#bigAva').textContent = (PROF.first || 'Г')[0].toUpperCase(); $('#accName').textContent = nm; $('#accMail').textContent = PROF.email;
+  $('#accStats').innerHTML = `<div><b>${ORDERS.length}</b><small>${plural(ORDERS.length, 'заказ', 'заказа', 'заказов').split(' ')[1]}</small></div><div><b>${ORDERS.filter(o => !fin(o)).length}</b><small>активных</small></div><div><b>${ADDR.length}</b><small>${plural(ADDR.length, 'адрес', 'адреса', 'адресов').split(' ')[1]}</small></div>`;
+  for (const k of ['first', 'last', 'phone', 'birth']) $('#pf_' + k).value = PROF[k] || '';
+  $('#pf_mail').value = PROF.email; $('#profSave').disabled = true; $('#profHint').textContent = '';
+  $('#accOrders').innerHTML = ORDERS.slice(0, 2).map(o => `<button class="mini" data-go="orders" data-sel="${o.num}">${orderPic(o)}<div><b>№ ${o.num} · ${rub(total(o))}</b><small>${o.date}, ${o.slot}</small></div><span class="badge st-${BADGE[o.status]}">${o.status}</span></button>`).join('') || '<div class="empty">Заказов пока нет</div>';
+}
+$('#profForm').addEventListener('input', () => { $('#profSave').disabled = false; $('#profHint').textContent = 'Есть несохранённые изменения'; });
+$('#profForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = k => $('#pf_' + k).value.trim();
+  const bad = {pFirst: !v('first'), pPhone: v('phone') && v('phone').replace(/\D/g, '').length !== 11};
+  for (const [k, b] of Object.entries(bad)) $('#' + k).classList.toggle('err', !!b);
+  if (Object.values(bad).some(Boolean)) return;
+  const b = $('#profSave'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Сохраняем…';
+  try {
+    await api.saveProfile({first: v('first'), phone: v('phone')});
+    Object.assign(PROF, {first: v('first'), phone: v('phone') ? normPhone(v('phone')) : ''});
+    b.textContent = 'Сохранить изменения'; render(); toast('Данные сохранены');
+  } catch (err) { b.textContent = 'Сохранить изменения'; b.disabled = false; toast(errText(err)); }
+});
+
+function rAddr() {
+  $('#addrs').innerHTML = ADDR.map(a => `<div class="ad2 ${a.def ? 'def' : ''}"><div class="t"><b>${esc(a.title)}</b>${a.def ? '<span class="ok-badge">Основной</span>' : ''}</div>
+    <p style="color:var(--ink);font-size:15px">${esc(fullAddr(a))}</p><p>${[a.entr && 'подъезд ' + a.entr, a.floor && 'этаж ' + a.floor].filter(Boolean).map(esc).join(', ')}</p>${a.note ? `<p>${esc(a.note)}</p>` : ''}
+    <div class="acts"><button data-edit-addr="${a.id}">Изменить</button>${a.def ? '' : `<button data-def-addr="${a.id}">Сделать основным</button>`}<button class="del" data-del-addr="${a.id}">Удалить</button></div></div>`).join('') + '<button class="addNew" data-add-addr>+ Добавить адрес</button>';
+}
+
+/* ---------- универсальное окно ---------- */
+let dlgClose = null;
+function dlg(html, onClose) { $('#dlgBox').innerHTML = `<button class="dlgx" aria-label="Закрыть" id="dlgX">×</button>` + html; $('#dlg').classList.add('on'); dlgClose = onClose || null; setTimeout(() => $('#dlgBox input:not([readonly])')?.focus(), 50); }
+function closeDlg() { $('#dlg').classList.remove('on'); clearInterval(timer); dlgClose?.(); dlgClose = null; }
+$('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg' || e.target.id === 'dlgX') closeDlg(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#dlg').classList.contains('on')) closeDlg(); });
+const steps3 = (n, of) => `<div class="dsteps" aria-hidden="true">${Array.from({length: of}, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>`;
+const busy = (b, t) => { b.disabled = true; b.dataset.t = b.innerHTML; b.innerHTML = `<span class="spin"></span> ${t}`; };
+const idle = b => { b.disabled = false; b.innerHTML = b.dataset.t; };
+
+/* окно ввода кода из письма: используется для смены пароля, почты и восстановления */
+let timer = null;
+function codeStep({title, step, of, ch, onOk, back}) {
+  dlg(`${steps3(step, of)}<h2 id="dlgT" style="font-size:44px">${title}</h2>
+    <p class="muted" style="margin:0">Мы отправили 6-значный код на <b style="color:var(--ink)">${esc(mask(ch.sentTo))}</b>. Код действует 10 минут.</p>
+    <div class="code" id="code">${'<input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Цифра кода">'.repeat(6)}</div>
+    <div class="msg bad" id="codeMsg" role="alert"></div>
+    <button class="btn wide" id="codeOk" disabled>Подтвердить</button>
+    <div class="row" style="justify-content:space-between"><button class="link" id="resend" disabled></button>${back ? '<button class="link" id="codeBack" style="color:var(--mu)">Назад</button>' : ''}</div>`);
+  const ins = $$('#code input'), ok = $('#codeOk'), val = () => ins.map(i => i.value).join('');
+  const upd = () => { ok.disabled = val().length !== 6; $('#code').classList.remove('bad'); $('#codeMsg').textContent = ''; if (val().length === 6) ok.focus(); };
+  ins.forEach((i, k) => {
+    i.addEventListener('input', () => { i.value = i.value.replace(/\D/g, '').slice(-1); if (i.value && k < 5) ins[k + 1].focus(); upd(); });
+    i.addEventListener('keydown', e => { if (e.key === 'Backspace' && !i.value && k) { ins[k - 1].focus(); ins[k - 1].value = ''; upd(); } if (e.key === 'ArrowLeft' && k) ins[k - 1].focus(); if (e.key === 'ArrowRight' && k < 5) ins[k + 1].focus(); });
+    i.addEventListener('paste', e => { e.preventDefault(); const d = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6); d.split('').forEach((c, j) => ins[j] && (ins[j].value = c)); ins[Math.min(d.length, 5)].focus(); upd(); });
+  });
+  let left = ch.retryAfter; const rs = $('#resend');
+  const tick = () => { rs.disabled = left > 0; rs.textContent = left > 0 ? `Отправить снова через ${left} с` : 'Отправить код снова'; left--; };
+  clearInterval(timer); tick(); timer = setInterval(() => { if (left >= 0) tick(); else clearInterval(timer); }, 1000);
+  rs.addEventListener('click', async () => { busy(rs, 'Отправляем…'); try { await ch.resend(); } catch (err) { idle(rs); toast(errText(err)); return; } idle(rs); left = ch.retryAfter; tick(); clearInterval(timer); timer = setInterval(() => { if (left >= 0) tick(); else clearInterval(timer); }, 1000); toast('Новый код отправлен'); });
+  ok.addEventListener('click', async () => { busy(ok, 'Проверяем…'); try { await onOk(val()); } catch (err) { idle(ok); $('#code').classList.add('bad'); $('#codeMsg').textContent = errText(err); ins.forEach(i => i.value = ''); ins[0].focus(); ok.disabled = true; } });
+  if (back) $('#codeBack').addEventListener('click', back);
+}
+const doneStep = (title, text) => { clearInterval(timer); dlg(`<div class="num" style="width:56px;height:56px;font-size:24px">✓</div><h2 id="dlgT" style="font-size:44px">${title}</h2><p class="muted" style="margin:0">${text}</p><button class="btn wide" id="dlgDone">Готово</button>`); $('#dlgDone').addEventListener('click', closeDlg); };
+
+/* смена пароля, если помнишь текущий */
+function rSec() {
+  $('#mailCard').innerHTML = `<div class="hd" style="flex-wrap:wrap"><div><h3>Почта</h3><p class="lead" style="margin:0">На неё приходят коды подтверждения и чеки</p></div><button class="btn out" data-change-mail>Сменить почту</button></div>
+    <div class="row" style="margin-top:12px"><b style="font-size:17px">${esc(PROF.email)}</b><span class="ok-badge">✓ Подтверждена</span></div>`;
+  $('#rules').innerHTML = rulesHtml($('#pw_new').value);
+}
+$('#pw_new').addEventListener('input', e => { $('#rules').innerHTML = rulesHtml(e.target.value); $('#fNew').classList.remove('err'); });
+$('#pw_rep').addEventListener('input', () => $('#fRep').classList.remove('err'));
+$('#pw_cur').addEventListener('input', () => $('#fCur').classList.remove('err'));
+$('#passForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const cur = $('#pw_cur').value, nw = $('#pw_new').value, rep = $('#pw_rep').value;
+  const bad = {fCur: !cur, fNew: !passOk(nw) || nw === cur, fRep: nw !== rep || !rep};
+  $('#fNew .em').textContent = nw && nw === cur ? 'Новый пароль совпадает с текущим' : 'Пароль не подходит под требования';
+  for (const [k, b] of Object.entries(bad)) $('#' + k).classList.toggle('err', b);
+  if (Object.values(bad).some(Boolean)) return;
+  const b = $('#passBtn'); busy(b, 'Меняем пароль…'); $('#fCur .em').textContent = 'Введите текущий пароль';
+  try { await api.changePassword(cur, nw); idle(b); $('#passForm').reset(); rSec(); doneStep('Пароль изменён', 'Используйте новый пароль при следующем входе.'); }
+  catch (err) { idle(b); $('#fCur .em').textContent = errText(err); $('#fCur').classList.add('err'); }
+});
+
+/* восстановление: почта → код → новый пароль */
+$('#forgotBtn').addEventListener('click', () => forgot(PROF.email));
+function forgot(email) {
+  dlg(`${steps3(1, 3)}<h2 id="dlgT" style="font-size:44px">Восстановление пароля</h2><p class="muted" style="margin:0">Укажите почту от аккаунта, мы пришлём на неё код</p>
+    <label class="fld" id="fgM" style="margin:0"><span>Почта</span><div class="inp"><input id="fgMail" type="email" autocomplete="email" value="${esc(email)}"></div><small class="em">Проверьте адрес почты</small></label>
+    <button class="btn wide" id="fgGo">Получить код</button>`);
+  $('#fgGo').addEventListener('click', async e => {
+    const m = $('#fgMail').value.trim(); if (!emailOk(m)) { $('#fgM').classList.add('err'); return; }
+    const b = e.currentTarget; busy(b, 'Отправляем…');
+    let ch; try { ch = await api.forgotPassword(m); } catch (err) { idle(b); toast(errText(err)); return; }
+    codeStep({title: 'Введите код', step: 2, of: 3, ch, back: () => forgot(m), onOk: async code => newPass(m, code)});
+  });
+}
+function newPass(email, code) {
+  clearInterval(timer);
+  dlg(`${steps3(3, 3)}<h2 id="dlgT" style="font-size:44px">Новый пароль</h2><p class="muted" style="margin:0">Придумайте пароль, которого вы ещё не использовали</p>
+    <label class="fld" id="npA" style="margin:0"><span>Новый пароль</span><div class="inp"><input id="npNew" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="npNew">Показать</button></div><small class="em">Пароль не подходит под требования</small></label>
+    <label class="fld" id="npB" style="margin:0"><span>Повторите пароль</span><div class="inp"><input id="npRep" type="password" autocomplete="new-password"></div><small class="em">Пароли не совпадают</small></label>
+    <ul class="rules" id="npRules" style="margin:0">${rulesHtml('')}</ul><button class="btn wide" id="npGo">Сохранить пароль</button>`);
+  $('#npNew').addEventListener('input', e => { $('#npRules').innerHTML = rulesHtml(e.target.value); $('#npA').classList.remove('err'); });
+  $('#npGo').addEventListener('click', async e => {
+    const a = $('#npNew').value, b = $('#npRep').value; $('#npA').classList.toggle('err', !passOk(a)); $('#npB').classList.toggle('err', a !== b);
+    if (!passOk(a) || a !== b) return; const btn = e.currentTarget; busy(btn, 'Сохраняем…');
+    try { await api.resetPassword(email, code, a); } catch (err) { toast(errText(err)); forgot(email); return; }
+    doneStep('Пароль обновлён', 'Теперь можно войти с новым паролем.');
+  });
+}
+
+/* смена почты: новая почта + пароль → код на НОВУЮ почту */
+function mailFlow(val = '') {
+  dlg(`${steps3(1, 2)}<h2 id="dlgT" style="font-size:44px">Смена почты</h2><p class="muted" style="margin:0">Сейчас: ${esc(PROF.email)}. Код подтверждения придёт на новую почту</p>
+    <label class="fld" id="emA" style="margin:0"><span>Новая почта</span><div class="inp"><input id="emNew" type="email" autocomplete="email" value="${esc(val)}" placeholder="name@mail.ru"></div><small class="em" id="emErr">Проверьте адрес почты</small></label>
+    <label class="fld" id="emB" style="margin:0"><span>Текущий пароль</span><div class="inp"><input id="emPass" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye="emPass">Показать</button></div><small class="em">Введите пароль, чтобы подтвердить, что это вы</small></label>
+    <button class="btn wide" id="emGo">Получить код</button>`);
+  $('#emGo').addEventListener('click', async e => {
+    const m = $('#emNew').value.trim(), p = $('#emPass').value; $('#emErr').textContent = 'Проверьте адрес почты';
+    $('#emA').classList.toggle('err', !emailOk(m)); $('#emB').classList.toggle('err', !p); if (!emailOk(m) || !p) return;
+    const b = e.currentTarget; busy(b, 'Отправляем…');
+    try { const ch = await api.changeEmail(m, p); idle(b);
+      codeStep({title: 'Подтвердите новую почту', step: 2, of: 2, ch, back: () => mailFlow(m), onOk: async code => { await api.confirmEmail(code); PROF.email = m; render(); doneStep('Почта изменена', `Теперь коды и чеки будут приходить на ${esc(m)}.`); }});
+    } catch (err) { idle(b); $('#emErr').textContent = errText(err); $('#emA').classList.add('err'); }
+  });
+}
+
+/* адреса */
+function addrForm(a) {
+  const isNew = !a; a = a || {title: 'Дом', addr: '', note: '', def: !ADDR.length};
+  dlg(`<h2 id="dlgT" style="font-size:44px">${isNew ? 'Новый адрес' : 'Изменить адрес'}</h2>
+    <div class="fld" style="margin:0"><span>Название</span><div class="ttlchips" id="ttlChips">${['Дом', 'Работа', 'Родителям', 'Другое'].map(t => `<button type="button" class="chip ${a.title === t ? 'on' : ''}" data-t="${t}">${t}</button>`).join('')}</div>
+      <div class="inp" style="margin-top:4px"><input id="adTitle" value="${esc(a.title)}" maxlength="30" aria-label="Своё название"></div></div>
+    <label class="fld" id="adA" style="margin:0"><span>Адрес: город, улица, дом, квартира</span><div class="inp"><input id="adAddr" value="${esc(a.addr)}" autocomplete="street-address" placeholder="г. Санкт-Петербург, ул. Лесная, д. 10, кв. 25"></div><small class="em">Укажите адрес полностью</small></label>
+    <label class="fld" style="margin:0"><span>Комментарий для курьера</span><div class="inp"><input id="adNote" value="${esc(a.note)}" placeholder="Домофон, ориентиры"></div></label>
+    <label class="chk"><input type="checkbox" id="adDef" ${a.def ? 'checked' : ''}> Сделать основным адресом</label>
+    <button class="btn wide" id="adSave">${isNew ? 'Добавить адрес' : 'Сохранить'}</button>`);
+  $('#ttlChips').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; $('#adTitle').value = b.dataset.t; $$('#ttlChips .chip').forEach(c => c.classList.toggle('on', c === b)); });
+  $('#adSave').addEventListener('click', async e => {
+    const g = id => $('#' + id).value.trim(); if (g('adAddr').length < 8) { $('#adA').classList.add('err'); return; }
+    const body = {label: g('adTitle') || 'Адрес', address_text: g('adAddr'), recipient_name: PROF.first, recipient_phone: PROF.phone, comment: g('adNote')};
+    const b = e.currentTarget; busy(b, 'Сохраняем…');
+    try {
+      const r = isNew ? await http('POST', '/account/addresses', body) : await http('PUT', '/account/addresses/' + a.id, body);
+      if ($('#adDef').checked || !ADDR.length) localStorage.setItem(defAddrKey(), r.id);
+      await loadAddr(); closeDlg(); render(); toast(isNew ? 'Адрес добавлен' : 'Адрес сохранён');
+    } catch (err) { idle(b); toast(errText(err)); }
+  });
+}
+function delAddr(id) {
+  const a = ADDR.find(x => x.id === id);
+  dlg(`<h2 id="dlgT" style="font-size:44px">Удалить адрес?</h2><p class="muted" style="margin:0">«${esc(a.title)}»: ${esc(fullAddr(a))}</p><div class="mbtns"><button class="btn out" id="daYes">Удалить</button><button class="btn" id="daNo">Оставить</button></div>`);
+  $('#daNo').addEventListener('click', closeDlg);
+  $('#daYes').addEventListener('click', async () => {
+    try { await http('DELETE', '/account/addresses/' + id); } catch (err) { toast(errText(err)); return; }
+    if (S.addr === fullAddr(a)) S.addr = '';
+    await loadAddr(); save(); closeDlg(); render(); toast('Адрес удалён');
+  });
+}
+function askLogout() {
+  dlg(`<h2 id="dlgT" style="font-size:44px">Выйти из аккаунта?</h2><p class="muted" style="margin:0">Собранный букет сохранится на этом устройстве</p><div class="mbtns"><button class="btn out" id="loYes">Выйти</button><button class="btn" id="loNo">Остаться</button></div>`);
+  $('#loNo').addEventListener('click', closeDlg);
+  $('#loYes').addEventListener('click', () => { closeDlg(); clearSession(); go('home'); toast('Вы вышли из аккаунта'); });
+}
+
+/* ---------- вход ---------- */
+function afterAuth(msg) { FL.tab = 'orders'; FL.status = ''; const r = RET && RET !== 'login' && RET !== 'register' ? RET : isStaff() ? AUTH.role : 'account'; RET = null; save(); toast(msg); go(r); }
+$('#lgMail').addEventListener('input', () => { $('#lgM').classList.remove('err'); $('#loginErr').classList.remove('on'); });
+$('#lgPass').addEventListener('input', () => { $('#lgP').classList.remove('err'); $('#loginErr').classList.remove('on'); });
+$('#lgForgot').addEventListener('click', () => forgot($('#lgMail').value.trim()));
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const m = $('#lgMail').value.trim().toLowerCase(), p = $('#lgPass').value;
+  $('#lgM').classList.toggle('err', !emailOk(m)); $('#lgP').classList.toggle('err', !p); if (!emailOk(m) || !p) return;
+  const b = $('#lgBtn'); busy(b, 'Входим…');
+  try { const r = await api.login(m, p); setSession(r.token, $('#lgRem').checked); await loadMe(); idle(b); $('#loginForm').reset(); afterAuth(`Здравствуйте, ${PROF.first || 'рады вас видеть'}!`); }
+  catch (err) { idle(b); const a = $('#loginErr'); a.innerHTML = err.status === 401 ? `Неверная почта или пароль. <button type="button" class="link" data-go="register" style="padding:0;color:inherit;text-decoration:underline">Зарегистрироваться?</button>` : esc(errText(err)); a.classList.add('on'); }
+});
+
+/* ---------- регистрация: данные → код на почту → аккаунт создан ---------- */
+$('#rgPass').addEventListener('input', e => { $('#rgRules').innerHTML = rulesHtml(e.target.value); $('#rgP').classList.remove('err'); });
+for (const [i, f] of [['rgName', 'rgN'], ['rgPhone', 'rgT'], ['rgMail', 'rgM']]) $('#' + i).addEventListener('input', () => { $('#' + f).classList.remove('err'); $('#regErr').classList.remove('on'); });
+$('#rgAgree').addEventListener('change', () => $('#rgC').style.color = '');
+$('#regForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = {name: $('#rgName').value.trim(), phone: $('#rgPhone').value.trim(), email: $('#rgMail').value.trim().toLowerCase(), password: $('#rgPass').value};
+  const bad = {rgN: !d.name, rgT: d.phone.replace(/\D/g, '').length !== 11, rgM: !emailOk(d.email), rgP: !passOk(d.password)};
+  for (const [k, v] of Object.entries(bad)) $('#' + k).classList.toggle('err', v);
+  const agree = $('#rgAgree').checked; $('#rgC').style.color = agree ? '' : 'var(--warn)';
+  if (Object.values(bad).some(Boolean) || !agree) return;
+  const b = $('#rgBtn'); busy(b, 'Отправляем код…');
+  try {
+    const ch = await api.register({...d, phone: normPhone(d.phone)}); idle(b);
+    codeStep({title: 'Подтвердите почту', step: 1, of: 1, ch, onOk: async code => {
+      const r = await api.confirmRegister(ch, code); setSession(r.token, true); await loadMe();
+      clearInterval(timer); $('#dlg').classList.remove('on'); $('#regForm').reset();
+      afterAuth(`Аккаунт создан. Добро пожаловать, ${d.name}!`);
+    }});
+  } catch (err) { idle(b); $('#regErr').textContent = errText(err); $('#regErr').classList.add('on'); }
+});
+
+const howEl = $('#how');
+howEl.innerHTML = [['Цветы', 'Выберите сорта и количество'], ['Упаковка', 'Бумага и цвет ленты'], ['Дополнения', 'Открытка, шары, мишка и другое'], ['Доставка', 'Адрес, дата и удобное время'], ['Оформление', 'Промокод и оплата по СБП']].map(([a, b], i) => `<div class="card"><div class="num">${i + 1}</div><b>${a}</b><span>${b}</span></div>`).join('');
+
+// --- Live order statuses (Order -> SSE) -----------------------------------
+// SSE over fetch, not EventSource: EventSource cannot send the Authorization
+// header, and a token in the URL would end up in the gateway logs (lectures 6, 7).
+// Reconnects by itself; after every (re)connect it re-reads the order list, so
+// no status is lost while the stream was down. 401 means the 1-hour token expired.
+let sseGen = 0, sseCtl = null;
+function sseStop() { sseGen++; sseCtl?.abort(); sseCtl = null; }
+function sseStart() {
+  sseStop(); const gen = sseGen; sseCtl = new AbortController();
+  listenStatuses(gen, sseCtl.signal, p => refreshOrder(p.order_id), async () => {
+    try { await loadOrders(); } catch { /* the list stays as it was */ }
+    if (BOOTED) { const v = current(); if (v === 'orders') rOrders(); else render(); }
+  }, expired);
+}
+async function listenStatuses(gen, signal, onEvent, onConnect, onExpired) {
+  for (;;) {
+    if (gen !== sseGen || !AUTH.token) return;
+    try {
+      const res = await fetch('/api/orders/stream', {headers: {Authorization: `Bearer ${AUTH.token}`, Accept: 'text/event-stream'}, signal});
+      if (res.status === 401) { onExpired(); return; }
+      if (res.ok && res.body) {
+        await onConnect();
+        const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+        let buf = '';
+        for (;;) {
+          const {value, done} = await reader.read();
+          if (done) break;
+          buf += value.replace(/\r\n/g, '\n');
+          let i;
+          while ((i = buf.indexOf('\n\n')) >= 0) {        // one event = a block up to an empty line
+            const block = buf.slice(0, i); buf = buf.slice(i + 2);
+            const data = block.split('\n').filter(l => l.startsWith('data:')).map(l => l.slice(5).trimStart()).join('\n');
+            if (data) { try { onEvent(JSON.parse(data)); } catch { /* not JSON: skip */ } } // ": ping" lines have no data
+          }
+        }
+      }
+    } catch { /* network error or stopped: reconnect below */ }
+    if (gen !== sseGen) return;
+    await new Promise(r => setTimeout(r, 3000));
+  }
+}
+
+// --- Live shop window (Catalog -> SSE) -------------------------------------
+// The shop window is public, so no token is needed and EventSource is enough: it reconnects by itself.
+// Any change of an item (new, changed, taken off sale, returned, stock) sends an event; the page re-reads the
+// list, so a burst of events costs one read. Events are not replayed: after a reconnect it re-reads too.
+let catalogTimer = 0, catalogSeen = false;
+function listenCatalog() {
+  const es = new EventSource('/api/catalog/stream');
+  es.addEventListener('item', () => refreshCatalog());
+  es.onopen = () => { if (catalogSeen) refreshCatalog(); catalogSeen = true; }; // a reconnect: something may have been missed
+}
+function refreshCatalog() {
+  clearTimeout(catalogTimer);
+  catalogTimer = setTimeout(async () => {
+    await loadCatalog(true);
+    const v = current();
+    if (v === 'admin' && AD.tab === 'items') rAdmin();
+    // do not rewrite the stock fields under the florist's hands
+    else if (v === 'florist' && FL.tab === 'stock' && document.activeElement?.tagName !== 'INPUT') rFlorist(true);
+  }, 300);
+}
+
+/* ---------- панель флориста: заказы и остатки ---------- */
+const TYPE_RU = {flower: 'Цветы', wrapping: 'Упаковка', ribbon: 'Ленты', addon: 'Дополнения'};
+const FL = {tab: 'orders', status: '', orders: [], items: []};
+const FL_ST = [['', 'Все'], ['paid', 'Принят'], ['assembling', 'Собирается'], ['assembled', 'Собран'], ['handed_over', 'Передан в доставку'], ['delivered', 'Доставлен'], ['picked_up', 'Выдан'], ['cancelled', 'Отменён']];
+const nextLabel = o => o.raw === 'assembled' ? (o.type === 'courier' ? 'Передан в доставку' : 'Выдан') : ({paid: 'Собирается', assembling: 'Собран', handed_over: 'Доставлен'})[o.raw];
+const tabsHtml = (list, cur, attr) => list.map(([k, t]) => `<button class="${cur === k ? 'on' : ''}" data-${attr}="${k}">${t}</button>`).join('');
+
+async function rFlorist(silent) {
+  $('#flTabs').innerHTML = tabsHtml([['orders', 'Заказы'], ['stock', 'Остатки']], FL.tab, 'fltab');
+  try {
+    if (FL.tab === 'orders') FL.orders = (await http('GET', '/orders?limit=200' + (FL.status ? '&status=' + FL.status : ''))).map(mapOrder);
+    else FL.items = await http('GET', '/catalog/items');
+  } catch (e) { if (!silent) toast(errText(e)); }
+  if (current() !== 'florist') return;
+  $('#flBody').innerHTML = FL.tab === 'orders' ? flOrdersHtml() : flStockHtml();
+}
+function flOrdersHtml() {
+  const chips = `<div class="flrow">${FL_ST.map(([k, t]) => `<button class="chip ${FL.status === k ? 'on' : ''}" data-flst="${k}">${t}</button>`).join('')}</div>`;
+  if (!FL.orders.length) return chips + '<div class="card noo">Заказов с таким статусом нет</div>';
+  return chips + `<div class="pgrid">${FL.orders.map(o => `<div class="card pc"><div class="h"><b>№ ${o.num}</b><span class="badge st-${BADGE[o.status]}">${o.status}</span></div>
+    <small class="muted">${new Date(o.created).toLocaleString('ru-RU', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'})}</small>
+    ${o.items.map(i => `<p>${esc(i)}</p>`).join('')}
+    <p><b>${o.type === 'courier' ? 'Доставка' : 'Самовывоз'}:</b> ${o.date}, ${o.slot}${o.type === 'courier' ? ' · ' + esc(o.addr) : ''}</p>
+    <p>Получатель: ${esc(o.rname)}, ${esc(o.phone)}</p>
+    <div class="ln"><span>Итого</span><b>${rub(total(o))}</b></div>
+    ${nextLabel(o) ? `<button class="btn" data-advance="${o.id}">Следующий статус: ${nextLabel(o).toLowerCase()} <span aria-hidden="true">›</span></button>` : ''}</div>`).join('')}</div>`;
+}
+function flStockHtml() {
+  return ['flower', 'wrapping', 'ribbon', 'addon'].map(t => { const l = FL.items.filter(i => i.type === t); return l.length ? `<h3 style="margin:24px 0 10px">${TYPE_RU[t]}</h3>
+    <div class="card pwrap"><table class="tbl"><tr><th>Товар</th><th>В резерве</th><th>Остаток</th><th></th></tr>${l.map(i => `<tr><td>${esc(i.name)}</td><td>${i.reserved}</td>
+    <td><input type="number" min="0" value="${i.stock}" id="st_${i.id}" aria-label="Остаток: ${esc(i.name)}"></td><td><button class="btn sm out" data-stock-save="${i.id}">Сохранить</button></td></tr>`).join('')}</table></div>` : ''; }).join('');
+}
+
+/* ---------- панель админа: товары, фото и флаги оплаты ---------- */
+const AD = {tab: 'items', items: [], flags: null};
+async function rAdmin() {
+  $('#adTabs').innerHTML = tabsHtml([['items', 'Товары'], ['pay', 'Оплата']], AD.tab, 'adtab');
+  try {
+    if (AD.tab === 'items') AD.items = await http('GET', '/catalog/admin/items'); else AD.flags = await http('GET', '/payment/flags');
+  } catch (e) { toast(errText(e)); }
+  if (current() !== 'admin') return;
+  $('#adBody').innerHTML = AD.tab === 'items' ? adItemsHtml() : adPayHtml();
+}
+function adItemsHtml() {
+  return `<div class="row" style="margin-bottom:16px"><button class="btn" data-ad-new>+ Добавить товар</button></div>
+    <div class="card pwrap"><table class="tbl"><tr><th></th><th>Товар</th><th>Тип</th><th>Цена</th><th>Остаток</th><th>Статус</th><th></th></tr>${AD.items.map(i => `<tr>
+    <td>${(src => src ? `<img src="${esc(src)}" alt="">` : '<span class="ph" aria-hidden="true"></span>')(i.photo_url || IMG[i.attributes?.code] || IMG['L_' + i.attributes?.code])}</td><td><b>${esc(i.name)}</b><br><small class="muted">${esc(i.description || '')}</small></td>
+    <td>${TYPE_RU[i.type]}</td><td>${rub(i.price / 100)}</td><td>${i.stock}${i.reserved ? ` <small class="muted">(резерв ${i.reserved})</small>` : ''}</td>
+    <td><span class="badge st-${i.is_active ? 'green' : 'gray'}">${i.is_active ? 'на витрине' : 'снят'}</span></td>
+    <td class="acts"><button class="link" data-ad-edit="${i.id}">Изменить</button><button class="link" data-ad-toggle="${i.id}">${i.is_active ? 'Снять' : 'Вернуть'}</button></td></tr>`).join('')}</table></div>`;
+}
+function adPayHtml() {
+  const f = AD.flags || {};
+  return `<div class="card" style="max-width:640px;display:flex;flex-direction:column;gap:18px">
+    <label class="flag"><span><b>Банк отклоняет платежи</b><small class="muted">Новые заказы сразу отменяются, покупатель видит «Оплата отклонена». Когда флаг выключен, платёж ждёт, пока покупатель оплатит или отклонит его на странице банка; через 5 минут без ответа заказ отменяется сам</small></span><input type="checkbox" role="switch" class="tgl" data-flag="payment_fail" ${f.payment_fail ? 'checked' : ''}></label></div>`;
+}
+function itemForm(it) {
+  const isNew = !it; it = it || {type: 'flower', name: '', description: '', price: 0, attributes: {}};
+  const at = it.attributes || {};
+  dlg(`<h2 id="dlgT" style="font-size:44px">${isNew ? 'Новый товар' : 'Изменить товар'}</h2>
+    <label class="fld" style="margin:0"><span>Тип</span><div class="inp"><select id="itType">${Object.entries(TYPE_RU).map(([k, v]) => `<option value="${k}" ${it.type === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div></label>
+    <label class="fld" style="margin:0"><span>Название</span><div class="inp"><input id="itName" value="${esc(it.name)}" maxlength="80"></div></label>
+    <label class="fld" style="margin:0"><span>Описание</span><div class="inp"><input id="itDesc" value="${esc(it.description || '')}"></div></label>
+    <label class="fld" style="margin:0"><span>Цена, ₽</span><div class="inp"><input id="itPrice" type="number" min="0" step="1" value="${it.price / 100}"></div></label>
+    <label class="fld" style="margin:0"><span>Теги через запятую (для цветов) или цвет #RRGGBB (для упаковки и лент)</span><div class="inp"><input id="itAttr" value="${esc(at.tags ? at.tags.join(', ') : at.color || '')}"></div></label>
+    <label class="fld" style="margin:0"><span>Фото${isNew ? '' : ' (чтобы заменить)'}: WebP, до 1 МБ, не больше 2000×2000</span><div class="inp"><input type="file" id="itPhoto" accept="image/webp"></div><div class="msg bad" id="itPhotoErr" role="alert"></div></label>
+    <div class="msg bad" id="itErr" role="alert"></div><button class="btn wide" id="itSave">${isNew ? 'Добавить' : 'Сохранить'}</button>`);
+  // the file is checked as soon as it is chosen: the message appears for a bad file and goes away for a good one
+  const photoProblem = f => f && (f.type !== 'image/webp' || f.size > 1 << 20) ? (f.type !== 'image/webp' ? 'Фото: только WebP' : 'Файл больше 1 МБ, выберите поменьше') : '';
+  $('#itPhoto').addEventListener('change', e => { $('#itPhotoErr').textContent = photoProblem(e.target.files[0]); });
+  $('#itSave').addEventListener('click', async e => {
+    const g = id => $('#' + id).value.trim(), type = g('itType'), raw = g('itAttr');
+    const attributes = {...at}; delete attributes.tags; delete attributes.color;
+    if (type === 'flower' && raw) attributes.tags = raw.split(',').map(x => x.trim()).filter(Boolean);
+    if ((type === 'wrapping' || type === 'ribbon') && raw) attributes.color = raw;
+    const price = Math.round(parseFloat(g('itPrice')) * 100);
+    if (!g('itName') || !(price >= 0)) { $('#itErr').textContent = 'Укажите название и цену'; return; }
+    const file = $('#itPhoto').files[0];
+    $('#itErr').textContent = '';
+    if (photoProblem(file)) { $('#itPhotoErr').textContent = photoProblem(file); return; }
+    const b = e.currentTarget; busy(b, 'Сохраняем…');
+    try {
+      const body = {type, name: g('itName'), description: g('itDesc'), price, attributes};
+      // the photo goes first, straight into MinIO by a signed address (through the gateway /media); only then the item
+      // is saved together with the photo key, so it never shows up on the site without its photo
+      if (file) body.photo_key = await putPhoto(isNew ? '/catalog/photo-upload' : `/catalog/items/${it.id}/photo-upload`, file);
+      if (isNew) await http('POST', '/catalog/items', body); else await http('PUT', '/catalog/items/' + it.id, body);
+      closeDlg(); toast(isNew ? 'Товар добавлен' : 'Товар сохранён'); rAdmin(); loadCatalog();
+    } catch (err) { idle(b); $('#itErr').textContent = errText(err); }
+  });
+}
+async function putPhoto(path, f) {
+  const {upload_url, key} = await http('POST', path, {content_type: 'image/webp', size: f.size});
+  const put = await fetch(upload_url, {method: 'PUT', headers: {'Content-Type': 'image/webp'}, body: f});
+  if (!put.ok) throw new ApiError(put.status, 'upload_failed', 'Не удалось загрузить файл. Попробуйте ещё раз');
+  return key; // Catalog checks the file when the item is saved with this key
+}
+
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  try {
+    if (d.fltab) { FL.tab = d.fltab; rFlorist(); }
+    else if (d.flst !== undefined) { FL.status = d.flst; rFlorist(); }
+    else if (d.advance) { busy(t, 'Меняем…'); try { await http('POST', `/orders/${d.advance}/advance`); } finally { await rFlorist(); } }
+    else if (d.stockSave) {
+      const n = Math.floor(+$('#st_' + d.stockSave).value);
+      if (!(n >= 0)) { toast('Остаток должен быть числом от нуля'); return; }
+      await http('PUT', `/catalog/items/${d.stockSave}/stock`, {stock: n}); toast('Остаток сохранён'); rFlorist();
+    }
+    else if (d.adtab) { AD.tab = d.adtab; rAdmin(); }
+    else if (d.adNew !== undefined) itemForm();
+    else if (d.adEdit) itemForm(AD.items.find(i => i.id === d.adEdit));
+    else if (d.adToggle) {
+      const i = AD.items.find(x => x.id === d.adToggle);
+      if (i.is_active) await http('DELETE', '/catalog/items/' + i.id); else await http('POST', `/catalog/items/${i.id}/restore`);
+      toast(i.is_active ? 'Товар снят с продажи' : 'Товар возвращён на витрину'); rAdmin(); loadCatalog();
+    }
+  } catch (err) { toast(errText(err)); if (d.advance) rFlorist(); }
+});
+document.addEventListener('change', async e => {
+  const f = e.target.closest('[data-flag]'); if (!f) return;
+  try { AD.flags = await http('PUT', '/payment/flags', {[f.dataset.flag]: f.checked}); toast('Флаг сохранён'); }
+  catch (err) { f.checked = !f.checked; toast(errText(err)); }
+});
+// the florist panel has no push channel (the stream is for buyers): look for new orders every few seconds
+setInterval(() => { if (current() === 'florist' && FL.tab === 'orders' && !document.hidden && !$('#dlg').classList.contains('on')) rFlorist(true); }, 8000);
+
+boot().then(() => { window.addEventListener('hashchange', show); show(); });
+}
+</script>
+</body>
+</html>
+

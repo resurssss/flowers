@@ -1,0 +1,4 @@
+register_sent_utc=2026-12-17T10:57:14Z
+code_received_utc=2026-12-17T10:57:14Z code=362929
+confirm_sent_utc=2026-12-17T11:07:44Z
+DONE

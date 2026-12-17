@@ -1,0 +1,15 @@
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                          SELECTOR
+deployment.apps/account      1/1     1            1           7d9h   account      bloomy-account:dev              app=account
+deployment.apps/catalog      2/2     2            2           7d9h   catalog      bloomy-catalog:dev              app=catalog
+deployment.apps/gateway      1/1     1            1           7d9h   nginx        bloomy-gateway:dev              app=gateway
+deployment.apps/grafana      1/1     1            1           7d9h   grafana      grafana/grafana:11.4.0          app=grafana
+deployment.apps/mailpit      1/1     1            1           7d9h   mailpit      axllent/mailpit:v1.34.1         app=mailpit
+deployment.apps/minio        1/1     1            1           7d9h   minio        bitnamilegacy/minio:2025.7.23   app=minio
+deployment.apps/order        2/2     2            2           7d9h   order        bloomy-order:dev                app=order
+deployment.apps/payment      1/1     1            1           7d9h   payment      bloomy-payment:dev              app=payment
+deployment.apps/prometheus   1/1     1            1           7d9h   prometheus   prom/prometheus:v3.0.1          app=prometheus
+deployment.apps/redis        1/1     1            1           7d9h   redis        redis:7.4.12-alpine             app=redis
+
+NAME                        READY   AGE    CONTAINERS   IMAGES
+statefulset.apps/postgres   1/1     7d9h   postgres     postgres:17.12-alpine
+statefulset.apps/rabbitmq   1/1     7d9h   rabbitmq     rabbitmq:4.4.1-management-alpine

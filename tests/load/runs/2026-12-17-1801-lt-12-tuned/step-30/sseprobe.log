@@ -1,0 +1,5 @@
+ Container bloomytest-sseprobe-run-35e26ed40f74 Creating 
+ Container bloomytest-sseprobe-run-35e26ed40f74 Created 
+15:02:12 streams open: 100 of 100
+15:02:19 buyer 1 order: POST /api/orders/b4036d2a-5f4f-48bb-abe4-eb3d15bd4755/pay/confirm: HTTP 503 {"error":{"code":"payment_unavailable","message":"the payment service does not answer, try again later"}}
+

@@ -1,0 +1,12 @@
+POST #1 start 11:18:00.381Z end 11:18:01.087Z elapsed 0.706s
+{"error":{"code":"catalog_unavailable","message":"the catalog is not available, try again later"},"order_id":"ecab7b76-f713-4a07-a165-ed8e50bda951"}
+
+HTTP 503 X-Request-ID dc2e64b5e973db7636140e069c206b66
+POST #2 start 11:18:01.125Z end 11:18:01.828Z elapsed 0.703s
+{"error":{"code":"catalog_unavailable","message":"the catalog is not available, try again later"},"order_id":"1e4d109f-9f83-4e3b-b512-0d63956e8c98"}
+
+HTTP 503 X-Request-ID 8d746ebfa9631af4e2a6f4e74e8fa0dc
+POST #3 start 11:18:01.868Z end 11:18:01.943Z elapsed 0.075s
+{"error":{"code":"catalog_unavailable","message":"the catalog is not available, try again later"},"order_id":"2538fe0c-8de8-4d31-961b-848780f95cca"}
+
+HTTP 503 X-Request-ID d9df6a940fc1bdf497ebce940222acf9

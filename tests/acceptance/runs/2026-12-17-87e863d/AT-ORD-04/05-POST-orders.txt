@@ -1,0 +1,15 @@
+# 2026-12-17T10:59:17Z
+POST /api/orders
+{"flowers":[{"item_id":"0b0e0000-0000-4000-8000-000000000107","qty":60}],"wrapping":{"item_id":"0b0e0000-0000-4000-8000-000000000201","size":"L"},"ribbon":{"item_id":"0b0e0000-0000-4000-8000-000000000301"},"addons":[],"card_text":"","fulfillment":"pickup","address_text":"","recipient_name":"Тест Покупатель","recipient_phone":"+79001234567","delivery_date":"2026-12-18","slot":"13-16"}
+
+HTTP 409
+HTTP/1.1 409 Conflict
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:59:17 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 239
+Connection: keep-alive
+X-Request-ID: 43184c37c98e3a6477bd3a9fd0a92bde
+
+{"error":{"code":"out_of_stock","message":"not enough flowers in stock"},"order_id":"75e8f410-6489-4247-b989-46e575640894","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000107","name":"Эустома","requested":60,"available":50}]}
+

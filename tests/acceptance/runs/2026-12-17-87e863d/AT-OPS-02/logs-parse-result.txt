@@ -1,0 +1,4 @@
+account: lines=50 not_json=0 missing_time_level_service=0 http_request_lines=50 http_request_without_correlation_id=0
+catalog: lines=50 not_json=0 missing_time_level_service=0 http_request_lines=6 http_request_without_correlation_id=0
+order: lines=50 not_json=0 missing_time_level_service=0 http_request_lines=50 http_request_without_correlation_id=0
+payment: lines=8 not_json=0 missing_time_level_service=0 http_request_lines=5 http_request_without_correlation_id=0

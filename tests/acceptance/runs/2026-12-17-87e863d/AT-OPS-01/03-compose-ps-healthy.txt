@@ -1,0 +1,15 @@
+# 2026-12-17T11:27:21Z
+SERVICE      STATUS
+account      Up 10 seconds (healthy)
+catalog      Up 5 seconds (healthy)
+grafana      Up 16 seconds
+mailpit      Up 16 seconds (healthy)
+minio        Up 16 seconds (healthy)
+minio-init   Exited (0) 5 seconds ago
+nginx        Up 16 seconds (healthy)
+order        Up 5 seconds (healthy)
+payment      Up 5 seconds (healthy)
+postgres     Up 16 seconds (healthy)
+prometheus   Up 16 seconds
+rabbitmq     Up 16 seconds (healthy)
+redis        Up 16 seconds (healthy)

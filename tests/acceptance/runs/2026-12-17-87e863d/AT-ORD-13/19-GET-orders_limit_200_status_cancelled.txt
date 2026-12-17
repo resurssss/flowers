@@ -1,0 +1,14 @@
+# 2026-12-17T10:58:00Z
+GET /api/orders?limit=200&status=cancelled
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:00 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 3
+Connection: keep-alive
+X-Request-ID: f8cbdcdab1ea206d8a11b2d376699da0
+
+[]
+

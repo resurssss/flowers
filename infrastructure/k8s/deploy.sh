@@ -29,6 +29,11 @@ apply() {
   # when it changed (the job is safe to run again, it only creates the bucket)
   kubectl -n "$ns" delete job/minio-init --ignore-not-found >/dev/null
   kubectl kustomize --load-restrictor=LoadRestrictionsNone infrastructure/k8s | kubectl apply -f -
+  # one JWT signing key for all Account replicas, made once and kept across deploys
+  if ! kubectl -n "$ns" get secret bloomy-jwt >/dev/null 2>&1; then
+    key=$(openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 2>/dev/null)
+    kubectl -n "$ns" create secret generic bloomy-jwt --from-literal=JWT_PRIVATE_KEY="$key" >/dev/null
+  fi
   # the images are rebuilt under the same tag: new pods are needed to pick them up
   kubectl -n "$ns" rollout restart deployment/account deployment/catalog deployment/order \
     deployment/payment deployment/gateway >/dev/null

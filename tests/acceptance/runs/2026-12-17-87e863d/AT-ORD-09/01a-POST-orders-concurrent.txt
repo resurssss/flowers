@@ -1,0 +1,15 @@
+# 2026-12-17T10:58:23Z
+POST /api/orders
+{"flowers": [{"item_id": "0b0e0000-0000-4000-8000-000000000108", "qty": 1}], "card_text": "", "fulfillment": "pickup", "recipient_name": "Тест", "recipient_phone": "+79210000000", "delivery_date": "2026-12-18", "slot": "13-16"}
+
+HTTP 202
+HTTP/1.1 202 Accepted
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:23 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 453
+Connection: keep-alive
+X-Request-ID: 25b43cb623b9b6cb23ebc5b6d831d589
+
+{"id":"08eeb9e3-1cd5-473a-bce6-73ea6c4947f9","status":"reserving","refund_status":"none","fulfillment":"pickup","items":[],"items_total":0,"discount":0,"delivery_price":0,"total":0,"promo_code":"","address_text":"","recipient_name":"Тест","recipient_phone":"+79210000000","delivery_date":"2026-12-18","slot":"13-16","card_text":"","cancel_reason":"","version":1,"created_at":"2026-12-17T10:58:23.210669Z","updated_at":"2026-12-17T10:58:23.210669Z"}
+

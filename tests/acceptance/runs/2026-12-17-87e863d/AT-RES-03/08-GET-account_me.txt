@@ -1,0 +1,20 @@
+# 2026-12-17T11:21:54Z
+GET /api/account/me
+
+HTTP 502
+HTTP/1.1 502 Bad Gateway
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:21:54 GMT
+Content-Type: text/html
+Content-Length: 157
+Connection: keep-alive
+X-Request-ID: 1686bb6538bcbef193141ad423e83331
+
+<html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>nginx/1.27.5</center>
+</body>
+</html>
+

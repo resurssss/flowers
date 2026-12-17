@@ -1,0 +1,14 @@
+# 2026-12-17T10:59:21Z
+POST /api/orders/d1d6d264-8651-45e4-ab18-fef5314f09c2/advance
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:59:21 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 807
+Connection: keep-alive
+X-Request-ID: e0de4363f965b116c0e141a5b9295bce
+
+{"id":"d1d6d264-8651-45e4-ab18-fef5314f09c2","status":"picked_up","refund_status":"none","fulfillment":"pickup","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000104","type":"flower","name":"Альстромерия","price":35000,"qty":5},{"item_id":"0b0e0000-0000-4000-8000-000000000303","type":"ribbon","name":"Кремовая","price":0,"qty":1},{"item_id":"0b0e0000-0000-4000-8000-000000000201","type":"wrapping","name":"Крафт","price":0,"qty":1}],"items_total":175000,"discount":0,"delivery_price":0,"total":175000,"promo_code":"","address_text":"","recipient_name":"Тест SSE","recipient_phone":"+79990000012","delivery_date":"2026-12-18","slot":"10-13","card_text":"","cancel_reason":"","version":6,"created_at":"2026-12-17T10:58:53.903232Z","updated_at":"2026-12-17T10:59:10.933135Z"}
+

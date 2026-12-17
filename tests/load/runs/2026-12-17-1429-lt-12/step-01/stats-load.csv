@@ -1,0 +1,17 @@
+bloomytest-k6-run-4645f9928a2b,5.24%,63.18MiB / 7.748GiB
+bloomytest-sseprobe-run-0c2edad3b1f5,0.04%,14.9MiB / 7.748GiB
+bloomytest-postgres-exporter-1,0.00%,15.64MiB / 7.748GiB
+bloomytest-redis-exporter-1,0.00%,16.05MiB / 7.748GiB
+bloomytest-nginx-1,2.56%,16.41MiB / 7.748GiB
+bloomytest-prometheus-1,0.04%,49.16MiB / 7.748GiB
+bloomytest-payment-1,0.39%,14.77MiB / 7.748GiB
+bloomytest-catalog-1,5.93%,18.88MiB / 7.748GiB
+bloomytest-order-1,2.92%,23.16MiB / 7.748GiB
+bloomytest-account-1,0.89%,23.11MiB / 7.748GiB
+bloomytest-grafana-1,0.02%,74.47MiB / 7.748GiB
+bloomytest-postgres-1,6.35%,85.53MiB / 7.748GiB
+bloomytest-rabbitmq-1,1.84%,119.5MiB / 7.748GiB
+bloomytest-redis-1,1.69%,10.01MiB / 7.748GiB
+bloomytest-mailpit-1,0.75%,29.63MiB / 7.748GiB
+bloomytest-minio-1,0.02%,220.8MiB / 7.748GiB
+fitness-lab4-control-plane,6.36%,802.5MiB / 7.748GiB

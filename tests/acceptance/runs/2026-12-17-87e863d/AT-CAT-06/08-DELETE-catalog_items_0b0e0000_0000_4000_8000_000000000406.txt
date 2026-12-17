@@ -1,0 +1,14 @@
+# 2026-12-17T10:57:39Z
+DELETE /api/catalog/items/0b0e0000-0000-4000-8000-000000000406
+
+HTTP 403
+HTTP/1.1 403 Forbidden
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:57:39 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 61
+Connection: keep-alive
+X-Request-ID: 4e535d94fb6f51e0dfc2a700d604ee34
+
+{"error":{"code":"forbidden","message":"not enough rights"}}
+

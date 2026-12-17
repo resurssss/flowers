@@ -1,0 +1,21 @@
+2026-12-17T11:00:03Z
+  status   | refund_status |  cancel_reason  
+-----------+---------------+-----------------
+ cancelled | refunded      | buyer_cancelled
+(1 row)
+
+  status  | amount 
+----------+--------
+ refunded | 180000
+(1 row)
+
+  name   | stock 
+---------+-------
+ Тюльпан |   476
+(1 row)
+
+  status  
+----------
+ released
+(1 row)
+

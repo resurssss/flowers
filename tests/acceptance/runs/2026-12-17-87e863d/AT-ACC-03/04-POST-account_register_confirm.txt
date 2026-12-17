@@ -1,0 +1,15 @@
+# 2026-12-17T10:58:33Z
+POST /api/account/register/confirm
+{"email":"at-acc-03@test.bloomy","code":"510626"}
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:33 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 585
+Connection: keep-alive
+X-Request-ID: 8d539b8781b6cf2bc0d7a340c091a3df
+
+{"token":"eyJhbGciOiJSUzI1NiIsImtpZCI6IjQzYmViYzU2MjJiOTk3MzQiLCJ0eXAiOiJKV1QifQ.eyJleHAiOjE3OTc1MDg3MTMsImlhdCI6MTc5NzUwNTExMywiaXNzIjoiYmxvb215LWFjY291bnQiLCJyb2xlIjoiYnV5ZXIiLCJzdWIiOiIxOTZhODRjMy1kMDMzLTQ3N2EtYThjOC03NzJjY2EyOTczZjEifQ.e96ZmllZ-QSfrBxKeTy1N1rBmU1WVDKvCZeiFhDxLsf8aB5d-F0UJD270kK-wD9JzwQXc8QuCji5s20pWipGcbWF2vQNmkHLOYhi5nZMVdfIBnjXNxNaIuzHTWJ3od9CpVQ1eeLIw8S2hBDAlE43XN_CNbsorNWcG0LDX80mL9o8Gno655p-XdBlatbCuW2aDEiMzJDCd6d59j4x-q6PxZf3izZgqRAUXEYib_j1Pmqy5ZtMYE03WrRU9uI3bk0N8sEh8UQFg5NEAnrSn85HWKAYnTRiXN05ZcTnSIopzBH2hP46MQFISPSUJ-0SXD0AxvgLMd26Idw4FBzWbn7auA"}
+

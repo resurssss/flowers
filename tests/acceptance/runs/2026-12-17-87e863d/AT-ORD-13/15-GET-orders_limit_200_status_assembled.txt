@@ -1,0 +1,14 @@
+# 2026-12-17T10:58:00Z
+GET /api/orders?limit=200&status=assembled
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:00 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 1010
+Connection: keep-alive
+X-Request-ID: de35a1ee9f9fca7c5211160758d3fb91
+
+[{"id":"d5291fb7-8489-4719-aa97-f5b26893ab2e","status":"assembled","refund_status":"none","fulfillment":"delivery","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000403","type":"addon","name":"Шоколад, 100 г","price":59000,"qty":1},{"item_id":"0b0e0000-0000-4000-8000-000000000102","type":"flower","name":"Гортензия","price":78000,"qty":7},{"item_id":"0b0e0000-0000-4000-8000-000000000306","type":"ribbon","name":"Сиреневая","price":0,"qty":1},{"item_id":"0b0e0000-0000-4000-8000-000000000201","type":"wrapping","name":"Крафт","price":0,"qty":1}],"items_total":605000,"discount":60500,"delivery_price":30000,"total":574500,"promo_code":"LOVE10","address_text":"Санкт-Петербург, Невский пр., 28","recipient_name":"k6","recipient_phone":"+79990000000","delivery_date":"2026-12-18","slot":"19-22","card_text":"С праздником!","cancel_reason":"","version":5,"created_at":"2026-12-17T10:55:39.615609Z","updated_at":"2026-12-17T10:56:01.647246Z"}]
+

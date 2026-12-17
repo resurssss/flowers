@@ -1,0 +1,18 @@
+FLORIST response role: florist | token payload: {"exp":1797508777,"iat":1797505177,"iss":"bloomy-account","role":"florist","sub":"b281094a-883e-498f-b207-8a1b27ca9c54"}
+HTTP 200 X-Request-ID 6683b654a75d41288324aa515448bebb
+HTTP 200 X-Request-ID e379c0670c10ff14ab7a13e610451bf4
+ADMIN response role: admin | token payload: {"exp":1797508777,"iat":1797505177,"iss":"bloomy-account","role":"admin","sub":"4ecaae1b-1143-4764-b485-b79fcc09216d"}
+{"email": "florist@bloomy.local", "password": "<redacted, from .env>"}
+{"email": "admin@bloomy.local", "password": "<redacted, from .env>"}
+--- step 2
+
+HTTP 202 X-Request-ID 5d78ccaa80e3befa65b68ad58f2f4e28
+mailpit message id: 72Qi42GYEO2uwodIcSzATI
+HTTP 200 X-Request-ID 9b7e02d685ca24880aa471b3d7ac0eb0
+{"token":"eyJhbGciOiJSUzI1NiIs
+
+response role: buyer | token payload: {"exp":1797508777,"iat":1797505177,"iss":"bloomy-account","role":"buyer","sub":"26684a92-f399-455c-9f0c-b2f928aae089"}
+HTTP 200 X-Request-ID 3e3fd42a0a8511a96ff20587be2f473d
+{"id":"26684a92-f399-455c-9f0c-b2f928aae089","name":"Тест 08","phone":"+79001110801","email":"at-acc-08@test.bloomy","role":"buyer"}
+
+HTTP 200 X-Request-ID c06c56d842e0ad6dc89a16821d497492

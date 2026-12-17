@@ -317,7 +317,7 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
         <div class="fld" id="fSlot"><span>Время</span><div class="slots" id="slots"></div><small class="em">Выберите свободный слот</small></div>
         <div class="two">
           <label class="fld" id="fName"><span>Имя получателя</span><div class="inp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 17c1-3.2 3.6-4.8 6.5-4.8s5.5 1.6 6.5 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="rname" autocomplete="name" placeholder="Анна"></div><small class="em">Как зовут получателя?</small></label>
-          <label class="fld" id="fPhone"><span>Телефон получателя</span><div class="inp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M6.5 3h-2A1.5 1.5 0 003 4.6C3.4 11.6 8.4 16.6 15.4 17a1.5 1.5 0 001.6-1.5v-2l-3.3-1.4-1.6 1.6a9.5 9.5 0 01-4.8-4.8l1.6-1.6L6.5 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><input id="phone" type="tel" autocomplete="tel" placeholder="+7 912 345-67-89"></div><small class="em">Нужен номер из 11 цифр</small></label>
+          <label class="fld" id="fPhone"><span>Телефон получателя</span><div class="inp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M6.5 3h-2A1.5 1.5 0 003 4.6C3.4 11.6 8.4 16.6 15.4 17a1.5 1.5 0 001.6-1.5v-2l-3.3-1.4-1.6 1.6a9.5 9.5 0 01-4.8-4.8l1.6-1.6L6.5 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><input id="phone" type="tel" autocomplete="tel" placeholder="+7 (912) 345-67-89"></div><small class="em">Введите номер целиком: +7 (900) 000-00-00</small></label>
         </div>
         <label class="fld" style="margin:0"><span>Комментарий курьеру</span><div class="inp"><input id="comment" placeholder="Например: позвонить за 30 минут"></div></label>
       </form>
@@ -505,7 +505,7 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
     <h1>Регистрация</h1><p class="lead">Аккаунт нужен, чтобы оформлять заказы, сохранять адреса и видеть статусы</p>
     <div class="alert" id="regErr" role="alert"></div>
     <label class="fld" id="rgN"><span>Имя</span><div class="inp"><input id="rgName" autocomplete="given-name" placeholder="Как к вам обращаться"></div><small class="em">Введите имя</small></label>
-    <label class="fld" id="rgT"><span>Телефон</span><div class="inp"><input id="rgPhone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></div><small class="em">Нужен номер из 11 цифр</small></label>
+    <label class="fld" id="rgT"><span>Телефон</span><div class="inp"><input id="rgPhone" type="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00"></div><small class="em">Введите номер целиком: +7 (900) 000-00-00</small></label>
     <label class="fld" id="rgM"><span>Почта</span><div class="inp"><input id="rgMail" type="email" autocomplete="email" placeholder="name@mail.ru"></div><small class="em">Проверьте адрес почты</small></label>
     <label class="fld" id="rgP"><span>Пароль</span><div class="inp"><input id="rgPass" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="rgPass">Показать</button></div><small class="em">Пароль не подходит под требования</small></label>
     <ul class="rules" id="rgRules"></ul>
@@ -526,7 +526,7 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
       <div class="two">
         <label class="fld" id="pFirst"><span>Имя</span><div class="inp"><input id="pf_first" autocomplete="given-name"></div><small class="em">Введите имя</small></label>
         <label class="fld" hidden><span>Фамилия</span><div class="inp"><input id="pf_last" autocomplete="family-name" placeholder="Необязательно"></div></label>
-        <label class="fld" id="pPhone"><span>Телефон</span><div class="inp"><input id="pf_phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></div><small class="em">Нужен номер из 11 цифр</small></label>
+        <label class="fld" id="pPhone"><span>Телефон</span><div class="inp"><input id="pf_phone" type="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00"></div><small class="em">Введите номер целиком: +7 (900) 000-00-00</small></label>
         <label class="fld" hidden><span>Дата рождения</span><div class="inp"><input id="pf_birth" type="date"></div></label>
       </div>
       <div class="fld"><span>Почта</span><div class="inp ro"><input id="pf_mail" readonly aria-label="Почта"><button type="button" class="link" data-go="security" style="flex:none">Изменить</button></div></div>
@@ -625,6 +625,56 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
 {
 const IMG = {"rose": "assets/img/rose.jpg","hydr": "assets/img/hydr.jpg","lily": "assets/img/lily.jpg","alst": "assets/img/alst.jpg","ranun": "assets/img/ranun.jpg","peony": "assets/img/peony.jpg","eust": "assets/img/eust.jpg","tulip": "assets/img/tulip.jpg","vase": "assets/img/vase.jpg","choc": "assets/img/choc.jpg","candles": "assets/img/candles.jpg","balloons": "assets/img/balloons.jpg","bear": "assets/img/bear.jpg","lilyok": "assets/img/lilyok.jpg","bouqthumb": "assets/img/bouqthumb.jpg","hero": "assets/img/hero.jpg","bouquet": "assets/img/bouquet.jpg","L_rose": "assets/img/L_rose.webp","L_hydr": "assets/img/L_hydr.webp","L_lily": "assets/img/L_lily.webp","L_alst": "assets/img/L_alst.webp","L_ranun": "assets/img/L_ranun.webp","L_peony": "assets/img/L_peony.webp","L_eust": "assets/img/L_eust.webp","L_tulip": "assets/img/L_tulip.webp","L_bow_pink": "assets/img/L_bow_pink.webp","L_bow_coral": "assets/img/L_bow_coral.webp","L_bow_cream": "assets/img/L_bow_cream.webp","L_bow_blue": "assets/img/L_bow_blue.webp","L_bow_green": "assets/img/L_bow_green.webp","L_bow_lilac": "assets/img/L_bow_lilac.webp","L_vase": "assets/img/L_vase.webp","L_choc": "assets/img/L_choc.webp","L_candles": "assets/img/L_candles.webp","L_balloons": "assets/img/L_balloons.webp","L_bear": "assets/img/L_bear.webp","L_w_clear": "assets/img/L_w_clear.webp","L_w_fabric": "assets/img/L_w_fabric.webp","L_w_kraft": "assets/img/L_w_kraft.webp","L_w_matte": "assets/img/L_w_matte.webp","L_w_kraft_m": "assets/img/L_w_kraft_m.webp","L_w_kraft_l": "assets/img/L_w_kraft_l.webp","L_w_matte_m": "assets/img/L_w_matte_m.webp","L_w_matte_l": "assets/img/L_w_matte_l.webp","L_w_clear_m": "assets/img/L_w_clear_m.webp","L_w_clear_l": "assets/img/L_w_clear_l.webp","L_w_fabric_m": "assets/img/L_w_fabric_m.webp","L_w_fabric_l": "assets/img/L_w_fabric_l.webp"};
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+// Russian phone number typed as +7 (912) 345-67-89. A leading 8 or 7 is the country
+// code; a number started without it (912…) gets +7. Pasting any of these works.
+const phoneDigits = v => {
+  let d = String(v || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d[0] === '8') d = '7' + d.slice(1); else if (d[0] !== '7') d = '7' + d;
+  return d.slice(0, 11);
+};
+const fmtPhone = v => {
+  const n = phoneDigits(v).slice(1);
+  if (!phoneDigits(v)) return '';
+  let s = '+7';
+  if (n) s += ' (' + n.slice(0, 3);
+  if (n.length >= 3) s += ')';
+  if (n.length > 3) s += ' ' + n.slice(3, 6);
+  if (n.length > 6) s += '-' + n.slice(6, 8);
+  if (n.length > 8) s += '-' + n.slice(8, 10);
+  return s;
+};
+// a phone from the server: formatted when it is a Russian number, as is otherwise
+const showPhone = v => { const d = String(v || '').replace(/\D/g, ''); return d.length === 11 && /^[78]/.test(d) ? fmtPhone(d) : String(v || ''); };
+function phoneMask(el) {
+  el.placeholder = '+7 (900) 000-00-00';
+  el.inputMode = 'tel';
+  el.addEventListener('focus', () => { if (!el.value) { el.value = '+7 ('; el.dataset.raw = '7'; setTimeout(() => { if (el.value === '+7 (' && document.activeElement === el) el.setSelectionRange(4, 4); }); } });
+  el.addEventListener('blur', () => { if (phoneDigits(el.value).length <= 1 && el.value) { el.value = ''; el.dataset.raw = ''; el.dispatchEvent(new Event('input', {bubbles: true})); } });
+  el.addEventListener('input', e => {
+    if (!e.isTrusted && !e.inputType) return; // our own event from blur
+    const v = el.value, caret = el.selectionStart ?? v.length;
+    let raw = v.replace(/\D/g, ''), before = v.slice(0, caret).replace(/\D/g, '').length;
+    // Backspace over a bracket, space or dash removes the digit before it
+    if (e.inputType === 'deleteContentBackward' && raw === (el.dataset.raw || '') && before > 1) {
+      raw = raw.slice(0, before - 1) + raw.slice(before); before--;
+    }
+    // "+7 (" is already there: a habitual 8 or +7 typed or pasted after it is the
+    // country code again, not the first digit of the number
+    const rest = (el.dataset.raw === '7' && raw[0] === '7') ? raw.slice(1) : '';
+    if (/^[78]/.test(rest) && (rest.length === 1 || rest.length === 11)) { raw = '7' + rest.slice(1); before--; }
+    if (raw && raw[0] !== '7' && raw[0] !== '8') before++; // +7 was added in front
+    const d = phoneDigits(raw), out = fmtPhone(d);
+    before = Math.min(before, d.length);
+    let pos = 0;
+    for (let seen = 0; pos < out.length && seen < before; pos++) if (/\d/.test(out[pos])) seen++;
+    if (before === d.length) pos = out.length;
+    el.value = out; el.dataset.raw = d;
+    if (document.activeElement === el) el.setSelectionRange(pos, pos);
+  });
+}
+for (const id of ['#phone', '#rgPhone', '#pf_phone']) phoneMask($(id));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const imgOf = (x, p = '') => x.photo || IMG[p + x.id] || IMG.bouquet;
 const rub = n => n.toLocaleString('ru-RU') + ' ₽';
@@ -822,11 +872,11 @@ function rDelivery() {
   $$('.seg button').forEach(b => b.classList.toggle('on', b.dataset.type === S.type));
   if (!S.addr && ADDR.length) S.addr = fullAddr(ADDR.find(a => a.def) || ADDR[0]);
   if (!S.rname && PROF.first) S.rname = PROF.first;
-  if (!S.phone && PROF.phone) S.phone = PROF.phone;
+  if (!S.phone && PROF.phone) S.phone = fmtPhone(PROF.phone);
   $('#courierOnly').hidden = S.type !== 'courier'; $('#pickupOnly').hidden = S.type !== 'pickup';
   $('#savedAddr').hidden = S.type !== 'courier' || !ADDR.length;
   $('#savedAddr').innerHTML = ADDR.map(a => `<button type="button" class="chip ${S.addr === fullAddr(a) ? 'on' : ''}" data-pick="${a.id}">${esc(a.title)}</button>`).join('') + '<button type="button" class="chip" data-go="addresses">+ Адрес</button>';
-  for (const [id, k] of [['#addr', 'addr'], ['#rname', 'rname'], ['#phone', 'phone'], ['#comment', 'comment']]) if (document.activeElement !== $(id)) $(id).value = S[k];
+  for (const [id, k] of [['#addr', 'addr'], ['#rname', 'rname'], ['#phone', 'phone'], ['#comment', 'comment']]) if (document.activeElement !== $(id)) $(id).value = k === 'phone' ? fmtPhone(S[k]) : S[k];
   $('#days').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(o => { const d = day(o); const t = o === 0 ? 'Сегодня' : o === 1 ? 'Завтра' : d.toLocaleDateString('ru-RU', {weekday:'short'}); return `<button type="button" class="pill ${S.day === o ? 'on' : ''}" data-day="${o}">${d.getDate()}<small>${t}</small></button>`; }).join('');
   $('#slots').innerHTML = SLOTS.map((t, i) => { const ok = slotAvail(S.day, i); return `<button type="button" class="pill ${S.slot === i && ok ? 'on' : ''}" data-slot="${i}" ${ok ? '' : 'disabled'}>${t}${ok ? '' : '<small>недоступно</small>'}</button>`; }).join('');
   loadSlots(S.day);
@@ -954,7 +1004,7 @@ function rOrders() {
     ${o.note ? `<div class="note">${esc(o.note)}</div>` : ''}
     <div class="hr"></div>
     <div class="comp">${orderPic(o)}<div><div class="sub">Авторский букет</div>${o.items.map(i => `<p>${esc(i)}</p>`).join('')}</div></div>
-    <div><div class="sub">${o.type === 'courier' ? 'Доставка' : 'Самовывоз'}</div><div style="font-weight:500">${o.date}, ${o.slot}</div>${o.type === 'courier' ? `<p>${esc(o.addr)}</p>` : '<p>Мастерская Bloomy</p>'}<p>Получатель: ${esc(o.rname)}, ${esc(o.phone)}</p></div>
+    <div><div class="sub">${o.type === 'courier' ? 'Доставка' : 'Самовывоз'}</div><div style="font-weight:500">${o.date}, ${o.slot}</div>${o.type === 'courier' ? `<p>${esc(o.addr)}</p>` : '<p>Мастерская Bloomy</p>'}<p>Получатель: ${esc(o.rname)}, ${esc(showPhone(o.phone))}</p></div>
     <div class="hr"></div>
     <div class="ln"><span>Букет и дополнения</span><b>${rub(o.bouquet)}</b></div><div class="ln"><span>Доставка</span><b>${rub(o.delivery)}</b></div>${o.discount ? `<div class="ln green"><span>Скидка</span><b>−${rub(o.discount)}</b></div>` : ''}
     <div class="ln" style="font-size:17px;color:var(--ink)"><span>Итого</span><b style="font-size:22px">${rub(total(o))}</b></div>
@@ -1070,7 +1120,7 @@ function orderBody(c) {
     card_text: S.adds.includes('card') ? S.text.trim() : '',
     fulfillment: S.type === 'courier' ? 'delivery' : 'pickup',
     address_text: S.type === 'courier' ? [S.addr.trim(), comment && `(${comment})`].filter(Boolean).join(' ') : '',
-    recipient_name: S.rname.trim(), recipient_phone: S.phone.trim(),
+    recipient_name: S.rname.trim(), recipient_phone: normPhone(S.phone),
     delivery_date: ymd(day(S.day)), slot: SLOT_CODES[S.slot],
     ...(S.promoOk ? {promo_code: S.promo} : {})
   };
@@ -1288,7 +1338,7 @@ function rAccount() {
   const nm = [PROF.first, PROF.last].filter(Boolean).join(' ') || 'Гость';
   $('#bigAva').textContent = (PROF.first || 'Г')[0].toUpperCase(); $('#accName').textContent = nm; $('#accMail').textContent = PROF.email;
   $('#accStats').innerHTML = `<div><b>${ORDERS.length}</b><small>${plural(ORDERS.length, 'заказ', 'заказа', 'заказов').split(' ')[1]}</small></div><div><b>${ORDERS.filter(o => !fin(o)).length}</b><small>активных</small></div><div><b>${ADDR.length}</b><small>${plural(ADDR.length, 'адрес', 'адреса', 'адресов').split(' ')[1]}</small></div>`;
-  for (const k of ['first', 'last', 'phone', 'birth']) $('#pf_' + k).value = PROF[k] || '';
+  for (const k of ['first', 'last', 'phone', 'birth']) $('#pf_' + k).value = k === 'phone' ? fmtPhone(PROF.phone) : PROF[k] || '';
   $('#pf_mail').value = PROF.email; $('#profSave').disabled = true; $('#profHint').textContent = '';
   $('#accOrders').innerHTML = ORDERS.slice(0, 2).map(o => `<button class="mini" data-go="orders" data-sel="${o.num}">${orderPic(o)}<div><b>№ ${o.num} · ${rub(total(o))}</b><small>${o.date}, ${o.slot}</small></div><span class="badge st-${BADGE[o.status]}">${o.status}</span></button>`).join('') || '<div class="empty">Заказов пока нет</div>';
 }
@@ -1576,7 +1626,7 @@ function flOrdersHtml() {
     <small class="muted">${new Date(o.created).toLocaleString('ru-RU', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'})}</small>
     ${o.items.map(i => `<p>${esc(i)}</p>`).join('')}
     <p><b>${o.type === 'courier' ? 'Доставка' : 'Самовывоз'}:</b> ${o.date}, ${o.slot}${o.type === 'courier' ? ' · ' + esc(o.addr) : ''}</p>
-    <p>Получатель: ${esc(o.rname)}, ${esc(o.phone)}</p>
+    <p>Получатель: ${esc(o.rname)}, ${esc(showPhone(o.phone))}</p>
     <div class="ln"><span>Итого</span><b>${rub(total(o))}</b></div>
     ${nextLabel(o) ? `<button class="btn" data-advance="${o.id}">Следующий статус: ${nextLabel(o).toLowerCase()} <span aria-hidden="true">›</span></button>` : ''}</div>`).join('')}</div>`;
 }

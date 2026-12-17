@@ -1,0 +1,14 @@
+# 2026-12-17T10:57:39Z
+GET /api/payment/flags
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:57:39 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 44
+Connection: keep-alive
+X-Request-ID: e5d4782850164c2d26a184b4bae1f864
+
+{"payment_fail":false,"payment_slow":false}
+
