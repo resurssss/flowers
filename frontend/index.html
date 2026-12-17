@@ -312,7 +312,7 @@ textarea:disabled{background:var(--bg);color:var(--mu)}
           <label class="fld" id="fAddr"><span>Адрес доставки</span><div class="inp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 18s6-5.2 6-10a6 6 0 10-12 0c0 4.8 6 10 6 10z" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg><input id="addr" autocomplete="street-address" placeholder="Город, улица, дом, квартира"></div><small class="em">Укажите адрес доставки</small></label>
         </div>
         <div class="savedAddr" id="savedAddr"></div>
-        <div class="shop" id="pickupOnly"><b>Мастерская Bloomy</b><br><span class="muted">Санкт-Петербург, адрес мастерской. Самовывоз бесплатный, букет будет ждать вас в выбранный слот.</span></div>
+        <div class="shop" id="pickupOnly"><b>Мастерская Bloomy</b><br><span class="muted">Санкт-Петербург, Кронверкский пр., 49. Самовывоз бесплатный, букет будет ждать вас в выбранный слот.</span></div>
         <div class="fld"><span>Дата</span><div class="days" id="days"></div></div>
         <div class="fld" id="fSlot"><span>Время</span><div class="slots" id="slots"></div><small class="em">Выберите свободный слот</small></div>
         <div class="two">
@@ -1004,7 +1004,7 @@ function rOrders() {
     ${o.note ? `<div class="note">${esc(o.note)}</div>` : ''}
     <div class="hr"></div>
     <div class="comp">${orderPic(o)}<div><div class="sub">Авторский букет</div>${o.items.map(i => `<p>${esc(i)}</p>`).join('')}</div></div>
-    <div><div class="sub">${o.type === 'courier' ? 'Доставка' : 'Самовывоз'}</div><div style="font-weight:500">${o.date}, ${o.slot}</div>${o.type === 'courier' ? `<p>${esc(o.addr)}</p>` : '<p>Мастерская Bloomy</p>'}<p>Получатель: ${esc(o.rname)}, ${esc(showPhone(o.phone))}</p></div>
+    <div><div class="sub">${o.type === 'courier' ? 'Доставка' : 'Самовывоз'}</div><div style="font-weight:500">${o.date}, ${o.slot}</div>${o.type === 'courier' ? `<p>${esc(o.addr)}</p>` : '<p>Мастерская Bloomy, Санкт-Петербург, Кронверкский пр., 49</p>'}<p>Получатель: ${esc(o.rname)}, ${esc(showPhone(o.phone))}</p></div>
     <div class="hr"></div>
     <div class="ln"><span>Букет и дополнения</span><b>${rub(o.bouquet)}</b></div><div class="ln"><span>Доставка</span><b>${rub(o.delivery)}</b></div>${o.discount ? `<div class="ln green"><span>Скидка</span><b>−${rub(o.discount)}</b></div>` : ''}
     <div class="ln" style="font-size:17px;color:var(--ink)"><span>Итого</span><b style="font-size:22px">${rub(total(o))}</b></div>
@@ -1375,9 +1375,12 @@ const idle = b => { b.disabled = false; b.innerHTML = b.dataset.t; };
 
 /* окно ввода кода из письма: используется для смены пароля, почты и восстановления */
 let timer = null;
-function codeStep({title, step, of, ch, onOk, back}) {
+function codeStep({title, step, of, ch, onOk, back, ifExists}) {
+  const to = `<b style="color:var(--ink)">${esc(mask(ch.sentTo))}</b>`;
   dlg(`${steps3(step, of)}<h2 id="dlgT" style="font-size:44px">${title}</h2>
-    <p class="muted" style="margin:0">Мы отправили 6-значный код на <b style="color:var(--ink)">${esc(mask(ch.sentTo))}</b>. Код действует 10 минут.</p>
+    <p class="muted" style="margin:0">${ifExists
+      ? `Если на ${to} есть аккаунт, мы отправили туда 6-значный код. Код действует 10 минут. Письма нет — проверьте адрес и папку «Спам».`
+      : `Мы отправили 6-значный код на ${to}. Код действует 10 минут.`}</p>
     <div class="code" id="code">${'<input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Цифра кода">'.repeat(6)}</div>
     <div class="msg bad" id="codeMsg" role="alert"></div>
     <button class="btn wide" id="codeOk" disabled>Подтвердить</button>
@@ -1429,7 +1432,7 @@ function forgot(email) {
     const m = $('#fgMail').value.trim(); if (!emailOk(m)) { $('#fgM').classList.add('err'); return; }
     const b = e.currentTarget; busy(b, 'Отправляем…');
     let ch; try { ch = await api.forgotPassword(m); } catch (err) { idle(b); toast(errText(err)); return; }
-    codeStep({title: 'Введите код', step: 2, of: 3, ch, back: () => forgot(m), onOk: async code => newPass(m, code)});
+    codeStep({title: 'Введите код', step: 2, of: 3, ch, ifExists: true, back: () => forgot(m), onOk: async code => newPass(m, code)});
   });
 }
 function newPass(email, code) {
@@ -1625,7 +1628,7 @@ function flOrdersHtml() {
   return chips + `<div class="pgrid">${FL.orders.map(o => `<div class="card pc"><div class="h"><b>№ ${o.num}</b><span class="badge st-${BADGE[o.status]}">${o.status}</span></div>
     <small class="muted">${new Date(o.created).toLocaleString('ru-RU', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'})}</small>
     ${o.items.map(i => `<p>${esc(i)}</p>`).join('')}
-    <p><b>${o.type === 'courier' ? 'Доставка' : 'Самовывоз'}:</b> ${o.date}, ${o.slot}${o.type === 'courier' ? ' · ' + esc(o.addr) : ''}</p>
+    <p><b>${o.type === 'courier' ? 'Доставка' : 'Самовывоз'}:</b> ${o.date}, ${o.slot}${o.type === 'courier' ? ' · ' + esc(o.addr) : ' · Мастерская Bloomy, Санкт-Петербург, Кронверкский пр., 49'}</p>
     <p>Получатель: ${esc(o.rname)}, ${esc(showPhone(o.phone))}</p>
     <div class="ln"><span>Итого</span><b>${rub(total(o))}</b></div>
     ${nextLabel(o) ? `<button class="btn" data-advance="${o.id}">Следующий статус: ${nextLabel(o).toLowerCase()} <span aria-hidden="true">›</span></button>` : ''}</div>`).join('')}</div>`;
