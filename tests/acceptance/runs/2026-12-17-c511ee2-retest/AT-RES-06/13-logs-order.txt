@@ -1,0 +1,28 @@
+order-1  | {"time":"2026-12-17T19:18:44.399334046Z","level":"INFO","msg":"http request","service":"order","port":"public","method":"POST","path":"/orders","route":"POST /orders","status":202,"duration_ms":16,"correlation_id":"ec60d99f7c48aedb65eee12b032c2085"}
+order-1  | {"time":"2026-12-17T19:18:48.416535256Z","level":"INFO","msg":"shutdown signal received","service":"order"}
+order-1  | {"time":"2026-12-17T19:18:48.416578048Z","level":"INFO","msg":"shutdown hook done","service":"order","hook":"sse"}
+order-1  | {"time":"2026-12-17T19:18:48.417151256Z","level":"INFO","msg":"shutdown hook done","service":"order","hook":"saga"}
+order-1  | {"time":"2026-12-17T19:18:48.417169381Z","level":"INFO","msg":"shutdown hook done","service":"order","hook":"outbox"}
+order-1  | {"time":"2026-12-17T19:18:48.42098184Z","level":"INFO","msg":"shutdown hook done","service":"order","hook":"rabbitmq"}
+order-1  | {"time":"2026-12-17T19:18:48.421206381Z","level":"INFO","msg":"shutdown hook done","service":"order","hook":"db"}
+order-1  | {"time":"2026-12-17T19:18:48.421308006Z","level":"INFO","msg":"stopped","service":"order"}
+order-1  | {"time":"2026-12-17T19:18:48.58767759Z","level":"INFO","msg":"listening","service":"order","port":"internal","addr":":8081"}
+order-1  | {"time":"2026-12-17T19:18:48.587752006Z","level":"INFO","msg":"listening","service":"order","port":"public","addr":":8080"}
+order-1  | {"time":"2026-12-17T19:18:48.606046048Z","level":"INFO","msg":"rabbitmq connected","service":"order","consumers":2}
+order-1  | {"time":"2026-12-17T19:18:54.996808009Z","level":"INFO","msg":"http request","service":"order","port":"public","method":"POST","path":"/orders/e0623f48-8e14-45ad-9f7a-91485e918e80/pay/confirm","route":"POST /orders/{id}/pay/confirm","status":200,"duration_ms":12,"correlation_id":"7cc2bdb01d1a84a285460ae307a1ea4f"}
+order-1  | {"time":"2026-12-17T19:18:59.06810997Z","level":"INFO","msg":"http request","service":"order","port":"public","method":"GET","path":"/orders/e0623f48-8e14-45ad-9f7a-91485e918e80","route":"GET /orders/{id}","status":200,"duration_ms":7,"correlation_id":"91222808d8484bbb9f254b9d8efcf994"}
+order-1  | {"time":"2026-12-17T19:19:06.711493209Z","level":"INFO","msg":"http request","service":"order","port":"public","method":"POST","path":"/orders","route":"POST /orders","status":202,"duration_ms":14,"correlation_id":"82e00f1ffb786eca9f894c1eaf28c335"}
+order-1  | {"time":"2026-12-17T19:19:07.004347501Z","level":"INFO","msg":"shutdown signal received","service":"order"}
+order-1  | {"time":"2026-12-17T19:19:07.004367834Z","level":"INFO","msg":"shutdown hook done","service":"order","hook":"sse"}
+order-1  | {"time":"2026-12-17T19:19:07.004581001Z","level":"INFO","msg":"shutdown hook done","service":"order","hook":"saga"}
+order-1  | {"time":"2026-12-17T19:19:07.004651876Z","level":"INFO","msg":"shutdown hook done","service":"order","hook":"outbox"}
+order-1  | {"time":"2026-12-17T19:19:07.008528376Z","level":"INFO","msg":"shutdown hook done","service":"order","hook":"rabbitmq"}
+order-1  | {"time":"2026-12-17T19:19:07.008763084Z","level":"INFO","msg":"shutdown hook done","service":"order","hook":"db"}
+order-1  | {"time":"2026-12-17T19:19:07.008827959Z","level":"INFO","msg":"stopped","service":"order"}
+order-1  | {"time":"2026-12-17T19:19:07.183450751Z","level":"INFO","msg":"listening","service":"order","port":"public","addr":":8080"}
+order-1  | {"time":"2026-12-17T19:19:07.183456876Z","level":"INFO","msg":"listening","service":"order","port":"internal","addr":":8081"}
+order-1  | {"time":"2026-12-17T19:19:07.201619001Z","level":"INFO","msg":"rabbitmq connected","service":"order","consumers":2}
+order-1  | {"time":"2026-12-17T19:24:03.869374972Z","level":"INFO","msg":"http request","service":"order","port":"public","method":"GET","path":"/orders","route":"GET /orders","status":200,"duration_ms":66,"correlation_id":"7de0c6fe4b13184a77d4c7bb0056f70f"}
+order-1  | {"time":"2026-12-17T19:24:06.467110417Z","level":"INFO","msg":"http request","service":"order","port":"public","method":"GET","path":"/orders","route":"GET /orders","status":200,"duration_ms":19,"correlation_id":"caf6b99f4d8f7c1155e65ae80e75cb97"}
+order-1  | {"time":"2026-12-17T19:24:07.188947959Z","level":"INFO","msg":"saga recovery","service":"order","order_id":"c02717dd-48af-4c16-9fa3-30465b0ee4bb","step":"payment_pending","attempt":1,"correlation_id":"15024191-9fa4-4da5-a9d4-c867ed9c5e27"}
+order-1  | {"time":"2026-12-17T19:25:42.788154545Z","level":"INFO","msg":"http request","service":"order","port":"public","method":"GET","path":"/orders/c02717dd-48af-4c16-9fa3-30465b0ee4bb","route":"GET /orders/{id}","status":200,"duration_ms":7,"correlation_id":"4580655b999bc5744515f15bab35391f"}

@@ -1,0 +1,20 @@
+account swagger.json 200 application/json; charset=utf-8 28760
+account assets/swagger-ui-bundle.js 200 text/javascript; charset=utf-8 1806268
+account assets/swagger-ui.css 200 text/css; charset=utf-8 205828
+account assets/favicon-32x32.png 200 image/png 628
+  2.0 Bloomy Account API servers= None basePath= /api paths= 11
+catalog swagger.json 200 application/json; charset=utf-8 31310
+catalog assets/swagger-ui-bundle.js 200 text/javascript; charset=utf-8 1806268
+catalog assets/swagger-ui.css 200 text/css; charset=utf-8 205828
+catalog assets/favicon-32x32.png 200 image/png 628
+  2.0 Bloomy Catalog API servers= None basePath= /api paths= 10
+orders swagger.json 200 application/json; charset=utf-8 29405
+orders assets/swagger-ui-bundle.js 200 text/javascript; charset=utf-8 1806268
+orders assets/swagger-ui.css 200 text/css; charset=utf-8 205828
+orders assets/favicon-32x32.png 200 image/png 628
+  2.0 Bloomy Order API servers= None basePath= /api paths= 9
+payment swagger.json 200 application/json; charset=utf-8 12284
+payment assets/swagger-ui-bundle.js 200 text/javascript; charset=utf-8 1806268
+payment assets/swagger-ui.css 200 text/css; charset=utf-8 205828
+payment assets/favicon-32x32.png 200 image/png 628
+  2.0 Bloomy Payment API servers= None basePath= /api paths= 5

@@ -1,0 +1,14 @@
+# 2026-12-17T19:18:00Z
+GET /api/orders
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 19:18:00 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 3
+Connection: keep-alive
+X-Request-ID: a5be333f8051cfdc2a3164049fd43f94
+
+[]
+

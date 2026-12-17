@@ -1,0 +1,15 @@
+# 2026-12-17T19:16:07Z
+POST /api/orders
+{"flowers":[{"item_id":"0b0e0000-0000-4000-8000-000000000108","qty":2}],"card_text":"","fulfillment":"pickup","recipient_name":"Тест","recipient_phone":"+7 921 000-00-00","delivery_date":"2026-12-18","slot":"13-16"}
+
+HTTP 503
+HTTP/1.1 503 Service Unavailable
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 19:16:07 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 157
+Connection: keep-alive
+X-Request-ID: a2fcadb0a1683b9b9b1d153235c1b2c0
+
+{"error":{"code":"payment_unavailable","message":"the payment service is not available, try again later"},"order_id":"117d2bdd-a88e-4fd1-b5ed-15697a4ae5f7"}
+

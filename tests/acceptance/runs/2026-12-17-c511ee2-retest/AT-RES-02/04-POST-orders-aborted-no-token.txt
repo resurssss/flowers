@@ -1,0 +1,15 @@
+# 2026-12-17T19:15:52Z
+POST /api/orders
+{"flowers":[{"item_id":"0b0e0000-0000-4000-8000-000000000108","qty":2}],"card_text":"","fulfillment":"pickup","recipient_name":"Тест","recipient_phone":"+7 921 000-00-00","delivery_date":"2026-12-18","slot":"13-16"}
+
+HTTP 
+HTTP/1.1 401 Unauthorized
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 19:15:52 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 74
+Connection: keep-alive
+X-Request-ID: 0cf07fa8b91ce5fc56e2f6ddf9001acf
+
+{"error":{"code":"unauthorized","message":"token is missing or expired"}}
+

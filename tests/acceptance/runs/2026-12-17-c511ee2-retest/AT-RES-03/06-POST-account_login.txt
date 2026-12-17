@@ -1,0 +1,14 @@
+# 2026-12-17T19:17:56Z
+POST /api/account/login
+{"email":"retest-res03-191750@test.bloomy","password":"Bloomy2026"}
+
+HTTP 503
+HTTP/1.1 503 Service Temporarily Unavailable
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 19:17:56 GMT
+Content-Type: application/json
+Content-Length: 98
+Connection: keep-alive
+X-Request-ID: 12d7316579e8fbb1216e3986a54f412b
+
+{"error":{"code":"service_unavailable","message":"the service is not available, try again later"}}

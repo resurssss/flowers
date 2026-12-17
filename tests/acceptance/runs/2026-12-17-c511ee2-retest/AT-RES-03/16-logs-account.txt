@@ -1,0 +1,4 @@
+account-1  | {"time":"2026-12-17T19:18:06.392729876Z","level":"INFO","msg":"listening","service":"account","port":"internal","addr":":8081"}
+account-1  | {"time":"2026-12-17T19:18:06.392753001Z","level":"INFO","msg":"listening","service":"account","port":"public","addr":":8080"}
+account-1  | {"time":"2026-12-17T19:18:16.575653339Z","level":"INFO","msg":"http request","service":"account","port":"public","method":"POST","path":"/account/login","route":"POST /account/login","status":200,"duration_ms":71,"correlation_id":"75a8e7b5a4130a6e5bb6cf1b32f6d263"}
+account-1  | {"time":"2026-12-17T19:18:16.655885464Z","level":"INFO","msg":"http request","service":"account","port":"public","method":"GET","path":"/account/me","route":"GET /account/me","status":200,"duration_ms":1,"correlation_id":"58e3fd7cfd02fe4a3953514ab233a9a0"}

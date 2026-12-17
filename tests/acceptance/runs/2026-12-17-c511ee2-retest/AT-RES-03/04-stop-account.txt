@@ -1,0 +1,5 @@
+# 2026-12-17T19:17:55Z docker compose stop account
+ Container bloomytest-account-1 Stopping 
+ Container bloomytest-account-1 Stopped 
+# 2026-12-17T19:17:55Z done
+account Exited (0) Less than a second ago

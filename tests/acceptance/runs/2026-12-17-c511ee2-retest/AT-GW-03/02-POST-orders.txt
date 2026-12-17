@@ -1,0 +1,15 @@
+# 2026-12-17T19:14:28Z
+POST /api/orders
+{"flowers":[{"item_id":"0b0e0000-0000-4000-8000-000000000108","qty":1}],"card_text":"","fulfillment":"pickup","recipient_name":"Тест","recipient_phone":"+7 921 000-00-00","delivery_date":"2026-12-18","slot":"13-16"}
+
+HTTP 202
+HTTP/1.1 202 Accepted
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 19:14:28 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 584
+Connection: keep-alive
+X-Request-ID: 11f84d5643a76d229c4ca3715c1a14e7
+
+{"id":"a7046995-9b49-41d8-9f7c-12eb81762e5f","status":"awaiting_payment","refund_status":"none","fulfillment":"pickup","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000108","type":"flower","name":"Тюльпан","price":18100,"qty":1}],"items_total":18100,"discount":0,"delivery_price":0,"total":18100,"promo_code":"","address_text":"","recipient_name":"Тест","recipient_phone":"+7 921 000-00-00","delivery_date":"2026-12-18","slot":"13-16","card_text":"","cancel_reason":"","version":2,"created_at":"2026-12-17T19:14:28.473329Z","updated_at":"2026-12-17T19:14:28.480028Z"}
+

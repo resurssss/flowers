@@ -1,0 +1,4 @@
+host= None schemes= None basePath= /api
+/catalog/items methods: ['get', 'post']
+[{"type": "string", "description": "flower, wrapping, ribbon или addon", "name": "type", "in": "query"}]
+time_total=0.002837 code=200

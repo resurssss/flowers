@@ -1,0 +1,3 @@
+payment-1  | {"time":"2026-12-17T19:16:28.405659594Z","level":"INFO","msg":"listening","service":"payment","port":"public","addr":":8080"}
+payment-1  | {"time":"2026-12-17T19:16:28.405646219Z","level":"INFO","msg":"listening","service":"payment","port":"internal","addr":":8081"}
+payment-1  | {"time":"2026-12-17T19:16:28.413120678Z","level":"INFO","msg":"rabbitmq connected","service":"payment","consumers":1}

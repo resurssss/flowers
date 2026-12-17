@@ -1,0 +1,32 @@
+# 2026-12-17T19:16:19Z
+## order outbox_events
+      event_type      |          created_at           |         published_at          
+----------------------+-------------------------------+-------------------------------
+ order.status_changed | 2026-12-17 19:16:06.990048+00 | 2026-12-17 19:16:07.359658+00
+ order.status_changed | 2026-12-17 19:16:07.002064+00 | 2026-12-17 19:16:07.359658+00
+ order.status_changed | 2026-12-17 19:16:07.625008+00 | 2026-12-17 19:16:08.36014+00
+ order.cancelled      | 2026-12-17 19:16:07.625008+00 | 2026-12-17 19:16:08.36014+00
+(4 rows)
+
+## order status history
+  id   |               order_id               |   from_status    |    to_status     | actor  |              at               
+-------+--------------------------------------+------------------+------------------+--------+-------------------------------
+ 65919 | 117d2bdd-a88e-4fd1-b5ed-15697a4ae5f7 |                  | reserving        | buyer  | 2026-12-17 19:16:06.990048+00
+ 65920 | 117d2bdd-a88e-4fd1-b5ed-15697a4ae5f7 | reserving        | awaiting_payment | system | 2026-12-17 19:16:07.002064+00
+ 65921 | 117d2bdd-a88e-4fd1-b5ed-15697a4ae5f7 | awaiting_payment | cancelled        | system | 2026-12-17 19:16:07.625008+00
+(3 rows)
+
+## saga_state
+               order_id               | step | attempts |           deadline            | last_error 
+--------------------------------------+------+----------+-------------------------------+------------
+ 117d2bdd-a88e-4fd1-b5ed-15697a4ae5f7 | done |        0 | 2026-12-17 19:17:07.002946+00 | 
+(1 row)
+
+## catalog inbox
+    table_name     
+-------------------
+ reservations
+ reservation_items
+ inbox_events
+(3 rows)
+
