@@ -20,8 +20,13 @@ if [[ ${#ids[@]} -eq 0 ]]; then
 fi
 
 for id in "${ids[@]}"; do
-  code=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT -H "Authorization: Bearer $token" \
-    -H 'Content-Type: application/json' -d "{\"stock\":$stock}" "$GATEWAY/api/catalog/items/$id/stock")
+  # the real gateway allows 10 requests/s (burst 20): on 429 wait and try again
+  for attempt in 1 2 3 4 5; do
+    code=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT -H "Authorization: Bearer $token" \
+      -H 'Content-Type: application/json' -d "{\"stock\":$stock}" "$GATEWAY/api/catalog/items/$id/stock")
+    [[ "$code" == 429 ]] || break
+    sleep 1
+  done
   echo "$id stock=$stock HTTP $code"
   [[ "$code" == 200 ]] || die "could not set stock of $id"
 done

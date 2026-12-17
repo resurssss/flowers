@@ -40,6 +40,9 @@ services:
       K6_PROMETHEUS_RW_SERVER_URL: http://prometheus:9090/api/v1/write
       K6_PROMETHEUS_RW_TREND_STATS: p(95),p(99),avg,max
       K6_NO_USAGE_REPORT: "true"
+      # knobs of the scripts (README): DURATION for lt-05, STEP for lt-03
+      DURATION: ${DURATION:-}
+      STEP: ${STEP:-}
 
   sseprobe:
     build: ./tests/load/sseprobe
