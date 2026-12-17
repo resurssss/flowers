@@ -20,6 +20,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"net"
 	"net/http"
 	"time"
 
@@ -91,7 +92,7 @@ func New(log *slog.Logger, opt Options) *Client {
 		opt.Classify = func(status int, _ []byte, err error) bool { return err != nil || status >= 500 }
 	}
 	if opt.HTTP == nil {
-		opt.HTTP = &http.Client{}
+		opt.HTTP = newHTTP()
 	}
 	c := &Client{opt: opt, log: log}
 	c.requests = prometheus.NewCounterVec(prometheus.CounterOpts{
@@ -173,8 +174,10 @@ func (c *Client) Do(ctx context.Context, method, url string, body any) (*Respons
 
 		sent := false
 		call := func() (*Response, error) {
-			sent = true
 			r, err := c.once(ctx, method, url, payload)
+			// a request that never got a connection (name not resolved,
+			// connection refused) cannot have been processed by the other side
+			sent = err == nil || !notConnected(err)
 			if err != nil || r.Failed {
 				// Tell the breaker this was a failure; the answer is kept in r.
 				return r, errAttemptFailed{err}
@@ -219,6 +222,17 @@ func (c *Client) Do(ctx context.Context, method, url string, body any) (*Respons
 		return res, nil
 	}
 	return res, lastErr
+}
+
+// notConnected reports an error raised before the request was written: the
+// name did not resolve or the connection was not established.
+func notConnected(err error) bool {
+	var dns *net.DNSError
+	if errors.As(err, &dns) {
+		return true
+	}
+	var op *net.OpError
+	return errors.As(err, &op) && op.Op == "dial"
 }
 
 // errAttemptFailed marks a failed attempt for the breaker and carries the cause.
