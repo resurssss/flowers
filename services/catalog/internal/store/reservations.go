@@ -31,7 +31,15 @@ func (s *Store) Reserve(ctx context.Context, orderID string, lines []app.Line, e
 	slices.Sort(ids)
 
 	err := pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
-		rows, err := tx.Query(ctx, `SELECT `+cols+` FROM items WHERE id = ANY($1::uuid[]) ORDER BY id FOR UPDATE`, ids)
+		// Lock first, read after. A row lock waited for is re-read by PostgreSQL,
+		// but a subquery in the same statement (the reserved sum) keeps the
+		// snapshot taken before the wait and misses the reservation the previous
+		// holder of the lock just made: oversell under concurrent orders. The
+		// second statement gets a fresh snapshot (READ COMMITTED).
+		if _, err := tx.Exec(ctx, `SELECT 1 FROM items WHERE id = ANY($1::uuid[]) ORDER BY id FOR UPDATE`, ids); err != nil {
+			return err
+		}
+		rows, err := tx.Query(ctx, `SELECT `+cols+` FROM items WHERE id = ANY($1::uuid[]) ORDER BY id`, ids)
 		if err != nil {
 			return err
 		}

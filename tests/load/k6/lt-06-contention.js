@@ -4,7 +4,7 @@
 //
 // setup() sets the stock to 100 and logs in all 300 buyers first, so that the orders
 // start together instead of waiting for bcrypt.
-import { check, fail } from 'k6';
+import { check, fail, sleep } from 'k6';
 import exec from 'k6/execution';
 import { call, login, placeAndPay, shopDate } from './lib-api.js';
 import { counters } from './lib-scenarios.js';
@@ -49,9 +49,16 @@ export default function (data) {
   }, counters);
 }
 
+// The stock is written off when Catalog gets order.paid from RabbitMQ, a moment after
+// the payment: wait up to 30 s for the reservations to turn into sold flowers.
 export function teardown() {
-  const list = call('GET', '/catalog/admin/items?type=flower', 'admin', null, 'admin_list');
-  const it = list && list.status === 200 ? list.json().find((x) => x.id === RANUNCULUS) : null;
+  let it = null;
+  for (let i = 0; i < 30; i++) {
+    const list = call('GET', '/catalog/admin/items?type=flower', 'admin', null, 'admin_list');
+    it = list && list.status === 200 ? list.json().find((x) => x.id === RANUNCULUS) : null;
+    if (it && it.reserved === 0) break;
+    sleep(1);
+  }
   console.log(`ranunculus after the rush: ${JSON.stringify(it && { stock: it.stock, reserved: it.reserved })}`);
   check(it, {
     'stock: ends at 0': (x) => x && x.stock === 0,
