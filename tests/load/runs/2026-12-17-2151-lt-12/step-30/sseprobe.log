@@ -1,0 +1,4 @@
+ Container bloomytest-sseprobe-run-677ee06b143c Creating 
+ Container bloomytest-sseprobe-run-677ee06b143c Created 
+18:56:21 florist login (set FLORIST_EMAIL and FLORIST_PASSWORD): POST /api/account/login: HTTP 500 {"error":{"code":"internal","message":"Что-то пошло не так, попробуйте ещё раз"}}
+

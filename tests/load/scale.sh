@@ -64,6 +64,27 @@ mkdir -p "$run" && chmod 777 "$run"
 "${LOAD[@]}" up -d --wait postgres >/dev/null
 echo "postgres max_connections (in use): $("${LOAD[@]}" exec -T postgres psql -U postgres -tAc 'show max_connections')" >>"$run/meta.txt"
 
+# wait_reachable <seconds>: until every copy answers /health on its own address
+# from the gateway and from order-1; prints "<reachable>/<all>"
+wait_reachable() {
+  local limit=$1 start=$SECONDS ips bad all proj=${COMPOSE_PROJECT_NAME:-bloomy}
+  while :; do
+    ips=$(for s in "${SERVICES[@]}"; do
+      docker ps -q --filter "label=com.docker.compose.project=$proj" --filter "label=com.docker.compose.service=$s"
+    done | xargs docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}')
+    all=$(echo "$ips" | wc -w | tr -d ' ')
+    bad=0
+    for from in "$proj-nginx-1" "$proj-order-1"; do
+      bad=$(( bad + $(docker exec "$from" sh -c "for ip in $(echo $ips); do (wget -q -T 1 -O /dev/null http://\$ip:8081/health 2>/dev/null || echo x) & done; wait" | grep -c x || true) ))
+    done
+    if [[ $bad == 0 || $(( SECONDS - start )) -ge $limit ]]; then
+      echo "$(( all - bad / 2 ))/$all"
+      return
+    fi
+    sleep 3
+  done
+}
+
 replicas() { # running and healthy copies of a service
   local s="$1" all healthy
   all=$("${LOAD[@]}" ps --format '{{.Service}} {{.State}}' "$s" 2>/dev/null | grep -c " running" || true)
@@ -84,10 +105,18 @@ for n in $STEPS; do
     --scale account="$n" --scale catalog="$n" --scale order="$n" --scale payment="$n" \
     "${SERVICES[@]}" >"$step/up.log" 2>&1 || up_ok=0
   up_s=$(( SECONDS - t0 ))
+  # "healthy" is checked inside the container. On Docker Desktop a container that
+  # has just started may still be unreachable from the others for a minute or two,
+  # yet its address is already in the DNS. Wait until every copy answers over the
+  # network from the gateway and from Order, as a Kubernetes readiness probe would.
+  t1=$SECONDS
+  reachable=$(wait_reachable 240)
+  net_s=$(( SECONDS - t1 ))
   # nginx resolves the names every 5 s; give it and the JWKS caches a moment
   sleep 10
   {
     echo "scale: $n, compose up --wait ok: $up_ok, took ${up_s}s"
+    echo "reachable over the network: $reachable, waited ${net_s}s"
     for s in "${SERVICES[@]}"; do echo "$s healthy/running: $(replicas "$s")"; done
     echo "containers running: $(docker ps -q | wc -l | tr -d ' ')"
     echo "postgres connections: $("${LOAD[@]}" exec -T postgres psql -U postgres -tAc 'select count(*) from pg_stat_activity' 2>/dev/null)"

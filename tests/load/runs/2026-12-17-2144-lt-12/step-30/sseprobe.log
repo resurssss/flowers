@@ -1,0 +1,5 @@
+ Container bloomytest-sseprobe-run-9d4e8945676a Creating 
+ Container bloomytest-sseprobe-run-9d4e8945676a Created 
+18:45:26 streams open: 100 of 100
+18:45:52 buyer 2 order: order c6904728-ee69-4918-aa7d-18724dd12dfe is payment_timeout, not paid
+

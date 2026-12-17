@@ -1,0 +1,13 @@
+scale: 30, compose up --wait ok: 1, took 27s
+reachable over the network: 92/120, waited 243s
+account healthy/running: 30/30
+catalog healthy/running: 30/30
+order healthy/running: 30/30
+payment healthy/running: 30/30
+containers running: 131
+postgres connections: 181
+postgres connections after load: 215
+restarts: 0
+log lines 'too many clients': 0
+log lines level ERROR: 3
+invariants with 30 copies running: connected
