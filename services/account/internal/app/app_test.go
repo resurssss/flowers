@@ -354,3 +354,29 @@ func TestCodeResendThrottle(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+// A taken phone and a taken email answer differently, so the user does not try
+// to restore a password on an email that has no account.
+func TestRegisterConflictSaysWhichField(t *testing.T) {
+	e := setup(t)
+	ctx := context.Background()
+	signUp(t, e)
+	code := func(err error) string {
+		t.Helper()
+		ae, ok := app.AsError(err)
+		if !ok || ae.Kind != app.KindConflict {
+			t.Fatalf("want conflict, got %v", err)
+		}
+		return ae.Code
+	}
+	samePhone := anna
+	samePhone.Email = "other@example.com"
+	if c := code(e.svc.Register(ctx, samePhone)); c != "phone_taken" {
+		t.Fatalf("same phone: code %q", c)
+	}
+	sameEmail := anna
+	sameEmail.Phone = "+7 999 000-00-00"
+	if c := code(e.svc.Register(ctx, sameEmail)); c != "already_registered" {
+		t.Fatalf("same email: code %q", c)
+	}
+}
