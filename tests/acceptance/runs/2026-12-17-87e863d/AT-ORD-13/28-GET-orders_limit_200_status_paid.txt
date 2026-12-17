@@ -1,0 +1,14 @@
+# 2026-12-17T10:58:19Z
+GET /api/orders?limit=200&status=paid
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:19 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 811
+Connection: keep-alive
+X-Request-ID: 9213c4156ee34aca5ecb7a3aa4cdc861
+
+[{"id":"d77d988f-9180-42a7-9a1a-0c1be7dd2575","status":"paid","refund_status":"none","fulfillment":"pickup","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000101","type":"flower","name":"Роза Pink","price":25000,"qty":3},{"item_id":"0b0e0000-0000-4000-8000-000000000302","type":"ribbon","name":"Нежно-розовая","price":0,"qty":1},{"item_id":"0b0e0000-0000-4000-8000-000000000201","type":"wrapping","name":"Крафт","price":0,"qty":1}],"items_total":75000,"discount":0,"delivery_price":0,"total":75000,"promo_code":"","address_text":"","recipient_name":"Тест Флорист","recipient_phone":"+79990000013","delivery_date":"2026-12-18","slot":"13-16","card_text":"","cancel_reason":"","version":3,"created_at":"2026-12-17T10:58:12.056683Z","updated_at":"2026-12-17T10:58:17.657082Z"}]
+

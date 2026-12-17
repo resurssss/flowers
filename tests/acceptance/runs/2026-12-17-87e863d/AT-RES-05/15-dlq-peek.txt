@@ -1,0 +1,40 @@
+# 2026-12-17T11:24:01Z POST /api/queues/2F/bloomy.dlq/get ackmode=ack_requeue_true (peek, message stays)
+[
+    {
+        "payload_bytes": 363,
+        "redelivered": false,
+        "exchange": "bloomy.dlx",
+        "routing_key": "payment.events",
+        "message_count": 0,
+        "properties": {
+            "type": "order.cancelled",
+            "message_id": "2c1faa7a-d5c8-4a6e-81e3-ad246d92ec83",
+            "delivery_mode": 2,
+            "headers": {
+                "x-correlation-id": "at-res-05-2c1faa7a",
+                "x-death": [
+                    {
+                        "count": 1,
+                        "exchange": "",
+                        "queue": "payment.events",
+                        "reason": "rejected",
+                        "routing-keys": [
+                            "payment.events"
+                        ],
+                        "time": 1797506606
+                    }
+                ],
+                "x-first-death-exchange": "",
+                "x-first-death-queue": "payment.events",
+                "x-first-death-reason": "rejected",
+                "x-last-death-exchange": "",
+                "x-last-death-queue": "payment.events",
+                "x-last-death-reason": "rejected",
+                "x-retry-count": 2
+            },
+            "content_type": "application/json"
+        },
+        "payload": "{\"payload\": {\"restock\": true, \"user_id\": \"c3f0b845-aaaa-4937-b426-86b56481e1a8\", \"order_id\": \"03343dae-de32-43d5-a12e-89d1ca3598ae\", \"cancelled_from\": \"awaiting_payment\"}, \"event_id\": \"2c1faa7a-d5c8-4a6e-81e3-ad246d92ec83\", \"event_type\": \"order.cancelled\", \"occurred_at\": \"2026-12-17T11:23:23.544330Z\", \"correlation_id\": \"at-res-05-2c1faa7a\", \"schema_version\": 1}",
+        "payload_encoding": "string"
+    }
+]

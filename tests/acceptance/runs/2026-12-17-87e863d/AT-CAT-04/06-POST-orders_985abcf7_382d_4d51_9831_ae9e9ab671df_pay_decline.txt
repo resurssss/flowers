@@ -1,0 +1,14 @@
+# 2026-12-17T11:00:02Z
+POST /api/orders/985abcf7-382d-4d51-9831-ae9e9ab671df/pay/decline
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:02 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 587
+Connection: keep-alive
+X-Request-ID: e8be3caed6da461907d8ad87aeff29c9
+
+{"id":"985abcf7-382d-4d51-9831-ae9e9ab671df","status":"cancelled","refund_status":"none","fulfillment":"pickup","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000106","type":"flower","name":"Пион","price":59100,"qty":8}],"items_total":472800,"discount":0,"delivery_price":0,"total":472800,"promo_code":"","address_text":"","recipient_name":"Тест","recipient_phone":"+7 921 000-00-00","delivery_date":"2026-12-18","slot":"13-16","card_text":"","cancel_reason":"payment_failed","version":3,"created_at":"2026-12-17T11:00:01.879315Z","updated_at":"2026-12-17T11:00:01.882776Z"}
+

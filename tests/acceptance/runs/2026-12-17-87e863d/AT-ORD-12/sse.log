@@ -1,0 +1,4 @@
+2026-12-17T10:58:58.183+00:00 connected HTTP 200
+2026-12-17T10:59:01.368+00:00 status {"status":"assembling","user_id":"66c2f412-84b1-40a8-b7a6-739eb5fc649f","version":4,"order_id":"d1d6d264-8651-45e4-ab18-fef5314f09c2","fulfillment":"pickup","refund_status":"none"}
+2026-12-17T10:59:11.370+00:00 status {"status":"assembled","user_id":"66c2f412-84b1-40a8-b7a6-739eb5fc649f","version":5,"order_id":"d1d6d264-8651-45e4-ab18-fef5314f09c2","fulfillment":"pickup","refund_status":"none"}
+2026-12-17T10:59:21.367+00:00 status {"status":"picked_up","user_id":"66c2f412-84b1-40a8-b7a6-739eb5fc649f","version":6,"order_id":"d1d6d264-8651-45e4-ab18-fef5314f09c2","fulfillment":"pickup","refund_status":"none"}

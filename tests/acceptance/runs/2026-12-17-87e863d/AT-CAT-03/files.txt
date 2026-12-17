@@ -1,0 +1,8 @@
+ok.webp 8930 bytes WEBP (800, 800)
+big.webp 1600604 bytes WEBP (1200, 1200)
+huge.webp 16820 bytes WEBP (3000, 3000)
+fake.webp 978 bytes PNG (300, 300)
+/private/tmp/claude-501/s/500036760033/scratchpad/me/photos/big.webp:  RIFF (little-endian) data, Web/P image, VP8 encoding, 1200x1200, Scaling: [none]x[none], YUV color, decoders should clamp
+/private/tmp/claude-501/s/500036760033/scratchpad/me/photos/fake.webp: PNG image data, 300 x 300, 8-bit/color RGB, non-interlaced
+/private/tmp/claude-501/s/500036760033/scratchpad/me/photos/huge.webp: RIFF (little-endian) data, Web/P image, VP8 encoding, 3000x3000, Scaling: [none]x[none], YUV color, decoders should clamp
+/private/tmp/claude-501/s/500036760033/scratchpad/me/photos/ok.webp:   RIFF (little-endian) data, Web/P image, VP8 encoding, 800x800, Scaling: [none]x[none], YUV color, decoders should clamp

@@ -1,0 +1,3 @@
+$ git check-ignore .env
+.gitignore:2:.env	.env
+exit=0

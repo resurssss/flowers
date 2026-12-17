@@ -1,0 +1,6 @@
+# 2026-12-17T11:23:03Z POST http://localhost:15672/api/exchanges/%2F/bloomy.events/publish
+{"properties": {"content_type": "application/json", "delivery_mode": 2, "message_id": "66776231-e3c6-4137-a33b-28ea03a747f7", "type": "order.paid", "headers": {"x-correlation-id": "133494a398c1cb99ef0838744caae1e8"}}, "routing_key": "order.paid", "payload": "{\"payload\": {\"items\": [{\"qty\": 2, \"item_id\": \"0b0e0000-0000-4000-8000-000000000108\"}, {\"qty\": 1, \"item_id\": \"0b0e0000-0000-4000-8000-000000000301\"}, {\"qty\": 1, \"item_id\": \"0b0e0000-0000-4000-8000-000000000201\"}], \"order_id\": \"36d756bd-504a-4e16-9edb-6dbf4f6e8dcc\"}, \"event_id\": \"66776231-e3c6-4137-a33b-28ea03a747f7\", \"event_type\": \"order.paid\", \"occurred_at\": \"2026-12-17T11:22:37.842319466Z\", \"correlation_id\": \"133494a398c1cb99ef0838744caae1e8\", \"schema_version\": 1}", "payload_encoding": "string"}
+
+--- response:
+{"routed":true}
+HTTP 200

@@ -1,0 +1,16 @@
+# 2026-12-17T10:57:26Z
+POST /api/account/register
+{"name":"Тест 03","phone":"+79001110301","email":"at-acc-03@test.bloomy","password":"Bloomy2026"}
+
+HTTP 429
+HTTP/1.1 429 Too Many Requests
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:57:26 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 146
+Connection: keep-alive
+Retry-After: 60
+X-Request-ID: abadb8b432705d10f4c151d4660df022
+
+{"error":{"code":"code_too_soon","message":"Код уже отправлен. Новый можно запросить через минуту"}}
+

@@ -1,0 +1,45 @@
+order-1  | {"time":"2026-12-17T11:22:37.80539405Z","level":"INFO","msg":"http request","service":"order","port":"public","method":"POST","path":"/orders","route":"POST /orders","status":202,"duration_ms":12,"correlation_id":"1ac13ffbd745490080ae0010d4c027ea"}
+order-1  | {"time":"2026-12-17T11:22:37.842825466Z","level":"INFO","msg":"http request","service":"order","port":"public","method":"POST","path":"/orders/36d756bd-504a-4e16-9edb-6dbf4f6e8dcc/pay/confirm","route":"POST /orders/{id}/pay/confirm","status":200,"duration_ms":2,"correlation_id":"133494a398c1cb99ef0838744caae1e8"}
+order-1  | {"time":"2026-12-17T11:22:37.893786216Z","level":"INFO","msg":"http request","service":"order","port":"public","method":"POST","path":"/orders","route":"POST /orders","status":202,"duration_ms":5,"correlation_id":"3ed47085241b9dc4bd65dc95c8f23c4d"}
+order-1  | {"time":"2026-12-17T11:22:37.930701383Z","level":"INFO","msg":"http request","service":"order","port":"public","method":"POST","path":"/orders/03343dae-de32-43d5-a12e-89d1ca3598ae/pay/decline","route":"POST /orders/{id}/pay/decline","status":200,"duration_ms":1,"correlation_id":"f5dda64e3c45219079e05ca73983fddc"}
+order-1  | {"time":"2026-12-17T11:24:38.253098425Z","level":"WARN","msg":"rabbitmq connection lost, reconnecting","service":"order","error":"Exception (320) Reason: \"CONNECTION_FORCED - broker forced connection closure with reason 'shutdown'\"","pause":"1s"}
+order-1  | {"time":"2026-12-17T11:24:38.555014217Z","level":"INFO","msg":"http request","service":"order","port":"public","method":"POST","path":"/orders","route":"POST /orders","status":202,"duration_ms":8,"correlation_id":"ad033a54f507b4ecff913dd5c128ed3c"}
+order-1  | {"time":"2026-12-17T11:24:38.593058008Z","level":"INFO","msg":"http request","service":"order","port":"public","method":"POST","path":"/orders/7e55d5e5-8adc-47af-a296-c6adaabf4477/pay/confirm","route":"POST /orders/{id}/pay/confirm","status":200,"duration_ms":2,"correlation_id":"4cab129ea656f160a5f5c8f4f428dd1e"}
+order-1  | {"time":"2026-12-17T11:24:39.3460598Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:40.345633176Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:40.871899384Z","level":"WARN","msg":"rabbitmq connection lost, reconnecting","service":"order","error":"dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host","pause":"2s"}
+order-1  | {"time":"2026-12-17T11:24:41.346566593Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:42.345070302Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:42.878864094Z","level":"WARN","msg":"rabbitmq connection lost, reconnecting","service":"order","error":"dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host","pause":"4s"}
+order-1  | {"time":"2026-12-17T11:24:43.345019844Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:44.345712803Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:45.345667803Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:46.350603762Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:46.887471054Z","level":"WARN","msg":"rabbitmq connection lost, reconnecting","service":"order","error":"dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host","pause":"8s"}
+order-1  | {"time":"2026-12-17T11:24:47.346712471Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:48.346198888Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:49.345944638Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:50.350741333Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:51.34613075Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:52.345632292Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:53.346062584Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:54.345856293Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:54.89761596Z","level":"WARN","msg":"rabbitmq connection lost, reconnecting","service":"order","error":"dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host","pause":"16s"}
+order-1  | {"time":"2026-12-17T11:24:55.346207335Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:56.344645919Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:57.34445717Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:58.346614128Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:24:59.345236296Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:25:00.345408129Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:25:01.345518505Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:25:02.347674089Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:25:03.349324256Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:25:04.346539881Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:25:05.345875382Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:25:06.344965257Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:25:07.345875549Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:25:08.34583405Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:25:09.3460423Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:25:10.345696801Z","level":"WARN","msg":"outbox publish failed, will retry","service":"order","published":0,"error":"rabbitmq: not connected"}
+order-1  | {"time":"2026-12-17T11:25:10.918834259Z","level":"INFO","msg":"rabbitmq connected","service":"order","consumers":2}
+order-1  | {"time":"2026-12-17T11:25:37.107587299Z","level":"INFO","msg":"http request","service":"order","port":"public","method":"GET","path":"/orders/7e55d5e5-8adc-47af-a296-c6adaabf4477","route":"GET /orders/{id}","status":200,"duration_ms":1,"correlation_id":"922003d974360495abe0c93491af50c4"}

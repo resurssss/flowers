@@ -1,0 +1,14 @@
+# 2026-12-17T11:25:37Z
+GET /api/orders/7e55d5e5-8adc-47af-a296-c6adaabf4477
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:25:37 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 1093
+Connection: keep-alive
+X-Request-ID: 922003d974360495abe0c93491af50c4
+
+{"id":"7e55d5e5-8adc-47af-a296-c6adaabf4477","status":"paid","refund_status":"none","fulfillment":"pickup","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000108","type":"flower","name":"Тюльпан","price":18000,"qty":4},{"item_id":"0b0e0000-0000-4000-8000-000000000301","type":"ribbon","name":"Коралловая","price":0,"qty":1},{"item_id":"0b0e0000-0000-4000-8000-000000000201","type":"wrapping","name":"Крафт","price":0,"qty":1}],"items_total":72000,"discount":0,"delivery_price":0,"total":72000,"promo_code":"","address_text":"","recipient_name":"Тест Без Брокера","recipient_phone":"+79990000104","delivery_date":"2026-12-18","slot":"16-19","card_text":"","cancel_reason":"","version":3,"created_at":"2026-12-17T11:24:38.546787Z","updated_at":"2026-12-17T11:24:38.592212Z","history":[{"from":"","to":"reserving","actor":"buyer","at":"2026-12-17T11:24:38.546787Z"},{"from":"reserving","to":"awaiting_payment","actor":"system","at":"2026-12-17T11:24:38.551728Z"},{"from":"awaiting_payment","to":"paid","actor":"system","at":"2026-12-17T11:24:38.592212Z"}]}
+

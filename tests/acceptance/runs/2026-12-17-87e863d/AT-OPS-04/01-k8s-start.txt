@@ -1,0 +1,12 @@
+2026-12-17T17:40:26Z
+minikube start -p bloomy --driver=docker --cpus=4 --memory=4096
+* [bloomy] minikube v1.39.0 on Darwin 26.6.2 (arm64)
+* Using the docker driver based on existing profile
+* Starting "bloomy" primary control-plane node in "bloomy" cluster
+* Pulling base image v0.0.51 ...
+* Preparing Kubernetes v1.37.0 on containerd 2.3.4 ...
+* Verifying Kubernetes components...
+  - Using image gcr.io/k8s-minikube/storage-provisioner:v5
+* Enabled addons: default-storageclass, storage-provisioner
+* Done! kubectl is now configured to use "bloomy" cluster and "default" namespace by default
+make k8s-start  1.28s user 1.90s system 18% cpu 16.862 total

@@ -1,0 +1,14 @@
+# 2026-12-17T10:59:38Z
+GET /api/account/me
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:59:38 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 137
+Connection: keep-alive
+X-Request-ID: c06c56d842e0ad6dc89a16821d497492
+
+{"id":"26684a92-f399-455c-9f0c-b2f928aae089","name":"Тест 08","phone":"+79001110801","email":"at-acc-08@test.bloomy","role":"buyer"}
+

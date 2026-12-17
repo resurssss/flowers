@@ -1,0 +1,14 @@
+# 2026-12-17T10:58:17Z
+POST /api/payment/payments/x/void
+{}
+
+HTTP 404
+HTTP/1.1 404 Not Found
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:17 GMT
+Content-Type: application/json
+Content-Length: 56
+Connection: keep-alive
+X-Request-ID: c24fde0e8c9b8d4c04a3465728bef580
+
+{"error":{"code":"not_found","message":"unknown route"}}

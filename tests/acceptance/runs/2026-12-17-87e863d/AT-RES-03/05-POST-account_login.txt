@@ -1,0 +1,21 @@
+# 2026-12-17T11:21:54Z
+POST /api/account/login
+{"email":"at-res-03@test.bloomy","password":"Bloomy2026"}
+
+HTTP 504
+HTTP/1.1 504 Gateway Time-out
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:21:54 GMT
+Content-Type: text/html
+Content-Length: 167
+Connection: keep-alive
+X-Request-ID: f3921c36d211b6eff02166689041f471
+
+<html>
+<head><title>504 Gateway Time-out</title></head>
+<body>
+<center><h1>504 Gateway Time-out</h1></center>
+<hr><center>nginx/1.27.5</center>
+</body>
+</html>
+

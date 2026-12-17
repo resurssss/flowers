@@ -1,0 +1,3 @@
+nginx | {"time":"2026-12-17T10:58:41+00:00","level":"info","service":"nginx","correlation_id":"5cd79170e39382d2640b169f3bf94e39","method":"POST","uri":"/api/orders","status":202,"request_time":0.006,"remote_addr":"192.168.65.1","upstream":"172.18.0.11:8080"}
+catalog | {"time":"2026-12-17T10:58:42.069335802Z","level":"INFO","msg":"shop window cache dropped","service":"catalog","item_id":"0b0e0000-0000-4000-8000-000000000108","version":22,"correlation_id":"5cd79170e39382d2640b169f3bf94e39"}
+order | {"time":"2026-12-17T10:58:41.77243951Z","level":"INFO","msg":"http request","service":"order","port":"public","method":"POST","path":"/orders","route":"POST /orders","status":202,"duration_ms":5,"correlation_id":"5cd79170e39382d2640b169f3bf94e39"}

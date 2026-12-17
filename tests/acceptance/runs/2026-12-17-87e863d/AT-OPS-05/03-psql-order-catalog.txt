@@ -1,0 +1,4 @@
+$ COMPOSE_PROJECT_NAME=bloomytest docker compose exec -T postgres psql -U order -d catalog_db -c 'select 1'
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  permission denied for database "catalog_db"
+DETAIL:  User does not have CONNECT privilege.
+exit=2

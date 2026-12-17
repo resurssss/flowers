@@ -1,0 +1,15 @@
+# 2026-12-17T10:58:43Z
+POST /api/account/login
+{"email":"at-acc-04@test.bloomy","password":"WrongPass1"}
+
+HTTP 401
+HTTP/1.1 401 Unauthorized
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:43 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 97
+Connection: keep-alive
+X-Request-ID: 1b1548f57e31869f30c612e9a3098cc0
+
+{"error":{"code":"bad_credentials","message":"Неверная почта или пароль"}}
+

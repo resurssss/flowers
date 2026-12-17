@@ -1,0 +1,15 @@
+# 2026-12-17T10:59:19Z
+PUT /api/account/addresses/3474e05f-f03d-4ecf-998b-0e906ea355d3
+{"label":"Взлом","address_text":"Санкт-Петербург, Кронверкский пр., 49","recipient_name":"Анна","recipient_phone":"+79001110701","comment":""}
+
+HTTP 404
+HTTP/1.1 404 Not Found
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:59:19 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 72
+Connection: keep-alive
+X-Request-ID: 5168a4b66b6fbfad257208556df1eb13
+
+{"error":{"code":"not_found","message":"Адрес не найден"}}
+

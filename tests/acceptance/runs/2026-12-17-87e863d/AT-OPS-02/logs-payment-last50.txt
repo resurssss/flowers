@@ -1,0 +1,8 @@
+{"time":"2026-12-17T10:53:28.425808712Z","level":"INFO","msg":"listening","service":"payment","port":"internal","addr":":8081"}
+{"time":"2026-12-17T10:53:28.425855379Z","level":"INFO","msg":"listening","service":"payment","port":"public","addr":":8080"}
+{"time":"2026-12-17T10:53:28.439918337Z","level":"INFO","msg":"rabbitmq connected","service":"payment","consumers":1}
+{"time":"2026-12-17T10:54:36.221684591Z","level":"INFO","msg":"http request","service":"payment","port":"public","method":"PUT","path":"/payment/flags","route":"PUT /payment/flags","status":200,"duration_ms":2,"correlation_id":"61da7fa842f71e083de9cd0ab01d63f0"}
+{"time":"2026-12-17T10:57:39.595856801Z","level":"INFO","msg":"http request","service":"payment","port":"public","method":"GET","path":"/payment/flags","route":"GET /payment/flags","status":200,"duration_ms":1,"correlation_id":"e5d4782850164c2d26a184b4bae1f864"}
+{"time":"2026-12-17T10:57:39.709909592Z","level":"INFO","msg":"http request","service":"payment","port":"public","method":"PUT","path":"/payment/flags","route":"PUT /payment/flags","status":403,"duration_ms":0,"correlation_id":"b8f45906f4db2bc5a736d24592762789"}
+{"time":"2026-12-17T10:57:39.852208467Z","level":"INFO","msg":"http request","service":"payment","port":"public","method":"PUT","path":"/payment/flags","route":"PUT /payment/flags","status":403,"duration_ms":0,"correlation_id":"a9f745f62e243354c2a25d9a94d88643"}
+{"time":"2026-12-17T10:57:40.305033468Z","level":"INFO","msg":"http request","service":"payment","port":"public","method":"GET","path":"/payment/flags","route":"GET /payment/flags","status":200,"duration_ms":0,"correlation_id":"06991b936c3f3f8e44a892d650939bf3"}

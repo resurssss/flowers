@@ -1,0 +1,15 @@
+# 2026-12-17T10:57:22Z
+POST /api/account/register/confirm
+{"email":"at-acc-02a@test.bloomy","code":"479589"}
+
+HTTP 400
+HTTP/1.1 400 Bad Request
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:57:22 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 98
+Connection: keep-alive
+X-Request-ID: bab85ed7940c04017f36afa208ff11b2
+
+{"error":{"code":"bad_code","message":"Неверный или просроченный код"}}
+

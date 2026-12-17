@@ -1,0 +1,14 @@
+# 2026-12-17T11:00:12Z
+GET /api/catalog/items/26734252-e807-4ba4-b8da-a6dfbb9c8ae0
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:12 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 279
+Connection: keep-alive
+X-Request-ID: 0b84544d1710f42dd85e0a37e88f165a
+
+{"id":"26734252-e807-4ba4-b8da-a6dfbb9c8ae0","type":"flower","name":"Тестовый цветок","description":"для приёмки","price":12345,"stock":0,"reserved":0,"attributes":{},"photo_url":"","is_active":true,"version":1,"updated_at":"2026-12-17T11:00:08.269312Z"}
+

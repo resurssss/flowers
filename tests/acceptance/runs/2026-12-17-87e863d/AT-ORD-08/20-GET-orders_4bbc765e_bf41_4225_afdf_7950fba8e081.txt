@@ -1,0 +1,14 @@
+# 2026-12-17T10:59:49Z
+GET /api/orders/4bbc765e-bf41-4225-afdf-7950fba8e081
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:59:49 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 1210
+Connection: keep-alive
+X-Request-ID: e8a21e133ae00c09a97c19e664f969e1
+
+{"id":"4bbc765e-bf41-4225-afdf-7950fba8e081","status":"cancelled","refund_status":"refunded","fulfillment":"delivery","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000108","type":"flower","name":"Тюльпан","price":18000,"qty":1}],"items_total":18000,"discount":0,"delivery_price":30000,"total":48000,"promo_code":"","address_text":"Санкт-Петербург, Кронверкский пр., 49","recipient_name":"Тест","recipient_phone":"+79210000000","delivery_date":"2026-12-18","slot":"13-16","card_text":"","cancel_reason":"buyer_cancelled","version":7,"created_at":"2026-12-17T10:59:37.81233Z","updated_at":"2026-12-17T10:59:44.422979Z","history":[{"from":"","to":"reserving","actor":"buyer","at":"2026-12-17T10:59:37.81233Z"},{"from":"reserving","to":"awaiting_payment","actor":"system","at":"2026-12-17T10:59:37.815859Z"},{"from":"awaiting_payment","to":"paid","actor":"system","at":"2026-12-17T10:59:37.994421Z"},{"from":"paid","to":"assembling","actor":"florist","at":"2026-12-17T10:59:43.718509Z"},{"from":"assembling","to":"assembled","actor":"florist","at":"2026-12-17T10:59:43.762931Z"},{"from":"assembled","to":"cancelled","actor":"buyer","at":"2026-12-17T10:59:43.802094Z"}]}
+

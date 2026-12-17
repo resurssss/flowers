@@ -1,0 +1,9 @@
+payment-1  | {"time":"2026-12-17T11:19:41.014709176Z","level":"INFO","msg":"shutdown signal received","service":"payment"}
+payment-1  | {"time":"2026-12-17T11:19:41.015370051Z","level":"INFO","msg":"shutdown hook done","service":"payment","hook":"settler"}
+payment-1  | {"time":"2026-12-17T11:19:41.015400468Z","level":"INFO","msg":"shutdown hook done","service":"payment","hook":"outbox"}
+payment-1  | {"time":"2026-12-17T11:19:41.016474301Z","level":"INFO","msg":"shutdown hook done","service":"payment","hook":"rabbitmq"}
+payment-1  | {"time":"2026-12-17T11:19:41.016659134Z","level":"INFO","msg":"shutdown hook done","service":"payment","hook":"db"}
+payment-1  | {"time":"2026-12-17T11:19:41.016772009Z","level":"INFO","msg":"stopped","service":"payment"}
+payment-1  | {"time":"2026-12-17T11:19:59.18350092Z","level":"INFO","msg":"listening","service":"payment","port":"internal","addr":":8081"}
+payment-1  | {"time":"2026-12-17T11:19:59.183501462Z","level":"INFO","msg":"listening","service":"payment","port":"public","addr":":8080"}
+payment-1  | {"time":"2026-12-17T11:19:59.19136842Z","level":"INFO","msg":"rabbitmq connected","service":"payment","consumers":1}

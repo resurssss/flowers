@@ -1,0 +1,13 @@
+# 2026-12-17T11:00:32Z
+POST /api/account/email/change
+{"new_email":"at-acc-06-new@test.bloomy","password":"Rose2027x"}
+
+HTTP 202
+HTTP/1.1 202 Accepted
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:32 GMT
+Content-Length: 0
+Connection: keep-alive
+X-Request-ID: b90f8662e3cd14b737d06401d0f32395
+
+

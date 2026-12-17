@@ -1,0 +1,7 @@
+# 2026-12-17T11:18:14Z docker compose exec order wget -qO- localhost:8081/metrics | grep circuit
+# HELP bloomy_circuit_breaker_state 0 closed, 1 half-open, 2 open.
+# TYPE bloomy_circuit_breaker_state gauge
+bloomy_circuit_breaker_state{target="catalog"} 2
+bloomy_circuit_breaker_state{target="payment"} 0
+# HELP bloomy_outgoing_requests_total Calls to other services by result (ok, failed, circuit_open).
+bloomy_outgoing_requests_total{result="circuit_open",target="catalog"} 2

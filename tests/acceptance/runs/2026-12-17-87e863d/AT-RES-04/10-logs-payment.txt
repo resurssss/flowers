@@ -1,0 +1,42 @@
+payment-1  | {"time":"2026-12-17T11:23:23.658775501Z","level":"ERROR","msg":"event handler failed","service":"payment","queue":"payment.events","routing_key":"order.cancelled","attempt":1,"max_attempts":3,"error":"refund: payment of order 03343dae-de32-43d5-a12e-89d1ca3598ae is failed, not succeeded","correlation_id":"at-res-05-2c1faa7a"}
+payment-1  | {"time":"2026-12-17T11:23:24.667439002Z","level":"ERROR","msg":"event handler failed","service":"payment","queue":"payment.events","routing_key":"payment.events","attempt":2,"max_attempts":3,"error":"refund: payment of order 03343dae-de32-43d5-a12e-89d1ca3598ae is failed, not succeeded","correlation_id":"at-res-05-2c1faa7a"}
+payment-1  | {"time":"2026-12-17T11:23:25.673034627Z","level":"ERROR","msg":"event handler failed","service":"payment","queue":"payment.events","routing_key":"payment.events","attempt":3,"max_attempts":3,"error":"refund: payment of order 03343dae-de32-43d5-a12e-89d1ca3598ae is failed, not succeeded","correlation_id":"at-res-05-2c1faa7a"}
+payment-1  | {"time":"2026-12-17T11:23:26.673671503Z","level":"ERROR","msg":"event goes to the dead letter queue","service":"payment","queue":"payment.events","routing_key":"payment.events","correlation_id":"at-res-05-2c1faa7a"}
+payment-1  | {"time":"2026-12-17T11:24:38.249013341Z","level":"WARN","msg":"rabbitmq connection lost, reconnecting","service":"payment","error":"Exception (320) Reason: \"CONNECTION_FORCED - broker forced connection closure with reason 'shutdown'\"","pause":"1s"}
+payment-1  | {"time":"2026-12-17T11:24:39.1815878Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:40.181996592Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:40.871830926Z","level":"WARN","msg":"rabbitmq connection lost, reconnecting","service":"payment","error":"dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host","pause":"2s"}
+payment-1  | {"time":"2026-12-17T11:24:41.182052593Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:42.18156101Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:42.879784719Z","level":"WARN","msg":"rabbitmq connection lost, reconnecting","service":"payment","error":"dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host","pause":"4s"}
+payment-1  | {"time":"2026-12-17T11:24:43.18074051Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:44.181747219Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:45.184193386Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:46.182690887Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:46.887050387Z","level":"WARN","msg":"rabbitmq connection lost, reconnecting","service":"payment","error":"dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host","pause":"8s"}
+payment-1  | {"time":"2026-12-17T11:24:47.180151262Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:48.180783138Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:49.181793847Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:50.180489375Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:51.181412708Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:52.180360917Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:53.180334876Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:54.180147293Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:54.896704543Z","level":"WARN","msg":"rabbitmq connection lost, reconnecting","service":"payment","error":"dial tcp: lookup rabbitmq on 127.0.0.11:53: no such host","pause":"16s"}
+payment-1  | {"time":"2026-12-17T11:24:55.182770794Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:56.180213919Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:57.18320092Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:58.180397545Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:24:59.182285962Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:25:00.181067046Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:25:01.181524921Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:25:02.179806797Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:25:03.179841381Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:25:04.182760881Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:25:05.180649548Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:25:06.186082632Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:25:07.181180633Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:25:08.181867008Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:25:09.180531842Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:25:10.181165176Z","level":"WARN","msg":"outbox publish failed, will retry","service":"payment","published":0,"error":"rabbitmq: not connected"}
+payment-1  | {"time":"2026-12-17T11:25:10.908323009Z","level":"INFO","msg":"rabbitmq connected","service":"payment","consumers":1}

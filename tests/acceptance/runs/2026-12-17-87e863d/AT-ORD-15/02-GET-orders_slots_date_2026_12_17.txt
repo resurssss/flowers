@@ -1,0 +1,14 @@
+# 2026-12-17T11:00:03Z
+GET /api/orders/slots?date=2026-12-17
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:03 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 141
+Connection: keep-alive
+X-Request-ID: 945082c6ae90df90f488f70f00985561
+
+[{"slot":"10-13","available":false},{"slot":"13-16","available":false},{"slot":"16-19","available":false},{"slot":"19-22","available":true}]
+

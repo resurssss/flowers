@@ -1,0 +1,14 @@
+# 2026-12-17T10:59:44Z
+POST /api/orders/61fbe3c5-2481-410b-82a1-9abfaf3ea429/cancel
+
+HTTP 409
+HTTP/1.1 409 Conflict
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:59:44 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 96
+Connection: keep-alive
+X-Request-ID: 75a76d4992c8b1e0c8620dcf98ad6ed3
+
+{"error":{"code":"cancel_not_allowed","message":"the order cannot be cancelled in its status"}}
+

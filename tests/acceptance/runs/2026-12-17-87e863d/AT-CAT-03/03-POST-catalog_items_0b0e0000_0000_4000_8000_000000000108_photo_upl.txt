@@ -1,0 +1,15 @@
+# 2026-12-17T11:00:38Z
+POST /api/catalog/items/0b0e0000-0000-4000-8000-000000000108/photo-uploaded
+{"key":"items/0b0e0000-0000-4000-8000-000000000108/f058e5a0-4af8-401c-9950-bc9f1eb65ee6/photo.webp"}
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:38 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 127
+Connection: keep-alive
+X-Request-ID: 5c058a5d8de83f6d3467e98155ccb2a5
+
+{"photo_url":"/media/bloomy-media/items/0b0e0000-0000-4000-8000-000000000108/f058e5a0-4af8-401c-9950-bc9f1eb65ee6/photo.webp"}
+

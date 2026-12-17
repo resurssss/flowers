@@ -1,0 +1,15 @@
+# 2026-12-17T10:57:39Z
+POST /api/orders
+{"flowers": [{"item_id": "0b0e0000-0000-4000-8000-000000000108", "qty": 16}], "card_text": "", "fulfillment": "pickup", "recipient_name": "Тест", "recipient_phone": "+79210000000", "delivery_date": "2026-12-18", "slot": "13-16", "wrapping": {"item_id": "0b0e0000-0000-4000-8000-000000000201", "size": "S"}}
+
+HTTP 400
+HTTP/1.1 400 Bad Request
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:57:39 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 94
+Connection: keep-alive
+X-Request-ID: 0907e6b0c2ed7a4d664f39a5c5cd7a4c
+
+{"error":{"code":"wrap_size_mismatch","message":"16 flowers need wrapping of size M, not S"}}
+

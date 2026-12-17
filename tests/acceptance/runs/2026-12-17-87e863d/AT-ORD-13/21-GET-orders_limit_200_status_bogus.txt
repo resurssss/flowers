@@ -1,0 +1,14 @@
+# 2026-12-17T10:58:00Z
+GET /api/orders?limit=200&status=bogus
+
+HTTP 400
+HTTP/1.1 400 Bad Request
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:00 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 69
+Connection: keep-alive
+X-Request-ID: f51102afca8a937739d6299661acf2c4
+
+{"error":{"code":"bad_status","message":"unknown status \"bogus\""}}
+

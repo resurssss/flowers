@@ -1,0 +1,16 @@
+NAME                          READY   STATUS      RESTARTS      AGE    IP            NODE     NOMINATED NODE   READINESS GATES
+account-78ff4ff65-ttdjr       1/1     Running     0             17s    10.244.0.19   bloomy   <none>           <none>
+catalog-86dbc5d7c5-8ghpt      1/1     Running     0             11s    10.244.0.24   bloomy   <none>           <none>
+catalog-86dbc5d7c5-qfhhl      1/1     Running     0             17s    10.244.0.20   bloomy   <none>           <none>
+gateway-794f46bc95-47ndn      1/1     Running     0             17s    10.244.0.22   bloomy   <none>           <none>
+grafana-9bb4d7fd6-9n282       1/1     Running     2 (50s ago)   7d9h   10.244.0.5    bloomy   <none>           <none>
+mailpit-ddf86df69-fvwjx       1/1     Running     2 (50s ago)   7d9h   10.244.0.10   bloomy   <none>           <none>
+minio-8ddc5569d-t75t5         1/1     Running     2 (50s ago)   7d9h   10.244.0.4    bloomy   <none>           <none>
+minio-init-rfmfx              0/1     Completed   0             17s    10.244.0.18   bloomy   <none>           <none>
+order-6c546cc597-sn7xb        1/1     Running     0             17s    10.244.0.21   bloomy   <none>           <none>
+order-6c546cc597-xxfrr        1/1     Running     0             11s    10.244.0.25   bloomy   <none>           <none>
+payment-956b6f769-6hzcz       1/1     Running     0             17s    10.244.0.23   bloomy   <none>           <none>
+postgres-0                    1/1     Running     2 (50s ago)   7d9h   10.244.0.7    bloomy   <none>           <none>
+prometheus-6b5979bf5c-mwqb7   1/1     Running     2 (50s ago)   7d9h   10.244.0.9    bloomy   <none>           <none>
+rabbitmq-0                    1/1     Running     2 (50s ago)   7d9h   10.244.0.15   bloomy   <none>           <none>
+redis-7548999d6b-7bktv        1/1     Running     2 (50s ago)   7d9h   10.244.0.3    bloomy   <none>           <none>

@@ -1,0 +1,14 @@
+# 2026-12-17T11:19:40Z
+SERVICE      STATUS
+account      Up 26 minutes (healthy)
+catalog      Up About a minute (healthy)
+grafana      Up 26 minutes
+mailpit      Up 26 minutes (healthy)
+minio        Up 26 minutes (healthy)
+nginx        Up 7 minutes (healthy)
+order        Up 26 minutes (healthy)
+payment      Up 26 minutes (healthy)
+postgres     Up 26 minutes (healthy)
+prometheus   Up 7 minutes
+rabbitmq     Up 26 minutes (healthy)
+redis        Up 2 minutes (healthy)

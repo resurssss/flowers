@@ -1,0 +1,14 @@
+# 2026-12-17T11:00:40Z
+GET /api/catalog/items/0b0e0000-0000-4000-8000-000000000108
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:40 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 398
+Connection: keep-alive
+X-Request-ID: 1cf9eb0559f6bc597177a4a8c095fa72
+
+{"id":"0b0e0000-0000-4000-8000-000000000108","type":"flower","name":"Тюльпан","description":"","price":18000,"stock":476,"reserved":0,"attributes":{"code":"tulip","tags":["Сезонные"]},"photo_url":"/media/bloomy-media/items/0b0e0000-0000-4000-8000-000000000108/f058e5a0-4af8-401c-9950-bc9f1eb65ee6/photo.webp","is_active":true,"version":40,"updated_at":"2026-12-17T11:00:38.079261Z"}
+

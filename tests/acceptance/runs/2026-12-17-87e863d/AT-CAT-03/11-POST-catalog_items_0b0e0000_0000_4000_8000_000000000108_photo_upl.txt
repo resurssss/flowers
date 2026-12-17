@@ -1,0 +1,15 @@
+# 2026-12-17T11:00:40Z
+POST /api/catalog/items/0b0e0000-0000-4000-8000-000000000108/photo-uploaded
+{"key":"items/0b0e0000-0000-4000-8000-000000000108/88265b8e-4474-4569-b031-e014ee4c69ad/photo.webp"}
+
+HTTP 400
+HTTP/1.1 400 Bad Request
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:40 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 62
+Connection: keep-alive
+X-Request-ID: 798b5a7905ffb7e43dc9eb2363c6008b
+
+{"error":{"code":"bad_photo","message":"Файл не WebP"}}
+

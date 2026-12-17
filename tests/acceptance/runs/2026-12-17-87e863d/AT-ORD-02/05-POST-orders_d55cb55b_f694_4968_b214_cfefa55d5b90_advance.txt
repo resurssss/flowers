@@ -1,0 +1,14 @@
+# 2026-12-17T10:57:31Z
+POST /api/orders/d55cb55b-f694-4968-b214-cfefa55d5b90/advance
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:57:31 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 813
+Connection: keep-alive
+X-Request-ID: bd69fe527dc5d85cac75087caee26174
+
+{"id":"d55cb55b-f694-4968-b214-cfefa55d5b90","status":"picked_up","refund_status":"none","fulfillment":"pickup","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000108","type":"flower","name":"Тюльпан","price":18000,"qty":5},{"item_id":"0b0e0000-0000-4000-8000-000000000301","type":"ribbon","name":"Коралловая","price":0,"qty":1},{"item_id":"0b0e0000-0000-4000-8000-000000000201","type":"wrapping","name":"Крафт","price":0,"qty":1}],"items_total":90000,"discount":0,"delivery_price":0,"total":90000,"promo_code":"","address_text":"","recipient_name":"Тест Самовывоз","recipient_phone":"+79990000002","delivery_date":"2026-12-18","slot":"16-19","card_text":"","cancel_reason":"","version":6,"created_at":"2026-12-17T10:57:27.598313Z","updated_at":"2026-12-17T10:57:31.65592Z"}
+

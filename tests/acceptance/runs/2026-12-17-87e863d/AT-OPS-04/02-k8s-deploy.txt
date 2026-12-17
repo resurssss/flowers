@@ -1,0 +1,71 @@
+2026-12-17T17:40:43Z
+infrastructure/k8s/deploy.sh all
+sha256:0245e5cb11b78fb2e2fa928d0435158482042c8093ad9bf91980f6a934cb6e0e
+sha256:f8e38d270a3307ab78a74f9a6461e371db0936b818948f4c3ffe9a25372586a4
+sha256:2dd3f3ab19805e65fb7932659dcdcaf6bff03f118c74b287e3aa35b7c188e1ad
+sha256:1452f2623a009b34dc68af7f2bbfe368b94eeeecf42f79862ebf1be5192296ef
+sha256:a5b3c88feda4af3be0e8ccf61015b2f1690a75bf37fd4cfc237de82aa32676ea
+namespace/bloomy unchanged
+serviceaccount/prometheus unchanged
+role.rbac.authorization.k8s.io/prometheus unchanged
+rolebinding.rbac.authorization.k8s.io/prometheus unchanged
+configmap/bloomy-config configured
+configmap/grafana-dashboard-provider unchanged
+configmap/grafana-dashboards unchanged
+configmap/grafana-datasources unchanged
+configmap/postgres-init unchanged
+configmap/prometheus-config unchanged
+configmap/rabbitmq-plugins unchanged
+secret/bloomy-secrets configured
+service/account unchanged
+service/catalog unchanged
+service/gateway unchanged
+service/grafana unchanged
+service/mailpit unchanged
+service/minio unchanged
+service/order unchanged
+service/payment unchanged
+service/postgres unchanged
+service/postgres-client unchanged
+service/prometheus unchanged
+service/rabbitmq unchanged
+service/redis unchanged
+persistentvolumeclaim/minio-data unchanged
+deployment.apps/account unchanged
+deployment.apps/catalog unchanged
+deployment.apps/gateway unchanged
+deployment.apps/grafana unchanged
+deployment.apps/mailpit unchanged
+deployment.apps/minio unchanged
+deployment.apps/order unchanged
+deployment.apps/payment configured
+deployment.apps/prometheus unchanged
+deployment.apps/redis unchanged
+statefulset.apps/postgres configured
+statefulset.apps/rabbitmq configured
+job.batch/minio-init created
+partitioned roll out complete: 1 new pods have been updated...
+partitioned roll out complete: 1 new pods have been updated...
+deployment "redis" successfully rolled out
+deployment "minio" successfully rolled out
+deployment "mailpit" successfully rolled out
+Waiting for deployment "account" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "account" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "account" rollout to finish: 1 old replicas are pending termination...
+deployment "account" successfully rolled out
+Waiting for deployment "catalog" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "catalog" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "catalog" rollout to finish: 1 old replicas are pending termination...
+deployment "catalog" successfully rolled out
+deployment "order" successfully rolled out
+deployment "payment" successfully rolled out
+deployment "gateway" successfully rolled out
+deployment "prometheus" successfully rolled out
+deployment "grafana" successfully rolled out
+job.batch/minio-init condition met
+gateway: http://127.0.0.1:18080
+  /healthz -> 200 (expected 200)
+  /api/orders -> 401 (expected 401)
+  /api/orders/slots -> 401 (expected 401)
+  / -> 200 (expected 200)
+make k8s-deploy  2.42s user 1.46s system 9% cpu 42.494 total

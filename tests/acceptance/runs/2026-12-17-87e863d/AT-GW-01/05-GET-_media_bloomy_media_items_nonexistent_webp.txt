@@ -1,0 +1,24 @@
+# 2026-12-17T10:58:17Z
+GET /media/bloomy-media/items/nonexistent.webp
+
+HTTP 404
+HTTP/1.1 404 Not Found
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:17 GMT
+Content-Type: application/xml
+Content-Length: 375
+Connection: keep-alive
+Accept-Ranges: bytes
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Vary: Origin
+Vary: Accept-Encoding
+X-Amz-Id-2: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8
+X-Amz-Request-Id: 18F2055CE5772A65
+X-Content-Type-Options: nosniff
+X-Ratelimit-Limit: 1750
+X-Ratelimit-Remaining: 1750
+X-Xss-Protection: 1; mode=block
+X-Request-ID: deeb6268584d526f33ee2221818a888c
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><Key>items/nonexistent.webp</Key><BucketName>bloomy-media</BucketName><Resource>/bloomy-media/items/nonexistent.webp</Resource><RequestId>18F2055CE5772A65</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>

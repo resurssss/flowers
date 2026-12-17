@@ -1,0 +1,45 @@
+$ git grep -nIiE '(password|secret|private key)\s*[:=]' -- ':!*.md' ':!.env.example' ':!tests/'
+frontend/index.html:1176:    const go = () => http('POST', '/account/register', {name: d.name, phone: d.phone, email: d.email, password: d.password});
+frontend/index.html:1181:  forgotPassword: async email => {
+frontend/index.html:1185:  resetPassword: (email, code, new_password) => http('POST', '/account/password/reset', {email, code, new_password}),
+frontend/index.html:1186:  changePassword: (old_password, new_password) => http('PUT', '/account/password', {old_password, new_password}),
+frontend/index.html:1474:  const d = {name: $('#rgName').value.trim(), phone: $('#rgPhone').value.trim(), email: $('#rgMail').value.trim().toLowerCase(), password: $('#rgPass').value};
+infrastructure/compose.yaml:10:      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+infrastructure/compose.yaml:11:      ACCOUNT_DB_PASSWORD: ${ACCOUNT_DB_PASSWORD}
+infrastructure/compose.yaml:12:      CATALOG_DB_PASSWORD: ${CATALOG_DB_PASSWORD}
+infrastructure/compose.yaml:13:      ORDER_DB_PASSWORD: ${ORDER_DB_PASSWORD}
+infrastructure/compose.yaml:14:      PAYMENT_DB_PASSWORD: ${PAYMENT_DB_PASSWORD}
+infrastructure/compose.yaml:65:      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+infrastructure/compose.yaml:86:      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+infrastructure/compose.yaml:123:      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+infrastructure/k8s/secret.yaml:13:  POSTGRES_PASSWORD: postgres
+infrastructure/k8s/secret.yaml:14:  ACCOUNT_DB_PASSWORD: account
+infrastructure/k8s/secret.yaml:15:  CATALOG_DB_PASSWORD: catalog
+infrastructure/k8s/secret.yaml:16:  ORDER_DB_PASSWORD: order
+infrastructure/k8s/secret.yaml:17:  PAYMENT_DB_PASSWORD: payment
+infrastructure/k8s/secret.yaml:23:  RABBITMQ_PASSWORD: bloomy
+infrastructure/k8s/secret.yaml:26:  MINIO_ROOT_PASSWORD: bloomy-minio
+infrastructure/k8s/secret.yaml:29:  FLORIST_PASSWORD: florist-dev-password
+infrastructure/k8s/secret.yaml:31:  ADMIN_PASSWORD: admin-dev-password
+infrastructure/k8s/secret.yaml:33:  GRAFANA_ADMIN_PASSWORD: admin
+infrastructure/postgres/init-db.sh:10:  password="$2"
+infrastructure/postgres/init-db.sh:19:create_db account "${ACCOUNT_DB_PASSWORD:?ACCOUNT_DB_PASSWORD is not set}"
+infrastructure/postgres/init-db.sh:20:create_db catalog "${CATALOG_DB_PASSWORD:?CATALOG_DB_PASSWORD is not set}"
+infrastructure/postgres/init-db.sh:21:create_db order   "${ORDER_DB_PASSWORD:?ORDER_DB_PASSWORD is not set}"
+infrastructure/postgres/init-db.sh:22:create_db payment "${PAYMENT_DB_PASSWORD:?PAYMENT_DB_PASSWORD is not set}"
+pkg/apidocs/ui/swagger-ui-bundle.js:2:!function webpackUniversalModuleDefinition(s,o){"object"==typeof exports&&"object"==typeof module?module.exports=o():"function"==typeof define&&define.amd?define( …[line truncated in evidence, 1805103 chars total: minified vendored swagger-ui bundle]
+services/account/compose.yaml:18:      FLORIST_PASSWORD: ${FLORIST_PASSWORD}
+services/account/compose.yaml:20:      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+services/account/internal/app/app_test.go:48:var anna = app.RegisterInput{Name: "Анна", Phone: "8 (999) 123-45-67", Email: "Anna@Example.com", Password: "rose2026"}
+services/account/internal/app/app_test.go:96:		t.Fatalf("wrong password: %v", err)
+services/account/internal/app/app_test.go:111:		{Name: "", Phone: anna.Phone, Email: anna.Email, Password: anna.Password},
+services/account/internal/app/app_test.go:112:		{Name: "А", Phone: "12345", Email: anna.Email, Password: anna.Password},
+services/account/internal/app/app_test.go:113:		{Name: "А", Phone: anna.Phone, Email: "not-an-email", Password: anna.Password},
+services/account/internal/app/app_test.go:114:		{Name: "А", Phone: anna.Phone, Email: anna.Email, Password: "short1"},
+services/account/internal/app/app_test.go:115:		{Name: "А", Phone: anna.Phone, Email: anna.Email, Password: "noDigitsHere"},
+services/account/internal/app/app_test.go:116:		{Name: "А", Phone: anna.Phone, Email: anna.Email, Password: "with space1"},
+services/account/internal/app/app_test.go:192:		t.Fatalf("weak password: %v", err)
+services/account/internal/app/app_test.go:201:		t.Fatalf("login with the new password: %v", err)
+services/account/internal/app/app_test.go:211:		t.Fatalf("wrong old password: %v", err)
+services/account/internal/app/app_test.go:329:	// forgotten password: the answer is the same, the letter is not sent
+exit=0

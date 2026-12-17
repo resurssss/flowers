@@ -1,0 +1,15 @@
+# 2026-12-17T10:59:37Z
+POST /api/account/login
+{"email": "admin@bloomy.local", "password": "<redacted, from .env>"}
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:59:37 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 600
+Connection: keep-alive
+X-Request-ID: e379c0670c10ff14ab7a13e610451bf4
+
+{"token":"<redacted>","role":"admin"}
+

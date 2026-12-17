@@ -1,0 +1,13 @@
+# 2026-12-17T10:57:40Z
+POST /api/account/register
+{"name":"Анна Тест","phone":"+79001110101","email":"at-acc-01@test.bloomy","password":"Bloomy2026"}
+
+HTTP 202
+HTTP/1.1 202 Accepted
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:57:40 GMT
+Content-Length: 0
+Connection: keep-alive
+X-Request-ID: 5e2e667d11c821dc7929d2dce3d256e0
+
+

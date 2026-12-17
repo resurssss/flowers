@@ -1,0 +1,4 @@
+before: price 18000, body PUT {"type": "flower", "name": "Тюльпан", "description": "", "price": 19000, "attributes": {"code": "tulip", "tags": ["Сезонные"]}}
+11:16:35.108Z PUT -> 200 X-Request-ID 1d00ec327f8d0ec75ed9e0092a17c52f in 0.003s; response price 19000
+11:16:35.110Z +0.000s after PUT response: GET -> 200 price 19000 X-Request-ID b19787384fe280faa49906fded070017
+new price seen: +0.000s after PUT response

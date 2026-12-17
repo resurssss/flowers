@@ -1,0 +1,5 @@
+           email           | status 
+---------------------------+--------
+ at-acc-06-new@test.bloomy | active
+(1 row)
+

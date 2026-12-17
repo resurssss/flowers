@@ -1,0 +1,14 @@
+# 2026-12-17T10:58:42Z
+POST /api/orders/fc74bdf9-34c3-42a0-8ca1-8d3d026b7c44/pay/decline
+
+HTTP 200
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:58:42 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 587
+Connection: keep-alive
+X-Request-ID: b6932d64fc9648885ab8748c88a40a38
+
+{"id":"fc74bdf9-34c3-42a0-8ca1-8d3d026b7c44","status":"cancelled","refund_status":"none","fulfillment":"pickup","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000108","type":"flower","name":"Тюльпан","price":18000,"qty":1}],"items_total":18000,"discount":0,"delivery_price":0,"total":18000,"promo_code":"","address_text":"","recipient_name":"Тест","recipient_phone":"+79210000000","delivery_date":"2026-12-18","slot":"13-16","card_text":"","cancel_reason":"payment_failed","version":3,"created_at":"2026-12-17T10:58:28.757151Z","updated_at":"2026-12-17T10:58:28.760261Z"}
+

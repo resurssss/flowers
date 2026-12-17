@@ -1,0 +1,6 @@
+== to:nobody-05@test.bloomy
+total: 0
+== to:at-acc-05@test.bloomy
+total: 2
+2026-12-17T10:58:57.618Z Bloomy: Код для смены пароля 0w6SuCDbt2JPORnoYpdUrQ
+2026-12-17T10:58:57.453Z Bloomy: Код подтверждения регистрации 4QgzGXlnnspktP5awMBlF5

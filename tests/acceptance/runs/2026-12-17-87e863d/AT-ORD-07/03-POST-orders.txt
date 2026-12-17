@@ -1,0 +1,15 @@
+# 2026-12-17T10:59:52Z
+POST /api/orders
+{"flowers":[{"item_id":"0b0e0000-0000-4000-8000-000000000108","qty":10}],"wrapping":{"item_id":"0b0e0000-0000-4000-8000-000000000201","size":"S"},"ribbon":{"item_id":"0b0e0000-0000-4000-8000-000000000301"},"addons":[],"card_text":"","fulfillment":"pickup","address_text":"","recipient_name":"Тест Покупатель","recipient_phone":"+79001234567","delivery_date":"2026-12-18","slot":"13-16"}
+
+HTTP 202
+HTTP/1.1 202 Accepted
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:59:52 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 826
+Connection: keep-alive
+X-Request-ID: d2acd8f063cd5267f94e9769cdbcd21d
+
+{"id":"42ceecc6-dfed-4620-8c08-a0cfa1925acc","status":"awaiting_payment","refund_status":"none","fulfillment":"pickup","items":[{"item_id":"0b0e0000-0000-4000-8000-000000000108","type":"flower","name":"Тюльпан","price":18000,"qty":10},{"item_id":"0b0e0000-0000-4000-8000-000000000301","type":"ribbon","name":"Коралловая","price":0,"qty":1},{"item_id":"0b0e0000-0000-4000-8000-000000000201","type":"wrapping","name":"Крафт","price":0,"qty":1}],"items_total":180000,"discount":0,"delivery_price":0,"total":180000,"promo_code":"","address_text":"","recipient_name":"Тест Покупатель","recipient_phone":"+79001234567","delivery_date":"2026-12-18","slot":"13-16","card_text":"","cancel_reason":"","version":2,"created_at":"2026-12-17T10:59:52.974321Z","updated_at":"2026-12-17T10:59:52.977669Z"}
+

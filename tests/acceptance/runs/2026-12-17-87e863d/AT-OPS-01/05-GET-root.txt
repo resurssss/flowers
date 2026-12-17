@@ -1,0 +1,15 @@
+# 2026-12-17T11:27:27Z GET http://localhost:8080/
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:27:27 GMT
+Content-Type: text/html
+Content-Length: 149517
+Last-Modified: Wed, 16 Dec 2026 10:58:41 GMT
+Connection: keep-alive
+ETag: "6b226ee1-2480d"
+X-Request-ID: d8037b61f1d6fbfba1dbf9d6c5f249d8
+Accept-Ranges: bytes
+
+time_total 0.004260s
+body bytes:   149517
+<title>Bloomy — собери букет</title>

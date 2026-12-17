@@ -1,0 +1,29 @@
+# 2026-12-17T11:18:23Z docker compose start catalog
+ Container bloomytest-postgres-1 Waiting 
+ Container bloomytest-mailpit-1 Waiting 
+ Container bloomytest-minio-1 Waiting 
+ Container bloomytest-postgres-1 Healthy 
+ Container bloomytest-minio-1 Healthy 
+ Container bloomytest-minio-init-1 Starting 
+ Container bloomytest-mailpit-1 Healthy 
+ Container bloomytest-minio-init-1 Started 
+ Container bloomytest-minio-init-1 Waiting 
+ Container bloomytest-account-1 Waiting 
+ Container bloomytest-postgres-1 Waiting 
+ Container bloomytest-rabbitmq-1 Waiting 
+ Container bloomytest-redis-1 Waiting 
+ Container bloomytest-minio-1 Waiting 
+ Container bloomytest-minio-init-1 Exited 
+ Container bloomytest-postgres-1 Healthy 
+ Container bloomytest-rabbitmq-1 Healthy 
+ Container bloomytest-account-1 Healthy 
+ Container bloomytest-redis-1 Healthy 
+ Container bloomytest-minio-1 Healthy 
+ Container bloomytest-catalog-1 Starting 
+ Container bloomytest-catalog-1 Started 
+11:18:24 Up Less than a second (health: starting)
+11:18:26 Up 1 second (health: starting)
+11:18:27 Up 2 seconds (health: starting)
+11:18:28 Up 3 seconds (health: starting)
+11:18:29 Up 4 seconds (health: starting)
+11:18:30 Up 5 seconds (healthy)

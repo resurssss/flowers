@@ -1,0 +1,14 @@
+# docker compose ps 2026-12-17T11:12:50Z
+SERVICE      STATUS
+account      Up 19 minutes (healthy)
+catalog      Up 19 minutes (healthy)
+grafana      Up 19 minutes
+mailpit      Up 19 minutes (healthy)
+minio        Up 19 minutes (healthy)
+nginx        Up 30 seconds (healthy)
+order        Up 19 minutes (healthy)
+payment      Up 19 minutes (healthy)
+postgres     Up 19 minutes (healthy)
+prometheus   Up 30 seconds
+rabbitmq     Up 19 minutes (healthy)
+redis        Up 19 minutes (healthy)

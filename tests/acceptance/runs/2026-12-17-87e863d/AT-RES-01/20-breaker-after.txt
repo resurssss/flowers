@@ -1,0 +1,9 @@
+# 2026-12-17T11:19:07Z
+instance=172.18.0.11:8081,job=bloomy,service=order,target=catalog 1
+instance=172.18.0.11:8081,job=bloomy,service=order,target=payment 0
+bloomy_circuit_breaker_state{target="catalog"} 0
+bloomy_circuit_breaker_state{target="payment"} 0
+bloomy_outgoing_requests_total{result="circuit_open",target="catalog"} 2
+bloomy_outgoing_requests_total{result="failed",target="catalog"} 5
+bloomy_outgoing_requests_total{result="ok",target="catalog"} 36
+bloomy_outgoing_requests_total{result="ok",target="payment"} 67

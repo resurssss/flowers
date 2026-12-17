@@ -1,0 +1,3 @@
+11:20:09 order: payment_timeout  | reservation: active
+11:20:14 order: cancelled payment_timeout | reservation: active
+11:20:19 order: cancelled payment_timeout | reservation: released

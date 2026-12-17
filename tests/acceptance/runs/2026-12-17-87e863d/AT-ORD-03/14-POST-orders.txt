@@ -1,0 +1,15 @@
+# 2026-12-17T10:57:39Z
+POST /api/orders
+{"flowers": [{"item_id": "0b0e0000-0000-4000-8000-000000000108", "qty": 1}], "card_text": "", "fulfillment": "pickup", "recipient_name": "Тест", "recipient_phone": "+79210000000", "delivery_date": "2026-12-17", "slot": "13-16"}
+
+HTTP 400
+HTTP/1.1 400 Bad Request
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 10:57:39 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 93
+Connection: keep-alive
+X-Request-ID: 8dd1e0a44c1a88ac06aa98f9839d7045
+
+{"error":{"code":"slot_too_soon","message":"the slot must start at least 2 hours from now"}}
+

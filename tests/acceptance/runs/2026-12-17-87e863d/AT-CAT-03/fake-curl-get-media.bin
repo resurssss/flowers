@@ -1,0 +1,20 @@
+HTTP/1.1 404 Not Found
+Server: nginx/1.27.5
+Date: Thu, 17 Dec 2026 11:00:41 GMT
+Content-Type: application/xml
+Content-Length: 511
+Connection: keep-alive
+Accept-Ranges: bytes
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Vary: Origin
+Vary: Accept-Encoding
+X-Amz-Id-2: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8
+X-Amz-Request-Id: 18F2057E6A567872
+X-Content-Type-Options: nosniff
+X-Ratelimit-Limit: 1750
+X-Ratelimit-Remaining: 1750
+X-Xss-Protection: 1; mode=block
+X-Request-ID: 9706005d508448236121a80a5eb9403f
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><Key>items/0b0e0000-0000-4000-8000-000000000108/88265b8e-4474-4569-b031-e014ee4c69ad/photo.webp</Key><BucketName>bloomy-media</BucketName><Resource>/bloomy-media/items/0b0e0000-0000-4000-8000-000000000108/88265b8e-4474-4569-b031-e014ee4c69ad/photo.webp</Resource><RequestId>18F2057E6A567872</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>

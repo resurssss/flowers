@@ -1,0 +1,14 @@
+# 2026-12-17T11:19:57Z docker compose start payment
+ Container bloomytest-postgres-1 Healthy 
+ Container bloomytest-mailpit-1 Healthy 
+ Container bloomytest-rabbitmq-1 Healthy 
+ Container bloomytest-account-1 Healthy 
+ Container bloomytest-postgres-1 Healthy 
+ Container bloomytest-payment-1 Starting 
+ Container bloomytest-payment-1 Started 
+11:19:59 Up Less than a second (health: starting)
+11:20:00 Up 1 second (health: starting)
+11:20:01 Up 2 seconds (health: starting)
+11:20:02 Up 3 seconds (health: starting)
+11:20:03 Up 4 seconds (health: starting)
+11:20:04 Up 5 seconds (healthy)
