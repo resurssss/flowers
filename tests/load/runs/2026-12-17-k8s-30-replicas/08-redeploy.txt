@@ -1,0 +1,7 @@
+# 19:04:41 make k8s-deploy (ветка fixes-after-testing)
+job.batch/minio-init condition met
+gateway: http://127.0.0.1:18080
+  /healthz -> 200 (expected 200)
+  /api/orders -> 401 (expected 401)
+  /api/orders/slots -> 401 (expected 401)
+  / -> 200 (expected 200)
