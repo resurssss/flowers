@@ -1193,24 +1193,35 @@ async function http(method, path, body, headers = {}) {
   return data;
 }
 
-/* The token lives 1 hour (board, A2). It is kept in the browser: localStorage with "remember me", else sessionStorage. */
+/* The token lives 1 hour (board, A2). Every tab keeps its own login in sessionStorage, so
+   several accounts can be open in several tabs and a reload keeps the tab's account.
+   "Remember me" also puts the token into localStorage: a new tab or a restarted browser
+   starts with that account. Logging out leaves the other tabs alone. */
 const TOKEN_KEY = 'bloomy-token';
 const claims = t => { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch { return {}; } };
+const fresh = t => { const c = t ? claims(t) : {}; return !!c.exp && c.exp * 1000 > Date.now() + 30e3; };
 function setSession(token, remember) {
   AUTH.token = token; AUTH.role = claims(token).role || '';
-  (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, token);
-  (remember ? sessionStorage : localStorage).removeItem(TOKEN_KEY);
+  sessionStorage.setItem(TOKEN_KEY, token);
+  if (remember) localStorage.setItem(TOKEN_KEY, token);
 }
 function clearSession() {
+  // the remembered login goes only when it is this tab's account
+  if (AUTH.token && localStorage.getItem(TOKEN_KEY) === AUTH.token) localStorage.removeItem(TOKEN_KEY);
+  sessionStorage.removeItem(TOKEN_KEY);
   AUTH.token = null; AUTH.role = ''; sseStop();
-  localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
   PROF = GUEST(); ADDR = []; ORDERS = []; sel = null;
 }
 function restoreSession() {
-  const t = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY); if (!t) return;
-  const c = claims(t);
-  if (!c.exp || c.exp * 1000 < Date.now() + 30e3) { localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); return; }
-  AUTH.token = t; AUTH.role = c.role || '';
+  let t = sessionStorage.getItem(TOKEN_KEY);
+  if (t && !fresh(t)) { sessionStorage.removeItem(TOKEN_KEY); t = null; }
+  if (!t) { // a new tab: the remembered account, from now on this tab's own
+    t = localStorage.getItem(TOKEN_KEY);
+    if (t && !fresh(t)) { localStorage.removeItem(TOKEN_KEY); t = null; }
+    if (t) sessionStorage.setItem(TOKEN_KEY, t);
+  }
+  if (!t) return;
+  AUTH.token = t; AUTH.role = claims(t).role || '';
 }
 function expired() {
   if (!AUTH.token) return;
