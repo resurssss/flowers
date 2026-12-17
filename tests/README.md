@@ -94,7 +94,10 @@ tests/load/run.sh down      # вернуть обычный шлюз и Promethe
 | `lt-08` | отказы под нагрузкой: Catalog (5-я мин), Payment (11-я мин) по 60 с | 20 мин | сервисы останавливает `run.sh` |
 | `lt-09` | боевые лимиты шлюза | 4 мин | шлюз временно без профиля нагрузки |
 | `lt-10` | SSE: 500 потоков, 1 смена статуса в секунду | 10 мин | только sseprobe; `LISTENERS`, `DURATION` |
+| `lt-12` (`tests/load/scale.sh`) | одна и та же нагрузка ×3 на 1, 5, 10, 30 копиях каждого сервиса (`docker compose --scale`) | ~6 мин на ступень | `STEPS="1 30"`, `SCALE`, `HOLD`; `TUNED=1` — PostgreSQL с `max_connections=600` (`compose.scale.yaml`). Нужен `JWT_PRIVATE_KEY` |
 | `k8s lt-03`, `k8s lt-08`, `k8s lt-11` | в Minikube через k6-operator | | `tests/load/run.sh k8s install` один раз |
+
+Сколько копий выдерживает стенд — `tests/load/scale.sh` (LT-12): на каждой ступени снимает число живых копий, соединения PostgreSQL, пороги k6, задержку SSE через все копии Order и инварианты; итог — `summary.md` в папке прогона. Первое, что ломается при 30 копиях, — соединения PostgreSQL (лимит 100): новые копии не проходят миграции.
 
 Результаты — `tests/load/runs/<дата>-<тест>/`. Графики: Grafana `http://localhost:3000`, дашборд Bloomy; метрики k6 лежат в том же Prometheus с меткой `testid`. Код выхода `run.sh`: 0 — пороги k6 и инварианты выполнены; 99 — нарушен порог k6; 1 — нарушен инвариант.
 

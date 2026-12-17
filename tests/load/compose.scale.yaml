@@ -1,0 +1,16 @@
+# LT-12 with many copies (TUNED=1 tests/load/scale.sh): the fix for the first thing
+# that breaks when every service runs 30 times — PostgreSQL connections.
+#
+# PostgreSQL allows 100 connections. Every copy keeps about 2–4 open at rest (pgxpool
+# opens up to max(4, CPUs) = 10 on a 10-CPU Docker), so at 4 services × 30 copies the
+# new copies get "remaining connection slots are reserved" and cannot even migrate.
+# Here PostgreSQL allows 600.
+#
+# Not used: pool_max_conns=4 in DATABASE_URL. pkg/db passes the same DSN to
+# golang-migrate, whose pgx driver sends unknown parameters to the server, and the
+# service does not start ("unrecognized configuration parameter"). A real limit per
+# copy needs a code change (strip the parameter for migrations, or a DB_MAX_CONNS
+# setting for pgxpool) or a pooler such as PgBouncer in front of PostgreSQL.
+services:
+  postgres:
+    command: ["postgres", "-c", "max_connections=600"]
