@@ -38,6 +38,8 @@ spec:
       containers:
         - name: postgres
           image: postgres:17.12-alpine
+          # enough connections for 30 replicas of each service (see README)
+          args: ["-c", "max_connections=600"]
           ports:
             - { name: postgres, containerPort: 5432 }
           envFrom:
@@ -272,7 +274,9 @@ spec:
               set -e
               mc alias set local http://minio:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD"
               mc mb --ignore-existing "local/$MINIO_BUCKET"
-              mc anonymous set download "local/$MINIO_BUCKET"
+              # anonymous: read single objects only, no listing of the bucket
+              printf '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"AWS":["*"]},"Action":["s3:GetObject"],"Resource":["arn:aws:s3:::%s/*"]}]}' "$MINIO_BUCKET" > /tmp/policy.json
+              mc anonymous set-json /tmp/policy.json "local/$MINIO_BUCKET"
           env:
             - name: MINIO_ROOT_USER
               valueFrom: { secretKeyRef: { name: bloomy-secrets, key: MINIO_ROOT_USER } }
