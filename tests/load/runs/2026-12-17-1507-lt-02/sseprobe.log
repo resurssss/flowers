@@ -1,0 +1,20 @@
+ Container bloomytest-sseprobe-run-137977ce9c5f Creating 
+ Container bloomytest-sseprobe-run-137977ce9c5f Created 
+12:07:53 streams open: 200 of 200
+12:07:53 paid orders ready: 20
+{
+  "advances": 509,
+  "expected_deliveries": 5090,
+  "received": 5090,
+  "missing": 0,
+  "p50_ms": 263.368,
+  "p95_ms": 268.353,
+  "p99_ms": 271.104,
+  "max_ms": 279.1,
+  "stream_drops": 0,
+  "streams": 200,
+  "advance_errors": 0,
+  "threshold_p95_ms": 2000,
+  "passed": true,
+  "duration_seconds": 1020.005003754
+}

@@ -1,0 +1,23 @@
+# pending example pod/account-78ff4ff65-4tskd
+Events:
+  Type     Reason            Age   From               Message
+  ----     ------            ----  ----               -------
+  Warning  FailedScheduling  2m1s  default-scheduler  0/1 nodes are available: 1 Too many pods. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+
+# node allocated
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests      Limits
+  --------           --------      ------
+  cpu                5960m (59%)   100m (1%)
+  memory             5660Mi (71%)  27356Mi (344%)
+  ephemeral-storage  0 (0%)        0 (0%)
+  hugepages-1Gi      0 (0%)        0 (0%)
+  hugepages-2Mi      0 (0%)        0 (0%)
+  hugepages-32Mi     0 (0%)        0 (0%)
+# not ready running pods
+account-78ff4ff65-mbg5w       0/1   Running     1 (59s ago)     2m2s
+payment-956b6f769-r7vn2       0/1   Running     2 (58s ago)     2m2s
+payment-956b6f769-vdq9m       0/1   Running     2 (58s ago)     2m2s
+"error":"database is not reachable: failed to connect to `user=payment database=payment_db`: 10.244.0.7:5432 (postgres): server error: FATAL: remaining connection slots are reserved for roles with the SUPERUSE
+node pod capacity: 110

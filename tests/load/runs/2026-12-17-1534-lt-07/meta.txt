@@ -1,0 +1,23 @@
+test: lt-07
+commit: 87e863d
+started: 2026-12-17T12:34:04Z
+host: Darwin 25.6.0 arm64
+cpu: 10 cores, Apple M5
+memory: 24 GB
+docker: 10 CPUs, 8319504384 bytes
+
+SERVICE             STATUS
+account             Up 31 minutes (healthy)
+catalog             Up 31 minutes (healthy)
+grafana             Up About an hour
+mailpit             Up About an hour (healthy)
+minio               Up About an hour (healthy)
+nginx               Up 2 seconds (health: starting)
+order               Up 31 minutes (healthy)
+payment             Up 31 minutes (healthy)
+postgres            Up 31 minutes (healthy)
+postgres-exporter   Up About an hour
+prometheus          Up About an hour
+rabbitmq            Up About an hour (healthy)
+redis               Up About an hour (healthy)
+redis-exporter      Up About an hour

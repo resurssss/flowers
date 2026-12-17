@@ -1,0 +1,12 @@
+scale: 30, compose up --wait ok: 0, took 16s
+account healthy/running: 0/0
+catalog healthy/running: 0/0
+order healthy/running: 0/0
+payment healthy/running: 0/0
+containers running: 41
+postgres connections: 7
+postgres connections after load: 7
+restarts: 30
+log lines 'too many clients': 0
+log lines level ERROR: 390
+invariants with 30 copies running: connected

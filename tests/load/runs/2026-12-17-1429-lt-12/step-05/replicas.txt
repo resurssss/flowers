@@ -1,0 +1,11 @@
+scale: 5, compose up --wait ok: 1, took 12s
+account healthy/running: 5/5
+catalog healthy/running: 5/5
+order healthy/running: 5/5
+payment healthy/running: 5/5
+containers running: 31
+postgres connections: 44
+postgres connections after load: 50
+restarts: 0
+log lines 'too many clients': 0
+log lines level ERROR: 0

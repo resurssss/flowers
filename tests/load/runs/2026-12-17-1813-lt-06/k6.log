@@ -1,0 +1,137 @@
+ Container bloomytest-k6-run-eebecc553c10 Creating 
+ Container bloomytest-k6-run-eebecc553c10 Created 
+time="2026-12-17T15:13:23Z" level=warning msg="experimental-prometheus-rw output has been deprecated and is planned for removal in k6 v3. We recommend using opentelemetry for all your metrics output."
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/lt-06-contention.js
+        output: Prometheus remote write (http://prometheus:9090/api/v1/write)
+
+     scenarios: (100.00%) 1 scenario, 300 max VUs, 3m30s max duration (incl. graceful stop):
+              * rush: 1 iterations for each of 300 VUs (maxDuration: 3m0s, gracefulStop: 30s)
+
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+running (0m20.9s), 180/300 VUs, 120 complete and 0 interrupted iterations
+rush   [  40% ] 300 VUs  0m00.7s/3m0s  120/300 iters, 1 per VU
+time="2026-12-17T15:13:45Z" level=info msg="ranunculus after the rush: {\"stock\":100,\"reserved\":109}" source=console
+
+
+  █ THRESHOLDS 
+
+    checks{stockcheck:yes}
+    ✗ 'rate==1' rate=0.00%
+
+    orders_out_of_stock
+    ✗ 'count==200' count=191
+
+    orders_paid
+    ✗ 'count==100' count=109
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 411    19.198452/s
+    checks_succeeded...: 53.04% 218 out of 411
+    checks_failed......: 46.95% 193 out of 411
+
+    ✗ order accepted (201/202)
+      ↳  36% — ✓ 109 / ✗ 191
+    ✓ payment confirmed (200)
+    ✗ stock: ends at 0
+      ↳  0% — ✓ 0 / ✗ 1
+    ✗ stock: nothing reserved
+      ↳  0% — ✓ 0 / ✗ 1
+
+    CUSTOM
+    orders_out_of_stock............: 191    8.921908/s
+    orders_paid....................: 109    5.09156/s
+
+    HTTP
+    http_req_duration..............: avg=227.09ms min=1.98ms   med=76.83ms  max=652.22ms p(90)=546.21ms p(95)=561.46ms
+      { expected_response:true }...: avg=227.09ms min=1.98ms   med=76.83ms  max=652.22ms p(90)=546.21ms p(95)=561.46ms
+    http_req_failed................: 0.00%  0 out of 713
+    http_reqs......................: 713    33.305343/s
+
+    EXECUTION
+    iteration_duration.............: avg=497.31ms min=214.01ms med=524.85ms max=652.6ms  p(90)=578.28ms p(95)=619.09ms
+    iterations.....................: 300    14.013468/s
+    vus............................: 180    min=0        max=180
+    vus_max........................: 300    min=300      max=300
+
+    NETWORK
+    data_received..................: 513 kB 24 kB/s
+    data_sent......................: 428 kB 20 kB/s
+
+
+
+
+running (0m21.4s), 000/300 VUs, 300 complete and 0 interrupted iterations
+rush ✓ [ 100% ] 300 VUs  0m01.0s/3m0s  300/300 iters, 1 per VU
+time="2026-12-17T15:13:45Z" level=error msg="thresholds on metrics 'checks{stockcheck:yes}, orders_out_of_stock, orders_paid' have been crossed"
+

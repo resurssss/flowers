@@ -1,0 +1,10 @@
+ Container bloomytest-sseprobe-run-9d93b79c1441 Creating 
+ Container bloomytest-sseprobe-run-9d93b79c1441 Created 
+11:56:42 florist login (set FLORIST_EMAIL and FLORIST_PASSWORD): POST /api/account/login: HTTP 502 <html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>nginx/1.27.5</center>
+</body>
+</html>
+

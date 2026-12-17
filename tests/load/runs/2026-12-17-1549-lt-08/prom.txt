@@ -1,0 +1,55 @@
+## p95 by service, s
+  service=account  0.09682
+  service=catalog  0.004755
+  service=payment  0.00475
+  service=order  0.006674
+## requests by service and code
+  code=200,service=account  14.08
+  code=200,service=catalog  3.352e+04
+  code=401,service=account  0
+  code=200,service=payment  1.009
+  code=200,service=order  1.959e+04
+  code=202,service=order  1030
+  code=409,service=order  0
+  code=400,service=order  0
+  code=503,service=order  121.4
+## 5xx share by service
+  service=order  0.005853
+## outgoing calls
+  result=ok,service=order,target=catalog  1091
+  result=ok,service=order,target=payment  2059
+  result=circuit_open,service=order,target=catalog  60.19
+  result=failed,service=order,target=catalog  1.003
+  result=circuit_open,service=order,target=payment  60.31
+  result=failed,service=order,target=payment  1.005
+## breaker state (max)
+  instance=172.18.0.13:8081,job=bloomy,service=order,target=catalog  2
+  instance=172.18.0.13:8081,job=bloomy,service=order,target=payment  2
+## orders created / paid / cancelled
+  -  1154
+## orders paid
+  -  1029
+## orders cancelled by reason
+  reason=out_of_stock  0
+  reason=catalog_unavailable  60.19
+  reason=payment_unavailable  59.31
+  reason=payment_timeout  0
+## payments by status
+  status=failed  0
+  status=pending  1028
+  status=succeeded  1028
+  status=voided  1.003
+## sse connections (max)
+  -  0
+## rabbitmq messages ready (max)
+  -  89
+## postgres connections (max)
+  datname=account_db  2
+  datname=catalog_db  6
+  datname=order_db  4
+  datname=payment_db  2
+  datname=postgres  1
+  datname=template0  0
+  datname=template1  0
+## redis hit ratio
+  -  0.8024

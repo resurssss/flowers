@@ -1,0 +1,17 @@
+# 17:46:52 back to the manifests
+statefulset.apps/postgres patched
+deployment.apps/catalog scaled
+deployment.apps/order scaled
+deployment.apps/account scaled
+deployment.apps/payment scaled
+partitioned roll out complete: 1 new pods have been updated...
+deployment "account" successfully rolled out
+deployment "catalog" successfully rolled out
+deployment "order" successfully rolled out
+deployment "payment" successfully rolled out
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+account   1/1     1            1           7d9h
+catalog   2/2     2            2           7d9h
+order     2/2     2            2           7d9h
+payment   1/1     1            1           7d9h
+100

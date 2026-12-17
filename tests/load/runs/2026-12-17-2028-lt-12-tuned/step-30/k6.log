@@ -1,0 +1,1648 @@
+ Container bloomytest-k6-run-a0a9ac3b0072 Creating 
+ Container bloomytest-k6-run-a0a9ac3b0072 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/lt-12-replicas.js
+        output: Prometheus remote write (http://prometheus:9090/api/v1/write)
+
+     scenarios: (100.00%) 5 scenarios, 291 max VUs, 4m0s max duration (incl. graceful stop):
+              * admin: 0.03 iterations/s for 3m30s (maxVUs: 1-2, exec: admin, gracefulStop: 30s)
+              * browse: Up to 90.00 iterations/s for 3m30s over 2 stages (maxVUs: 45-180, exec: browse, gracefulStop: 30s)
+              * checkout: Up to 3.00 iterations/s for 3m30s over 2 stages (maxVUs: 15-60, exec: checkout, gracefulStop: 30s)
+              * florist: 1 looping VUs for 3m30s (exec: florist, gracefulStop: 30s)
+              * my_orders: Up to 24.00 iterations/s for 3m30s over 2 stages (maxVUs: 12-48, exec: myOrders, gracefulStop: 30s)
+
+time="2026-12-17T17:28:48Z" level=warning msg="experimental-prometheus-rw output has been deprecated and is planned for removal in k6 v3. We recommend using opentelemetry for all your metrics output."
+
+running (0m01.0s), 003/074 VUs, 7 complete and 0 interrupted iterations
+admin       [   0% ] 0/1 VUs      0m01.0s/3m30s  0.03 iters/s
+browse      [   0% ] 002/045 VUs  0m01.0s/3m30s  08.83 iters/s
+checkout    [   0% ] 00/15 VUs    0m01.0s/3m30s  0.34 iters/s
+florist     [   0% ] 1 VUs        0m01.0s/3m30s 
+my_orders   [   0% ] 00/12 VUs    0m01.0s/3m30s  02.18 iters/s
+
+running (0m02.0s), 008/074 VUs, 16 complete and 0 interrupted iterations
+admin       [   1% ] 0/1 VUs      0m02.0s/3m30s  0.03 iters/s
+browse      [   1% ] 007/045 VUs  0m02.0s/3m30s  11.58 iters/s
+checkout    [   1% ] 00/15 VUs    0m02.0s/3m30s  0.34 iters/s
+florist     [   1% ] 1 VUs        0m02.0s/3m30s 
+my_orders   [   1% ] 00/12 VUs    0m02.0s/3m30s  03.04 iters/s
+
+running (0m03.0s), 020/074 VUs, 20 complete and 0 interrupted iterations
+admin       [   1% ] 0/1 VUs      0m03.0s/3m30s  0.03 iters/s
+browse      [   1% ] 018/045 VUs  0m03.0s/3m30s  14.18 iters/s
+checkout    [   1% ] 00/15 VUs    0m03.0s/3m30s  0.34 iters/s
+florist     [   1% ] 1 VUs        0m03.0s/3m30s 
+my_orders   [   1% ] 01/12 VUs    0m03.0s/3m30s  03.71 iters/s
+
+running (0m04.0s), 035/074 VUs, 28 complete and 0 interrupted iterations
+admin       [   2% ] 0/1 VUs      0m04.0s/3m30s  0.03 iters/s
+browse      [   2% ] 029/045 VUs  0m04.0s/3m30s  17.05 iters/s
+checkout    [   2% ] 01/15 VUs    0m04.0s/3m30s  0.56 iters/s
+florist     [   2% ] 1 VUs        0m04.0s/3m30s 
+my_orders   [   2% ] 04/12 VUs    0m04.0s/3m30s  04.61 iters/s
+
+running (0m05.0s), 041/074 VUs, 48 complete and 0 interrupted iterations
+admin       [   2% ] 0/1 VUs      0m05.0s/3m30s  0.03 iters/s
+browse      [   2% ] 035/045 VUs  0m05.0s/3m30s  19.93 iters/s
+checkout    [   2% ] 02/15 VUs    0m05.0s/3m30s  0.71 iters/s
+florist     [   2% ] 1 VUs        0m05.0s/3m30s 
+my_orders   [   2% ] 03/12 VUs    0m05.0s/3m30s  05.36 iters/s
+
+running (0m06.0s), 051/075 VUs, 64 complete and 0 interrupted iterations
+admin       [   3% ] 0/1 VUs      0m06.0s/3m30s  0.03 iters/s
+browse      [   3% ] 045/046 VUs  0m06.0s/3m30s  22.69 iters/s
+checkout    [   3% ] 02/15 VUs    0m06.0s/3m30s  0.71 iters/s
+florist     [   3% ] 1 VUs        0m06.0s/3m30s 
+my_orders   [   3% ] 03/12 VUs    0m06.0s/3m30s  06.01 iters/s
+
+running (0m07.0s), 060/082 VUs, 81 complete and 0 interrupted iterations
+admin       [   3% ] 0/1 VUs      0m07.0s/3m30s  0.03 iters/s
+browse      [   3% ] 053/053 VUs  0m07.0s/3m30s  25.48 iters/s
+checkout    [   3% ] 03/15 VUs    0m07.0s/3m30s  0.83 iters/s
+florist     [   3% ] 1 VUs        0m07.0s/3m30s 
+my_orders   [   3% ] 03/12 VUs    0m07.0s/3m30s  06.83 iters/s
+
+running (0m08.0s), 068/090 VUs, 101 complete and 0 interrupted iterations
+admin       [   4% ] 0/1 VUs      0m08.0s/3m30s  0.03 iters/s
+browse      [   4% ] 059/061 VUs  0m08.0s/3m30s  28.29 iters/s
+checkout    [   4% ] 04/15 VUs    0m08.0s/3m30s  0.94 iters/s
+florist     [   4% ] 1 VUs        0m08.0s/3m30s 
+my_orders   [   4% ] 04/12 VUs    0m08.0s/3m30s  07.55 iters/s
+
+running (0m09.0s), 081/100 VUs, 117 complete and 0 interrupted iterations
+admin       [   4% ] 0/1 VUs      0m09.0s/3m30s  0.03 iters/s
+browse      [   4% ] 070/071 VUs  0m09.0s/3m30s  31.03 iters/s
+checkout    [   4% ] 05/15 VUs    0m09.0s/3m30s  1.03 iters/s
+florist     [   4% ] 1 VUs        0m09.0s/3m30s 
+my_orders   [   4% ] 05/12 VUs    0m09.0s/3m30s  08.31 iters/s
+
+running (0m10.0s), 094/112 VUs, 135 complete and 0 interrupted iterations
+admin       [   5% ] 0/1 VUs      0m10.0s/3m30s  0.03 iters/s
+browse      [   5% ] 082/083 VUs  0m10.0s/3m30s  33.88 iters/s
+checkout    [   5% ] 06/15 VUs    0m10.0s/3m30s  1.12 iters/s
+florist     [   5% ] 1 VUs        0m10.0s/3m30s 
+my_orders   [   5% ] 05/12 VUs    0m10.0s/3m30s  09.00 iters/s
+time="2026-12-17T17:28:58Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:28:58Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.001968127s while flush period is 5s. Some samples may be dropped." nts=426 output="Prometheus remote write"
+
+running (0m11.0s), 112/127 VUs, 149 complete and 0 interrupted iterations
+admin       [   5% ] 0/1 VUs      0m11.0s/3m30s  0.03 iters/s
+browse      [   5% ] 098/098 VUs  0m11.0s/3m30s  36.66 iters/s
+checkout    [   5% ] 07/15 VUs    0m11.0s/3m30s  1.20 iters/s
+florist     [   5% ] 1 VUs        0m11.0s/3m30s 
+my_orders   [   5% ] 06/12 VUs    0m11.0s/3m30s  09.79 iters/s
+
+running (0m12.0s), 126/138 VUs, 175 complete and 0 interrupted iterations
+admin       [   6% ] 0/1 VUs      0m12.0s/3m30s  0.03 iters/s
+browse      [   6% ] 109/109 VUs  0m12.0s/3m30s  39.45 iters/s
+checkout    [   6% ] 09/15 VUs    0m12.0s/3m30s  1.35 iters/s
+florist     [   6% ] 1 VUs        0m12.0s/3m30s 
+my_orders   [   6% ] 07/12 VUs    0m12.0s/3m30s  10.53 iters/s
+
+running (0m13.0s), 140/153 VUs, 200 complete and 0 interrupted iterations
+admin       [   6% ] 0/1 VUs      0m13.0s/3m30s  0.03 iters/s
+browse      [   6% ] 124/124 VUs  0m13.0s/3m30s  42.26 iters/s
+checkout    [   6% ] 08/15 VUs    0m13.0s/3m30s  1.41 iters/s
+florist     [   6% ] 1 VUs        0m13.0s/3m30s 
+my_orders   [   6% ] 07/12 VUs    0m13.0s/3m30s  11.28 iters/s
+
+running (0m14.0s), 155/168 VUs, 228 complete and 0 interrupted iterations
+admin       [   7% ] 0/1 VUs      0m14.0s/3m30s  0.03 iters/s
+browse      [   7% ] 138/139 VUs  0m14.0s/3m30s  45.08 iters/s
+checkout    [   7% ] 09/15 VUs    0m14.0s/3m30s  1.48 iters/s
+florist     [   7% ] 1 VUs        0m14.0s/3m30s 
+my_orders   [   7% ] 07/12 VUs    0m14.0s/3m30s  12.05 iters/s
+
+running (0m15.0s), 159/171 VUs, 282 complete and 0 interrupted iterations
+admin       [   7% ] 0/1 VUs      0m15.0s/3m30s  0.03 iters/s
+browse      [   7% ] 140/142 VUs  0m15.0s/3m30s  47.85 iters/s
+checkout    [   7% ] 11/15 VUs    0m15.0s/3m30s  1.60 iters/s
+florist     [   7% ] 1 VUs        0m15.0s/3m30s 
+my_orders   [   7% ] 07/12 VUs    0m15.0s/3m30s  12.77 iters/s
+time="2026-12-17T17:29:03Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:29:03Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.003852669s while flush period is 5s. Some samples may be dropped." nts=239 output="Prometheus remote write"
+
+running (0m16.0s), 175/183 VUs, 319 complete and 0 interrupted iterations
+admin       [   8% ] 0/1 VUs      0m16.0s/3m30s  0.03 iters/s
+browse      [   8% ] 154/154 VUs  0m16.0s/3m30s  50.70 iters/s
+checkout    [   8% ] 13/15 VUs    0m16.0s/3m30s  1.71 iters/s
+florist     [   8% ] 1 VUs        0m16.0s/3m30s 
+my_orders   [   8% ] 07/12 VUs    0m16.0s/3m30s  13.51 iters/s
+
+running (0m17.0s), 188/196 VUs, 361 complete and 0 interrupted iterations
+admin       [   8% ] 0/1 VUs      0m17.0s/3m30s  0.03 iters/s
+browse      [   8% ] 166/167 VUs  0m17.0s/3m30s  53.49 iters/s
+checkout    [   8% ] 14/15 VUs    0m17.0s/3m30s  1.77 iters/s
+florist     [   8% ] 1 VUs        0m17.0s/3m30s 
+my_orders   [   8% ] 07/12 VUs    0m17.0s/3m30s  14.26 iters/s
+
+running (0m18.0s), 203/209 VUs, 404 complete and 0 interrupted iterations
+admin       [   9% ] 0/1 VUs      0m18.0s/3m30s  0.03 iters/s
+browse      [   9% ] 179/179 VUs  0m18.0s/3m30s  56.30 iters/s
+checkout    [   9% ] 15/16 VUs    0m18.0s/3m30s  1.87 iters/s
+florist     [   9% ] 1 VUs        0m18.0s/3m30s 
+my_orders   [   9% ] 08/12 VUs    0m18.0s/3m30s  15.03 iters/s
+time="2026-12-17T17:29:06Z" level=warning msg="Insufficient VUs, reached 180 active VUs and cannot initialize more" executor=ramping-arrival-rate scenario=browse
+
+running (0m19.0s), 198/211 VUs, 473 complete and 0 interrupted iterations
+admin       [   9% ] 0/1 VUs      0m19.0s/3m30s  0.03 iters/s
+browse      [   9% ] 173/180 VUs  0m19.0s/3m30s  59.06 iters/s
+checkout    [   9% ] 16/17 VUs    0m19.0s/3m30s  1.97 iters/s
+florist     [   9% ] 1 VUs        0m19.0s/3m30s 
+my_orders   [   9% ] 08/12 VUs    0m19.0s/3m30s  15.75 iters/s
+time="2026-12-17T17:29:07Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": dial tcp 172.18.0.3:9090: connect: no route to host" output="Prometheus remote write"
+
+running (0m20.0s), 194/211 VUs, 556 complete and 0 interrupted iterations
+admin       [  10% ] 0/1 VUs      0m20.0s/3m30s  0.03 iters/s
+browse      [  10% ] 168/180 VUs  0m20.0s/3m30s  61.89 iters/s
+checkout    [  10% ] 17/17 VUs    0m20.0s/3m30s  2.06 iters/s
+florist     [  10% ] 1 VUs        0m20.0s/3m30s 
+my_orders   [  10% ] 08/12 VUs    0m20.0s/3m30s  16.50 iters/s
+
+running (0m21.0s), 097/212 VUs, 734 complete and 0 interrupted iterations
+admin       [  10% ] 0/1 VUs      0m21.0s/3m30s  0.03 iters/s
+browse      [  10% ] 072/180 VUs  0m21.0s/3m30s  64.67 iters/s
+checkout    [  10% ] 18/18 VUs    0m21.0s/3m30s  2.15 iters/s
+florist     [  10% ] 1 VUs        0m21.0s/3m30s 
+my_orders   [  10% ] 06/12 VUs    0m21.0s/3m30s  17.25 iters/s
+
+running (0m22.0s), 087/213 VUs, 830 complete and 0 interrupted iterations
+admin       [  10% ] 0/1 VUs      0m22.0s/3m30s  0.03 iters/s
+browse      [  10% ] 062/180 VUs  0m22.0s/3m30s  67.47 iters/s
+checkout    [  10% ] 19/19 VUs    0m22.0s/3m30s  2.23 iters/s
+florist     [  10% ] 1 VUs        0m22.0s/3m30s 
+my_orders   [  10% ] 05/12 VUs    0m22.0s/3m30s  18.01 iters/s
+
+running (0m23.0s), 063/215 VUs, 943 complete and 0 interrupted iterations
+admin       [  11% ] 0/1 VUs      0m23.0s/3m30s  0.03 iters/s
+browse      [  11% ] 039/180 VUs  0m23.0s/3m30s  70.28 iters/s
+checkout    [  11% ] 20/21 VUs    0m23.0s/3m30s  2.36 iters/s
+florist     [  11% ] 1 VUs        0m23.0s/3m30s 
+my_orders   [  11% ] 03/12 VUs    0m23.0s/3m30s  18.74 iters/s
+
+running (0m24.0s), 067/216 VUs, 1031 complete and 0 interrupted iterations
+admin       [  11% ] 0/1 VUs      0m24.0s/3m30s  0.03 iters/s
+browse      [  11% ] 042/180 VUs  0m24.0s/3m30s  73.05 iters/s
+checkout    [  11% ] 21/22 VUs    0m24.0s/3m30s  2.43 iters/s
+florist     [  11% ] 1 VUs        0m24.0s/3m30s 
+my_orders   [  11% ] 03/12 VUs    0m24.0s/3m30s  19.48 iters/s
+
+running (0m25.0s), 083/216 VUs, 1114 complete and 0 interrupted iterations
+admin       [  12% ] 0/1 VUs      0m25.0s/3m30s  0.03 iters/s
+browse      [  12% ] 057/180 VUs  0m25.0s/3m30s  75.87 iters/s
+checkout    [  12% ] 22/22 VUs    0m25.0s/3m30s  2.55 iters/s
+florist     [  12% ] 1 VUs        0m25.0s/3m30s 
+my_orders   [  12% ] 03/12 VUs    0m25.0s/3m30s  20.24 iters/s
+time="2026-12-17T17:29:13Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:29:13Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.001371169s while flush period is 5s. Some samples may be dropped." nts=277 output="Prometheus remote write"
+
+running (0m26.0s), 088/217 VUs, 1209 complete and 0 interrupted iterations
+admin       [  12% ] 0/1 VUs      0m26.0s/3m30s  0.03 iters/s
+browse      [  12% ] 062/180 VUs  0m26.0s/3m30s  78.66 iters/s
+checkout    [  12% ] 22/23 VUs    0m26.0s/3m30s  2.62 iters/s
+florist     [  12% ] 1 VUs        0m26.0s/3m30s 
+my_orders   [  12% ] 03/12 VUs    0m26.0s/3m30s  21.00 iters/s
+
+running (0m27.0s), 088/218 VUs, 1313 complete and 0 interrupted iterations
+admin       [  13% ] 0/1 VUs      0m27.0s/3m30s  0.03 iters/s
+browse      [  13% ] 062/180 VUs  0m27.0s/3m30s  81.46 iters/s
+checkout    [  13% ] 23/24 VUs    0m27.0s/3m30s  2.72 iters/s
+florist     [  13% ] 1 VUs        0m27.0s/3m30s 
+my_orders   [  13% ] 02/12 VUs    0m27.0s/3m30s  21.73 iters/s
+
+running (0m28.0s), 068/219 VUs, 1441 complete and 0 interrupted iterations
+admin       [  13% ] 0/1 VUs      0m28.0s/3m30s  0.03 iters/s
+browse      [  13% ] 040/180 VUs  0m28.0s/3m30s  84.26 iters/s
+checkout    [  13% ] 25/25 VUs    0m28.0s/3m30s  2.82 iters/s
+florist     [  13% ] 1 VUs        0m28.0s/3m30s 
+my_orders   [  13% ] 02/12 VUs    0m28.0s/3m30s  22.47 iters/s
+
+running (0m29.0s), 067/220 VUs, 1553 complete and 0 interrupted iterations
+admin       [  14% ] 0/1 VUs      0m29.0s/3m30s  0.03 iters/s
+browse      [  14% ] 038/180 VUs  0m29.0s/3m30s  87.07 iters/s
+checkout    [  14% ] 26/26 VUs    0m29.0s/3m30s  2.89 iters/s
+florist     [  14% ] 1 VUs        0m29.0s/3m30s 
+my_orders   [  14% ] 02/12 VUs    0m29.0s/3m30s  23.23 iters/s
+
+running (0m30.0s), 074/222 VUs, 1659 complete and 0 interrupted iterations
+admin       [  14% ] 0/1 VUs      0m30.0s/3m30s  0.03 iters/s
+browse      [  14% ] 044/180 VUs  0m30.0s/3m30s  89.86 iters/s
+checkout    [  14% ] 27/28 VUs    0m30.0s/3m30s  2.98 iters/s
+florist     [  14% ] 1 VUs        0m30.0s/3m30s 
+my_orders   [  14% ] 02/12 VUs    0m30.0s/3m30s  23.95 iters/s
+time="2026-12-17T17:29:18Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:29:18Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.002986711s while flush period is 5s. Some samples may be dropped." nts=431 output="Prometheus remote write"
+
+running (0m31.0s), 080/222 VUs, 1772 complete and 0 interrupted iterations
+admin       [  15% ] 0/1 VUs      0m31.0s/3m30s  0.03 iters/s
+browse      [  15% ] 049/180 VUs  0m31.0s/3m30s  90.00 iters/s
+checkout    [  15% ] 28/28 VUs    0m31.0s/3m30s  3.00 iters/s
+florist     [  15% ] 1 VUs        0m31.0s/3m30s 
+my_orders   [  15% ] 02/12 VUs    0m31.0s/3m30s  24.00 iters/s
+
+running (0m32.0s), 071/223 VUs, 1898 complete and 0 interrupted iterations
+admin       [  15% ] 0/1 VUs      0m32.0s/3m30s  0.03 iters/s
+browse      [  15% ] 039/180 VUs  0m32.0s/3m30s  90.00 iters/s
+checkout    [  15% ] 29/29 VUs    0m32.0s/3m30s  3.00 iters/s
+florist     [  15% ] 1 VUs        0m32.0s/3m30s 
+my_orders   [  15% ] 02/12 VUs    0m32.0s/3m30s  24.00 iters/s
+
+running (0m33.0s), 049/224 VUs, 2037 complete and 0 interrupted iterations
+admin       [  16% ] 0/1 VUs      0m33.0s/3m30s  0.03 iters/s
+browse      [  16% ] 017/180 VUs  0m33.0s/3m30s  90.00 iters/s
+checkout    [  16% ] 29/30 VUs    0m33.0s/3m30s  3.00 iters/s
+florist     [  16% ] 1 VUs        0m33.0s/3m30s 
+my_orders   [  16% ] 02/12 VUs    0m33.0s/3m30s  24.00 iters/s
+
+running (0m34.0s), 058/225 VUs, 2145 complete and 0 interrupted iterations
+admin       [  16% ] 0/1 VUs      0m34.0s/3m30s  0.03 iters/s
+browse      [  16% ] 026/180 VUs  0m34.0s/3m30s  90.00 iters/s
+checkout    [  16% ] 29/31 VUs    0m34.0s/3m30s  3.00 iters/s
+florist     [  16% ] 1 VUs        0m34.0s/3m30s 
+my_orders   [  16% ] 02/12 VUs    0m34.0s/3m30s  24.00 iters/s
+
+running (0m35.0s), 052/225 VUs, 2269 complete and 0 interrupted iterations
+admin       [  17% ] 0/1 VUs      0m35.0s/3m30s  0.03 iters/s
+browse      [  17% ] 019/180 VUs  0m35.0s/3m30s  90.00 iters/s
+checkout    [  17% ] 30/31 VUs    0m35.0s/3m30s  3.00 iters/s
+florist     [  17% ] 1 VUs        0m35.0s/3m30s 
+my_orders   [  17% ] 02/12 VUs    0m35.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:29:23Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:29:23Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.002400252s while flush period is 5s. Some samples may be dropped." nts=431 output="Prometheus remote write"
+
+running (0m36.0s), 050/225 VUs, 2389 complete and 0 interrupted iterations
+admin       [  17% ] 0/1 VUs      0m36.0s/3m30s  0.03 iters/s
+browse      [  17% ] 016/180 VUs  0m36.0s/3m30s  90.00 iters/s
+checkout    [  17% ] 31/31 VUs    0m36.0s/3m30s  3.00 iters/s
+florist     [  17% ] 1 VUs        0m36.0s/3m30s 
+my_orders   [  17% ] 02/12 VUs    0m36.0s/3m30s  24.00 iters/s
+
+running (0m37.0s), 052/226 VUs, 2504 complete and 0 interrupted iterations
+admin       [  18% ] 0/1 VUs      0m37.0s/3m30s  0.03 iters/s
+browse      [  18% ] 018/180 VUs  0m37.0s/3m30s  90.00 iters/s
+checkout    [  18% ] 31/32 VUs    0m37.0s/3m30s  3.00 iters/s
+florist     [  18% ] 1 VUs        0m37.0s/3m30s 
+my_orders   [  18% ] 02/12 VUs    0m37.0s/3m30s  24.00 iters/s
+
+running (0m38.0s), 047/226 VUs, 2627 complete and 0 interrupted iterations
+admin       [  18% ] 0/1 VUs      0m38.0s/3m30s  0.03 iters/s
+browse      [  18% ] 012/180 VUs  0m38.0s/3m30s  90.00 iters/s
+checkout    [  18% ] 32/32 VUs    0m38.0s/3m30s  3.00 iters/s
+florist     [  18% ] 1 VUs        0m38.0s/3m30s 
+my_orders   [  18% ] 02/12 VUs    0m38.0s/3m30s  24.00 iters/s
+
+running (0m39.0s), 038/227 VUs, 2753 complete and 0 interrupted iterations
+admin       [  19% ] 0/1 VUs      0m39.0s/3m30s  0.03 iters/s
+browse      [  19% ] 006/180 VUs  0m39.0s/3m30s  90.00 iters/s
+checkout    [  19% ] 29/33 VUs    0m39.0s/3m30s  3.00 iters/s
+florist     [  19% ] 1 VUs        0m39.0s/3m30s 
+my_orders   [  19% ] 02/12 VUs    0m39.0s/3m30s  24.00 iters/s
+
+running (0m40.0s), 034/227 VUs, 2875 complete and 0 interrupted iterations
+admin       [  19% ] 0/1 VUs      0m40.0s/3m30s  0.03 iters/s
+browse      [  19% ] 002/180 VUs  0m40.0s/3m30s  90.00 iters/s
+checkout    [  19% ] 29/33 VUs    0m40.0s/3m30s  3.00 iters/s
+florist     [  19% ] 1 VUs        0m40.0s/3m30s 
+my_orders   [  19% ] 02/12 VUs    0m40.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:29:28Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:29:28Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.002116336s while flush period is 5s. Some samples may be dropped." nts=467 output="Prometheus remote write"
+
+running (0m41.0s), 033/227 VUs, 2994 complete and 0 interrupted iterations
+admin       [  20% ] 0/1 VUs      0m41.0s/3m30s  0.03 iters/s
+browse      [  20% ] 000/180 VUs  0m41.0s/3m30s  90.00 iters/s
+checkout    [  20% ] 30/33 VUs    0m41.0s/3m30s  3.00 iters/s
+florist     [  20% ] 1 VUs        0m41.0s/3m30s 
+my_orders   [  20% ] 02/12 VUs    0m41.0s/3m30s  24.00 iters/s
+
+running (0m42.0s), 035/227 VUs, 3110 complete and 0 interrupted iterations
+admin       [  20% ] 0/1 VUs      0m42.0s/3m30s  0.03 iters/s
+browse      [  20% ] 000/180 VUs  0m42.0s/3m30s  90.00 iters/s
+checkout    [  20% ] 32/33 VUs    0m42.0s/3m30s  3.00 iters/s
+florist     [  20% ] 1 VUs        0m42.0s/3m30s 
+my_orders   [  20% ] 02/12 VUs    0m42.0s/3m30s  24.00 iters/s
+
+running (0m43.0s), 035/227 VUs, 3228 complete and 0 interrupted iterations
+admin       [  20% ] 0/1 VUs      0m43.0s/3m30s  0.03 iters/s
+browse      [  20% ] 000/180 VUs  0m43.0s/3m30s  90.00 iters/s
+checkout    [  20% ] 32/33 VUs    0m43.0s/3m30s  3.00 iters/s
+florist     [  20% ] 1 VUs        0m43.0s/3m30s 
+my_orders   [  20% ] 02/12 VUs    0m43.0s/3m30s  24.00 iters/s
+
+running (0m44.0s), 035/228 VUs, 3345 complete and 0 interrupted iterations
+admin       [  21% ] 0/1 VUs      0m44.0s/3m30s  0.03 iters/s
+browse      [  21% ] 000/180 VUs  0m44.0s/3m30s  90.00 iters/s
+checkout    [  21% ] 32/34 VUs    0m44.0s/3m30s  3.00 iters/s
+florist     [  21% ] 1 VUs        0m44.0s/3m30s 
+my_orders   [  21% ] 02/12 VUs    0m44.0s/3m30s  24.00 iters/s
+
+running (0m45.0s), 036/228 VUs, 3462 complete and 0 interrupted iterations
+admin       [  21% ] 0/1 VUs      0m45.0s/3m30s  0.03 iters/s
+browse      [  21% ] 000/180 VUs  0m45.0s/3m30s  90.00 iters/s
+checkout    [  21% ] 33/34 VUs    0m45.0s/3m30s  3.00 iters/s
+florist     [  21% ] 1 VUs        0m45.0s/3m30s 
+my_orders   [  21% ] 02/12 VUs    0m45.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:29:33Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:29:33Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.002766752s while flush period is 5s. Some samples may be dropped." nts=461 output="Prometheus remote write"
+
+running (0m46.0s), 034/229 VUs, 3581 complete and 0 interrupted iterations
+admin       [  22% ] 0/1 VUs      0m46.0s/3m30s  0.03 iters/s
+browse      [  22% ] 000/180 VUs  0m46.0s/3m30s  90.00 iters/s
+checkout    [  22% ] 31/35 VUs    0m46.0s/3m30s  3.00 iters/s
+florist     [  22% ] 1 VUs        0m46.0s/3m30s 
+my_orders   [  22% ] 02/12 VUs    0m46.0s/3m30s  24.00 iters/s
+
+running (0m47.0s), 036/229 VUs, 3697 complete and 0 interrupted iterations
+admin       [  22% ] 0/1 VUs      0m47.0s/3m30s  0.03 iters/s
+browse      [  22% ] 000/180 VUs  0m47.0s/3m30s  90.00 iters/s
+checkout    [  22% ] 33/35 VUs    0m47.0s/3m30s  3.00 iters/s
+florist     [  22% ] 1 VUs        0m47.0s/3m30s 
+my_orders   [  22% ] 02/12 VUs    0m47.0s/3m30s  24.00 iters/s
+
+running (0m48.0s), 038/229 VUs, 3813 complete and 0 interrupted iterations
+admin       [  23% ] 0/1 VUs      0m48.0s/3m30s  0.03 iters/s
+browse      [  23% ] 000/180 VUs  0m48.0s/3m30s  90.00 iters/s
+checkout    [  23% ] 35/35 VUs    0m48.0s/3m30s  3.00 iters/s
+florist     [  23% ] 1 VUs        0m48.0s/3m30s 
+my_orders   [  23% ] 02/12 VUs    0m48.0s/3m30s  24.00 iters/s
+
+running (0m49.0s), 036/231 VUs, 3931 complete and 0 interrupted iterations
+admin       [  23% ] 0/1 VUs      0m49.0s/3m30s  0.03 iters/s
+browse      [  23% ] 000/180 VUs  0m49.0s/3m30s  90.00 iters/s
+checkout    [  23% ] 33/37 VUs    0m49.0s/3m30s  3.00 iters/s
+florist     [  23% ] 1 VUs        0m49.0s/3m30s 
+my_orders   [  23% ] 02/12 VUs    0m49.0s/3m30s  24.00 iters/s
+
+running (0m50.0s), 035/231 VUs, 4050 complete and 0 interrupted iterations
+admin       [  24% ] 0/1 VUs      0m50.0s/3m30s  0.03 iters/s
+browse      [  24% ] 000/180 VUs  0m50.0s/3m30s  90.00 iters/s
+checkout    [  24% ] 32/37 VUs    0m50.0s/3m30s  3.00 iters/s
+florist     [  24% ] 1 VUs        0m50.0s/3m30s 
+my_orders   [  24% ] 02/12 VUs    0m50.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:29:38Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:29:38Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.002811419s while flush period is 5s. Some samples may be dropped." nts=431 output="Prometheus remote write"
+
+running (0m51.0s), 034/231 VUs, 4169 complete and 0 interrupted iterations
+admin       [  24% ] 0/1 VUs      0m51.0s/3m30s  0.03 iters/s
+browse      [  24% ] 000/180 VUs  0m51.0s/3m30s  90.00 iters/s
+checkout    [  24% ] 31/37 VUs    0m51.0s/3m30s  3.00 iters/s
+florist     [  24% ] 1 VUs        0m51.0s/3m30s 
+my_orders   [  24% ] 02/12 VUs    0m51.0s/3m30s  24.00 iters/s
+
+running (0m52.0s), 033/231 VUs, 4288 complete and 0 interrupted iterations
+admin       [  25% ] 0/1 VUs      0m52.0s/3m30s  0.03 iters/s
+browse      [  25% ] 000/180 VUs  0m52.0s/3m30s  90.00 iters/s
+checkout    [  25% ] 30/37 VUs    0m52.0s/3m30s  3.00 iters/s
+florist     [  25% ] 1 VUs        0m52.0s/3m30s 
+my_orders   [  25% ] 02/12 VUs    0m52.0s/3m30s  24.00 iters/s
+
+running (0m53.0s), 031/231 VUs, 4408 complete and 0 interrupted iterations
+admin       [  25% ] 0/1 VUs      0m53.0s/3m30s  0.03 iters/s
+browse      [  25% ] 000/180 VUs  0m53.0s/3m30s  90.00 iters/s
+checkout    [  25% ] 28/37 VUs    0m53.0s/3m30s  3.00 iters/s
+florist     [  25% ] 1 VUs        0m53.0s/3m30s 
+my_orders   [  25% ] 02/12 VUs    0m53.0s/3m30s  24.00 iters/s
+
+running (0m54.0s), 033/231 VUs, 4524 complete and 0 interrupted iterations
+admin       [  26% ] 0/1 VUs      0m54.0s/3m30s  0.03 iters/s
+browse      [  26% ] 000/180 VUs  0m54.0s/3m30s  90.00 iters/s
+checkout    [  26% ] 30/37 VUs    0m54.0s/3m30s  3.00 iters/s
+florist     [  26% ] 1 VUs        0m54.0s/3m30s 
+my_orders   [  26% ] 02/12 VUs    0m54.0s/3m30s  24.00 iters/s
+
+running (0m55.0s), 032/231 VUs, 4643 complete and 0 interrupted iterations
+admin       [  26% ] 0/1 VUs      0m55.0s/3m30s  0.03 iters/s
+browse      [  26% ] 000/180 VUs  0m55.0s/3m30s  90.00 iters/s
+checkout    [  26% ] 29/37 VUs    0m55.0s/3m30s  3.00 iters/s
+florist     [  26% ] 1 VUs        0m55.0s/3m30s 
+my_orders   [  26% ] 02/12 VUs    0m55.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:29:43Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:29:43Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.001943585s while flush period is 5s. Some samples may be dropped." nts=430 output="Prometheus remote write"
+
+running (0m56.0s), 032/231 VUs, 4761 complete and 0 interrupted iterations
+admin       [  27% ] 0/1 VUs      0m56.0s/3m30s  0.03 iters/s
+browse      [  27% ] 000/180 VUs  0m56.0s/3m30s  90.00 iters/s
+checkout    [  27% ] 29/37 VUs    0m56.0s/3m30s  3.00 iters/s
+florist     [  27% ] 1 VUs        0m56.0s/3m30s 
+my_orders   [  27% ] 02/12 VUs    0m56.0s/3m30s  24.00 iters/s
+
+running (0m57.0s), 033/231 VUs, 4878 complete and 0 interrupted iterations
+admin       [  27% ] 0/1 VUs      0m57.0s/3m30s  0.03 iters/s
+browse      [  27% ] 000/180 VUs  0m57.0s/3m30s  90.00 iters/s
+checkout    [  27% ] 30/37 VUs    0m57.0s/3m30s  3.00 iters/s
+florist     [  27% ] 1 VUs        0m57.0s/3m30s 
+my_orders   [  27% ] 02/12 VUs    0m57.0s/3m30s  24.00 iters/s
+
+running (0m58.0s), 032/231 VUs, 4997 complete and 0 interrupted iterations
+admin       [  28% ] 0/1 VUs      0m58.0s/3m30s  0.03 iters/s
+browse      [  28% ] 000/180 VUs  0m58.0s/3m30s  90.00 iters/s
+checkout    [  28% ] 29/37 VUs    0m58.0s/3m30s  3.00 iters/s
+florist     [  28% ] 1 VUs        0m58.0s/3m30s 
+my_orders   [  28% ] 02/12 VUs    0m58.0s/3m30s  24.00 iters/s
+
+running (0m59.0s), 032/231 VUs, 5115 complete and 0 interrupted iterations
+admin       [  28% ] 0/1 VUs      0m59.0s/3m30s  0.03 iters/s
+browse      [  28% ] 000/180 VUs  0m59.0s/3m30s  90.00 iters/s
+checkout    [  28% ] 29/37 VUs    0m59.0s/3m30s  3.00 iters/s
+florist     [  28% ] 1 VUs        0m59.0s/3m30s 
+my_orders   [  28% ] 02/12 VUs    0m59.0s/3m30s  24.00 iters/s
+
+running (1m00.0s), 031/231 VUs, 5234 complete and 0 interrupted iterations
+admin       [  29% ] 0/1 VUs      1m00.0s/3m30s  0.03 iters/s
+browse      [  29% ] 000/180 VUs  1m00.0s/3m30s  90.00 iters/s
+checkout    [  29% ] 28/37 VUs    1m00.0s/3m30s  3.00 iters/s
+florist     [  29% ] 1 VUs        1m00.0s/3m30s 
+my_orders   [  29% ] 02/12 VUs    1m00.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:29:48Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:29:48Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.002519002s while flush period is 5s. Some samples may be dropped." nts=430 output="Prometheus remote write"
+
+running (1m01.0s), 030/231 VUs, 5354 complete and 0 interrupted iterations
+admin       [  29% ] 0/1 VUs      1m01.0s/3m30s  0.03 iters/s
+browse      [  29% ] 000/180 VUs  1m01.0s/3m30s  90.00 iters/s
+checkout    [  29% ] 27/37 VUs    1m01.0s/3m30s  3.00 iters/s
+florist     [  29% ] 1 VUs        1m01.0s/3m30s 
+my_orders   [  29% ] 02/12 VUs    1m01.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:29:49Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": dial tcp 172.18.0.3:9090: connect: no route to host" output="Prometheus remote write"
+
+running (1m02.0s), 028/231 VUs, 5474 complete and 0 interrupted iterations
+admin       [  30% ] 0/1 VUs      1m02.0s/3m30s  0.03 iters/s
+browse      [  30% ] 000/180 VUs  1m02.0s/3m30s  90.00 iters/s
+checkout    [  30% ] 25/37 VUs    1m02.0s/3m30s  3.00 iters/s
+florist     [  30% ] 1 VUs        1m02.0s/3m30s 
+my_orders   [  30% ] 02/12 VUs    1m02.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:29:50Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m03.0s), 029/231 VUs, 5591 complete and 0 interrupted iterations
+admin       [  30% ] 0/1 VUs      1m03.0s/3m30s  0.03 iters/s
+browse      [  30% ] 000/180 VUs  1m03.0s/3m30s  90.00 iters/s
+checkout    [  30% ] 26/37 VUs    1m03.0s/3m30s  3.00 iters/s
+florist     [  30% ] 1 VUs        1m03.0s/3m30s 
+my_orders   [  30% ] 02/12 VUs    1m03.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:29:51Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m04.0s), 030/231 VUs, 5708 complete and 0 interrupted iterations
+admin       [  30% ] 0/1 VUs      1m04.0s/3m30s  0.03 iters/s
+browse      [  30% ] 000/180 VUs  1m04.0s/3m30s  90.00 iters/s
+checkout    [  30% ] 27/37 VUs    1m04.0s/3m30s  3.00 iters/s
+florist     [  30% ] 1 VUs        1m04.0s/3m30s 
+my_orders   [  30% ] 02/12 VUs    1m04.0s/3m30s  24.00 iters/s
+
+running (1m05.0s), 030/231 VUs, 5826 complete and 0 interrupted iterations
+admin       [  31% ] 0/1 VUs      1m05.0s/3m30s  0.03 iters/s
+browse      [  31% ] 000/180 VUs  1m05.0s/3m30s  90.00 iters/s
+checkout    [  31% ] 27/37 VUs    1m05.0s/3m30s  3.00 iters/s
+florist     [  31% ] 1 VUs        1m05.0s/3m30s 
+my_orders   [  31% ] 02/12 VUs    1m05.0s/3m30s  24.00 iters/s
+
+running (1m06.0s), 029/231 VUs, 5945 complete and 0 interrupted iterations
+admin       [  31% ] 0/1 VUs      1m06.0s/3m30s  0.03 iters/s
+browse      [  31% ] 000/180 VUs  1m06.0s/3m30s  90.00 iters/s
+checkout    [  31% ] 26/37 VUs    1m06.0s/3m30s  3.00 iters/s
+florist     [  31% ] 1 VUs        1m06.0s/3m30s 
+my_orders   [  31% ] 02/12 VUs    1m06.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:29:54Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m07.0s), 029/231 VUs, 6063 complete and 0 interrupted iterations
+admin       [  32% ] 0/1 VUs      1m07.0s/3m30s  0.03 iters/s
+browse      [  32% ] 000/180 VUs  1m07.0s/3m30s  90.00 iters/s
+checkout    [  32% ] 26/37 VUs    1m07.0s/3m30s  3.00 iters/s
+florist     [  32% ] 1 VUs        1m07.0s/3m30s 
+my_orders   [  32% ] 02/12 VUs    1m07.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:29:55Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m08.0s), 028/231 VUs, 6182 complete and 0 interrupted iterations
+admin       [  32% ] 0/1 VUs      1m08.0s/3m30s  0.03 iters/s
+browse      [  32% ] 000/180 VUs  1m08.0s/3m30s  90.00 iters/s
+checkout    [  32% ] 25/37 VUs    1m08.0s/3m30s  3.00 iters/s
+florist     [  32% ] 1 VUs        1m08.0s/3m30s 
+my_orders   [  32% ] 02/12 VUs    1m08.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:29:56Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m09.0s), 028/231 VUs, 6300 complete and 0 interrupted iterations
+admin       [  33% ] 0/1 VUs      1m09.0s/3m30s  0.03 iters/s
+browse      [  33% ] 000/180 VUs  1m09.0s/3m30s  90.00 iters/s
+checkout    [  33% ] 25/37 VUs    1m09.0s/3m30s  3.00 iters/s
+florist     [  33% ] 1 VUs        1m09.0s/3m30s 
+my_orders   [  33% ] 02/12 VUs    1m09.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:29:57Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m10.0s), 027/231 VUs, 6419 complete and 0 interrupted iterations
+admin       [  33% ] 0/1 VUs      1m10.0s/3m30s  0.03 iters/s
+browse      [  33% ] 000/180 VUs  1m10.0s/3m30s  90.00 iters/s
+checkout    [  33% ] 24/37 VUs    1m10.0s/3m30s  3.00 iters/s
+florist     [  33% ] 1 VUs        1m10.0s/3m30s 
+my_orders   [  33% ] 02/12 VUs    1m10.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:29:58Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:29:58Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.002631085s while flush period is 5s. Some samples may be dropped." nts=528 output="Prometheus remote write"
+
+running (1m11.0s), 028/231 VUs, 6536 complete and 0 interrupted iterations
+admin       [  34% ] 0/1 VUs      1m11.0s/3m30s  0.03 iters/s
+browse      [  34% ] 000/180 VUs  1m11.0s/3m30s  90.00 iters/s
+checkout    [  34% ] 25/37 VUs    1m11.0s/3m30s  3.00 iters/s
+florist     [  34% ] 1 VUs        1m11.0s/3m30s 
+my_orders   [  34% ] 02/12 VUs    1m11.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:29:59Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m12.0s), 026/231 VUs, 6656 complete and 0 interrupted iterations
+admin       [  34% ] 0/1 VUs      1m12.0s/3m30s  0.03 iters/s
+browse      [  34% ] 000/180 VUs  1m12.0s/3m30s  90.00 iters/s
+checkout    [  34% ] 23/37 VUs    1m12.0s/3m30s  3.00 iters/s
+florist     [  34% ] 1 VUs        1m12.0s/3m30s 
+my_orders   [  34% ] 02/12 VUs    1m12.0s/3m30s  24.00 iters/s
+
+running (1m13.0s), 025/231 VUs, 6775 complete and 0 interrupted iterations
+admin       [  35% ] 0/1 VUs      1m13.0s/3m30s  0.03 iters/s
+browse      [  35% ] 000/180 VUs  1m13.0s/3m30s  90.00 iters/s
+checkout    [  35% ] 22/37 VUs    1m13.0s/3m30s  3.00 iters/s
+florist     [  35% ] 1 VUs        1m13.0s/3m30s 
+my_orders   [  35% ] 02/12 VUs    1m13.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:01Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m14.0s), 027/231 VUs, 6891 complete and 0 interrupted iterations
+admin       [  35% ] 0/1 VUs      1m14.0s/3m30s  0.03 iters/s
+browse      [  35% ] 000/180 VUs  1m14.0s/3m30s  90.00 iters/s
+checkout    [  35% ] 24/37 VUs    1m14.0s/3m30s  3.00 iters/s
+florist     [  35% ] 1 VUs        1m14.0s/3m30s 
+my_orders   [  35% ] 02/12 VUs    1m14.0s/3m30s  24.00 iters/s
+
+running (1m15.0s), 027/231 VUs, 7009 complete and 0 interrupted iterations
+admin       [  36% ] 0/1 VUs      1m15.0s/3m30s  0.03 iters/s
+browse      [  36% ] 000/180 VUs  1m15.0s/3m30s  90.00 iters/s
+checkout    [  36% ] 24/37 VUs    1m15.0s/3m30s  3.00 iters/s
+florist     [  36% ] 1 VUs        1m15.0s/3m30s 
+my_orders   [  36% ] 02/12 VUs    1m15.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:03Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:30:03Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.00422396s while flush period is 5s. Some samples may be dropped." nts=460 output="Prometheus remote write"
+time="2026-12-17T17:30:03Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+time="2026-12-17T17:30:04Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m16.0s), 028/231 VUs, 7126 complete and 0 interrupted iterations
+admin       [  36% ] 0/1 VUs      1m16.0s/3m30s  0.03 iters/s
+browse      [  36% ] 000/180 VUs  1m16.0s/3m30s  90.00 iters/s
+checkout    [  36% ] 25/37 VUs    1m16.0s/3m30s  3.00 iters/s
+florist     [  36% ] 1 VUs        1m16.0s/3m30s 
+my_orders   [  36% ] 02/12 VUs    1m16.0s/3m30s  24.00 iters/s
+
+running (1m17.0s), 030/231 VUs, 7242 complete and 0 interrupted iterations
+admin       [  37% ] 0/1 VUs      1m17.0s/3m30s  0.03 iters/s
+browse      [  37% ] 000/180 VUs  1m17.0s/3m30s  90.00 iters/s
+checkout    [  37% ] 27/37 VUs    1m17.0s/3m30s  3.00 iters/s
+florist     [  37% ] 1 VUs        1m17.0s/3m30s 
+my_orders   [  37% ] 02/12 VUs    1m17.0s/3m30s  24.00 iters/s
+
+running (1m18.0s), 026/231 VUs, 7364 complete and 0 interrupted iterations
+admin       [  37% ] 0/1 VUs      1m18.0s/3m30s  0.03 iters/s
+browse      [  37% ] 000/180 VUs  1m18.0s/3m30s  90.00 iters/s
+checkout    [  37% ] 23/37 VUs    1m18.0s/3m30s  3.00 iters/s
+florist     [  37% ] 1 VUs        1m18.0s/3m30s 
+my_orders   [  37% ] 02/12 VUs    1m18.0s/3m30s  24.00 iters/s
+
+running (1m19.0s), 025/231 VUs, 7483 complete and 0 interrupted iterations
+admin       [  38% ] 0/1 VUs      1m19.0s/3m30s  0.03 iters/s
+browse      [  38% ] 000/180 VUs  1m19.0s/3m30s  90.00 iters/s
+checkout    [  38% ] 22/37 VUs    1m19.0s/3m30s  3.00 iters/s
+florist     [  38% ] 1 VUs        1m19.0s/3m30s 
+my_orders   [  38% ] 02/12 VUs    1m19.0s/3m30s  24.00 iters/s
+
+running (1m20.0s), 026/231 VUs, 7600 complete and 0 interrupted iterations
+admin       [  38% ] 0/1 VUs      1m20.0s/3m30s  0.03 iters/s
+browse      [  38% ] 000/180 VUs  1m20.0s/3m30s  90.00 iters/s
+checkout    [  38% ] 23/37 VUs    1m20.0s/3m30s  3.00 iters/s
+florist     [  38% ] 1 VUs        1m20.0s/3m30s 
+my_orders   [  38% ] 02/12 VUs    1m20.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:08Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:30:08Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.003267127s while flush period is 5s. Some samples may be dropped." nts=460 output="Prometheus remote write"
+
+running (1m21.0s), 024/231 VUs, 7720 complete and 0 interrupted iterations
+admin       [  39% ] 0/1 VUs      1m21.0s/3m30s  0.03 iters/s
+browse      [  39% ] 000/180 VUs  1m21.0s/3m30s  90.00 iters/s
+checkout    [  39% ] 21/37 VUs    1m21.0s/3m30s  3.00 iters/s
+florist     [  39% ] 1 VUs        1m21.0s/3m30s 
+my_orders   [  39% ] 02/12 VUs    1m21.0s/3m30s  24.00 iters/s
+
+running (1m22.0s), 023/231 VUs, 7839 complete and 0 interrupted iterations
+admin       [  39% ] 0/1 VUs      1m22.0s/3m30s  0.03 iters/s
+browse      [  39% ] 000/180 VUs  1m22.0s/3m30s  90.00 iters/s
+checkout    [  39% ] 21/37 VUs    1m22.0s/3m30s  3.00 iters/s
+florist     [  39% ] 1 VUs        1m22.0s/3m30s 
+my_orders   [  39% ] 01/12 VUs    1m22.0s/3m30s  24.00 iters/s
+
+running (1m23.0s), 024/231 VUs, 7956 complete and 0 interrupted iterations
+admin       [  40% ] 0/1 VUs      1m23.0s/3m30s  0.03 iters/s
+browse      [  40% ] 000/180 VUs  1m23.0s/3m30s  90.00 iters/s
+checkout    [  40% ] 22/37 VUs    1m23.0s/3m30s  3.00 iters/s
+florist     [  40% ] 1 VUs        1m23.0s/3m30s 
+my_orders   [  40% ] 01/12 VUs    1m23.0s/3m30s  24.00 iters/s
+
+running (1m24.0s), 026/231 VUs, 8072 complete and 0 interrupted iterations
+admin       [  40% ] 0/1 VUs      1m24.0s/3m30s  0.03 iters/s
+browse      [  40% ] 000/180 VUs  1m24.0s/3m30s  90.00 iters/s
+checkout    [  40% ] 24/37 VUs    1m24.0s/3m30s  3.00 iters/s
+florist     [  40% ] 1 VUs        1m24.0s/3m30s 
+my_orders   [  40% ] 01/12 VUs    1m24.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:12Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": dial tcp 172.18.0.3:9090: connect: no route to host" output="Prometheus remote write"
+
+running (1m25.0s), 025/231 VUs, 8191 complete and 0 interrupted iterations
+admin       [  40% ] 0/1 VUs      1m25.0s/3m30s  0.03 iters/s
+browse      [  40% ] 000/180 VUs  1m25.0s/3m30s  90.00 iters/s
+checkout    [  40% ] 23/37 VUs    1m25.0s/3m30s  3.00 iters/s
+florist     [  40% ] 1 VUs        1m25.0s/3m30s 
+my_orders   [  40% ] 01/12 VUs    1m25.0s/3m30s  24.00 iters/s
+
+running (1m26.0s), 027/231 VUs, 8307 complete and 0 interrupted iterations
+admin       [  41% ] 0/1 VUs      1m26.0s/3m30s  0.03 iters/s
+browse      [  41% ] 000/180 VUs  1m26.0s/3m30s  90.00 iters/s
+checkout    [  41% ] 25/37 VUs    1m26.0s/3m30s  3.00 iters/s
+florist     [  41% ] 1 VUs        1m26.0s/3m30s 
+my_orders   [  41% ] 01/12 VUs    1m26.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:15Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m27.0s), 026/231 VUs, 8426 complete and 0 interrupted iterations
+admin       [  41% ] 0/1 VUs      1m27.0s/3m30s  0.03 iters/s
+browse      [  41% ] 000/180 VUs  1m27.0s/3m30s  90.00 iters/s
+checkout    [  41% ] 24/37 VUs    1m27.0s/3m30s  3.00 iters/s
+florist     [  41% ] 1 VUs        1m27.0s/3m30s 
+my_orders   [  41% ] 01/12 VUs    1m27.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:16Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m28.0s), 022/231 VUs, 8548 complete and 0 interrupted iterations
+admin       [  42% ] 0/1 VUs      1m28.0s/3m30s  0.03 iters/s
+browse      [  42% ] 000/180 VUs  1m28.0s/3m30s  90.00 iters/s
+checkout    [  42% ] 20/37 VUs    1m28.0s/3m30s  3.00 iters/s
+florist     [  42% ] 1 VUs        1m28.0s/3m30s 
+my_orders   [  42% ] 01/12 VUs    1m28.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:17Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m29.0s), 022/231 VUs, 8666 complete and 0 interrupted iterations
+admin       [  42% ] 0/1 VUs      1m29.0s/3m30s  0.03 iters/s
+browse      [  42% ] 000/180 VUs  1m29.0s/3m30s  90.00 iters/s
+checkout    [  42% ] 20/37 VUs    1m29.0s/3m30s  3.00 iters/s
+florist     [  42% ] 1 VUs        1m29.0s/3m30s 
+my_orders   [  42% ] 01/12 VUs    1m29.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:17Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m30.0s), 024/231 VUs, 8782 complete and 0 interrupted iterations
+admin       [  43% ] 0/1 VUs      1m30.0s/3m30s  0.03 iters/s
+browse      [  43% ] 000/180 VUs  1m30.0s/3m30s  90.00 iters/s
+checkout    [  43% ] 22/37 VUs    1m30.0s/3m30s  3.00 iters/s
+florist     [  43% ] 1 VUs        1m30.0s/3m30s 
+my_orders   [  43% ] 01/12 VUs    1m30.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:18Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:30:18Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.003189669s while flush period is 5s. Some samples may be dropped." nts=460 output="Prometheus remote write"
+time="2026-12-17T17:30:18Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m31.0s), 023/231 VUs, 8902 complete and 0 interrupted iterations
+admin       [  43% ] 0/1 VUs      1m31.0s/3m30s  0.03 iters/s
+browse      [  43% ] 000/180 VUs  1m31.0s/3m30s  90.00 iters/s
+checkout    [  43% ] 21/37 VUs    1m31.0s/3m30s  3.00 iters/s
+florist     [  43% ] 1 VUs        1m31.0s/3m30s 
+my_orders   [  43% ] 01/12 VUs    1m31.0s/3m30s  24.00 iters/s
+
+running (1m32.0s), 021/231 VUs, 9022 complete and 0 interrupted iterations
+admin       [  44% ] 0/1 VUs      1m32.0s/3m30s  0.03 iters/s
+browse      [  44% ] 000/180 VUs  1m32.0s/3m30s  90.00 iters/s
+checkout    [  44% ] 19/37 VUs    1m32.0s/3m30s  3.00 iters/s
+florist     [  44% ] 1 VUs        1m32.0s/3m30s 
+my_orders   [  44% ] 01/12 VUs    1m32.0s/3m30s  24.00 iters/s
+
+running (1m33.0s), 022/231 VUs, 9139 complete and 0 interrupted iterations
+admin       [  44% ] 0/1 VUs      1m33.0s/3m30s  0.03 iters/s
+browse      [  44% ] 000/180 VUs  1m33.0s/3m30s  90.00 iters/s
+checkout    [  44% ] 20/37 VUs    1m33.0s/3m30s  3.00 iters/s
+florist     [  44% ] 1 VUs        1m33.0s/3m30s 
+my_orders   [  44% ] 01/12 VUs    1m33.0s/3m30s  24.00 iters/s
+
+running (1m34.0s), 021/231 VUs, 9258 complete and 0 interrupted iterations
+admin       [  45% ] 0/1 VUs      1m34.0s/3m30s  0.03 iters/s
+browse      [  45% ] 000/180 VUs  1m34.0s/3m30s  90.00 iters/s
+checkout    [  45% ] 19/37 VUs    1m34.0s/3m30s  3.00 iters/s
+florist     [  45% ] 1 VUs        1m34.0s/3m30s 
+my_orders   [  45% ] 01/12 VUs    1m34.0s/3m30s  24.00 iters/s
+
+running (1m35.0s), 022/231 VUs, 9375 complete and 0 interrupted iterations
+admin       [  45% ] 0/1 VUs      1m35.0s/3m30s  0.03 iters/s
+browse      [  45% ] 000/180 VUs  1m35.0s/3m30s  90.00 iters/s
+checkout    [  45% ] 20/37 VUs    1m35.0s/3m30s  3.00 iters/s
+florist     [  45% ] 1 VUs        1m35.0s/3m30s 
+my_orders   [  45% ] 01/12 VUs    1m35.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:23Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:30:23Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.005763127s while flush period is 5s. Some samples may be dropped." nts=490 output="Prometheus remote write"
+
+running (1m36.0s), 020/231 VUs, 9495 complete and 0 interrupted iterations
+admin       [  46% ] 0/1 VUs      1m36.0s/3m30s  0.03 iters/s
+browse      [  46% ] 000/180 VUs  1m36.0s/3m30s  90.00 iters/s
+checkout    [  46% ] 18/37 VUs    1m36.0s/3m30s  3.00 iters/s
+florist     [  46% ] 1 VUs        1m36.0s/3m30s 
+my_orders   [  46% ] 01/12 VUs    1m36.0s/3m30s  24.00 iters/s
+
+running (1m37.0s), 019/231 VUs, 9614 complete and 0 interrupted iterations
+admin       [  46% ] 0/1 VUs      1m37.0s/3m30s  0.03 iters/s
+browse      [  46% ] 000/180 VUs  1m37.0s/3m30s  90.00 iters/s
+checkout    [  46% ] 17/37 VUs    1m37.0s/3m30s  3.00 iters/s
+florist     [  46% ] 1 VUs        1m37.0s/3m30s 
+my_orders   [  46% ] 01/12 VUs    1m37.0s/3m30s  24.00 iters/s
+
+running (1m38.0s), 019/231 VUs, 9732 complete and 0 interrupted iterations
+admin       [  47% ] 0/1 VUs      1m38.0s/3m30s  0.03 iters/s
+browse      [  47% ] 000/180 VUs  1m38.0s/3m30s  90.00 iters/s
+checkout    [  47% ] 17/37 VUs    1m38.0s/3m30s  3.00 iters/s
+florist     [  47% ] 1 VUs        1m38.0s/3m30s 
+my_orders   [  47% ] 01/12 VUs    1m38.0s/3m30s  24.00 iters/s
+
+running (1m39.0s), 018/231 VUs, 9851 complete and 0 interrupted iterations
+admin       [  47% ] 0/1 VUs      1m39.0s/3m30s  0.03 iters/s
+browse      [  47% ] 000/180 VUs  1m39.0s/3m30s  90.00 iters/s
+checkout    [  47% ] 16/37 VUs    1m39.0s/3m30s  3.00 iters/s
+florist     [  47% ] 1 VUs        1m39.0s/3m30s 
+my_orders   [  47% ] 01/12 VUs    1m39.0s/3m30s  24.00 iters/s
+
+running (1m40.0s), 020/231 VUs, 9967 complete and 0 interrupted iterations
+admin       [  48% ] 0/1 VUs      1m40.0s/3m30s  0.03 iters/s
+browse      [  48% ] 000/180 VUs  1m40.0s/3m30s  90.00 iters/s
+checkout    [  48% ] 18/37 VUs    1m40.0s/3m30s  3.00 iters/s
+florist     [  48% ] 1 VUs        1m40.0s/3m30s 
+my_orders   [  48% ] 01/12 VUs    1m40.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:28Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:30:28Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.003597127s while flush period is 5s. Some samples may be dropped." nts=558 output="Prometheus remote write"
+
+running (1m41.0s), 019/231 VUs, 10086 complete and 0 interrupted iterations
+admin       [  48% ] 0/1 VUs      1m41.0s/3m30s  0.03 iters/s
+browse      [  48% ] 000/180 VUs  1m41.0s/3m30s  90.00 iters/s
+checkout    [  48% ] 17/37 VUs    1m41.0s/3m30s  3.00 iters/s
+florist     [  48% ] 1 VUs        1m41.0s/3m30s 
+my_orders   [  48% ] 01/12 VUs    1m41.0s/3m30s  24.00 iters/s
+
+running (1m42.0s), 019/231 VUs, 10204 complete and 0 interrupted iterations
+admin       [  49% ] 0/1 VUs      1m42.0s/3m30s  0.03 iters/s
+browse      [  49% ] 000/180 VUs  1m42.0s/3m30s  90.00 iters/s
+checkout    [  49% ] 17/37 VUs    1m42.0s/3m30s  3.00 iters/s
+florist     [  49% ] 1 VUs        1m42.0s/3m30s 
+my_orders   [  49% ] 01/12 VUs    1m42.0s/3m30s  24.00 iters/s
+
+running (1m43.0s), 017/231 VUs, 10324 complete and 0 interrupted iterations
+admin       [  49% ] 0/1 VUs      1m43.0s/3m30s  0.03 iters/s
+browse      [  49% ] 000/180 VUs  1m43.0s/3m30s  90.00 iters/s
+checkout    [  49% ] 15/37 VUs    1m43.0s/3m30s  3.00 iters/s
+florist     [  49% ] 1 VUs        1m43.0s/3m30s 
+my_orders   [  49% ] 01/12 VUs    1m43.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:32Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m44.0s), 017/231 VUs, 10442 complete and 0 interrupted iterations
+admin       [  50% ] 0/1 VUs      1m44.0s/3m30s  0.03 iters/s
+browse      [  50% ] 000/180 VUs  1m44.0s/3m30s  90.00 iters/s
+checkout    [  50% ] 15/37 VUs    1m44.0s/3m30s  3.00 iters/s
+florist     [  50% ] 1 VUs        1m44.0s/3m30s 
+my_orders   [  50% ] 01/12 VUs    1m44.0s/3m30s  24.00 iters/s
+
+running (1m45.0s), 017/231 VUs, 10560 complete and 0 interrupted iterations
+admin       [  50% ] 0/1 VUs      1m45.0s/3m30s  0.03 iters/s
+browse      [  50% ] 000/180 VUs  1m45.0s/3m30s  90.00 iters/s
+checkout    [  50% ] 15/37 VUs    1m45.0s/3m30s  3.00 iters/s
+florist     [  50% ] 1 VUs        1m45.0s/3m30s 
+my_orders   [  50% ] 01/12 VUs    1m45.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:33Z" level=error msg="Failed to send the time series data to the endpoint" error="HTTP POST request failed: Post \"http://prometheus:9090/api/v1/write\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" output="Prometheus remote write"
+time="2026-12-17T17:30:33Z" level=warning msg="Successful flushed time series to remote write endpoint but it took 5.004155252s while flush period is 5s. Some samples may be dropped." nts=460 output="Prometheus remote write"
+time="2026-12-17T17:30:34Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (1m46.0s), 018/231 VUs, 10677 complete and 0 interrupted iterations
+admin       [  50% ] 0/1 VUs      1m46.0s/3m30s  0.03 iters/s
+browse      [  50% ] 000/180 VUs  1m46.0s/3m30s  90.00 iters/s
+checkout    [  50% ] 16/37 VUs    1m46.0s/3m30s  3.00 iters/s
+florist     [  50% ] 1 VUs        1m46.0s/3m30s 
+my_orders   [  50% ] 01/12 VUs    1m46.0s/3m30s  24.00 iters/s
+
+running (1m47.0s), 018/231 VUs, 10795 complete and 0 interrupted iterations
+admin       [  51% ] 0/1 VUs      1m47.0s/3m30s  0.03 iters/s
+browse      [  51% ] 000/180 VUs  1m47.0s/3m30s  90.00 iters/s
+checkout    [  51% ] 16/37 VUs    1m47.0s/3m30s  3.00 iters/s
+florist     [  51% ] 1 VUs        1m47.0s/3m30s 
+my_orders   [  51% ] 01/12 VUs    1m47.0s/3m30s  24.00 iters/s
+
+running (1m48.0s), 020/231 VUs, 10911 complete and 0 interrupted iterations
+admin       [  51% ] 0/1 VUs      1m48.0s/3m30s  0.03 iters/s
+browse      [  51% ] 000/180 VUs  1m48.0s/3m30s  90.00 iters/s
+checkout    [  51% ] 18/37 VUs    1m48.0s/3m30s  3.00 iters/s
+florist     [  51% ] 1 VUs        1m48.0s/3m30s 
+my_orders   [  51% ] 01/12 VUs    1m48.0s/3m30s  24.00 iters/s
+
+running (1m49.0s), 019/231 VUs, 11030 complete and 0 interrupted iterations
+admin       [  52% ] 0/1 VUs      1m49.0s/3m30s  0.03 iters/s
+browse      [  52% ] 000/180 VUs  1m49.0s/3m30s  90.00 iters/s
+checkout    [  52% ] 17/37 VUs    1m49.0s/3m30s  3.00 iters/s
+florist     [  52% ] 1 VUs        1m49.0s/3m30s 
+my_orders   [  52% ] 01/12 VUs    1m49.0s/3m30s  24.00 iters/s
+
+running (1m50.0s), 017/231 VUs, 11150 complete and 0 interrupted iterations
+admin       [  52% ] 0/1 VUs      1m50.0s/3m30s  0.03 iters/s
+browse      [  52% ] 000/180 VUs  1m50.0s/3m30s  90.00 iters/s
+checkout    [  52% ] 15/37 VUs    1m50.0s/3m30s  3.00 iters/s
+florist     [  52% ] 1 VUs        1m50.0s/3m30s 
+my_orders   [  52% ] 01/12 VUs    1m50.0s/3m30s  24.00 iters/s
+
+running (1m51.0s), 017/231 VUs, 11268 complete and 0 interrupted iterations
+admin       [  53% ] 0/1 VUs      1m51.0s/3m30s  0.03 iters/s
+browse      [  53% ] 000/180 VUs  1m51.0s/3m30s  90.00 iters/s
+checkout    [  53% ] 15/37 VUs    1m51.0s/3m30s  3.00 iters/s
+florist     [  53% ] 1 VUs        1m51.0s/3m30s 
+my_orders   [  53% ] 01/12 VUs    1m51.0s/3m30s  24.00 iters/s
+
+running (1m52.0s), 018/231 VUs, 11385 complete and 0 interrupted iterations
+admin       [  53% ] 0/1 VUs      1m52.0s/3m30s  0.03 iters/s
+browse      [  53% ] 000/180 VUs  1m52.0s/3m30s  90.00 iters/s
+checkout    [  53% ] 16/37 VUs    1m52.0s/3m30s  3.00 iters/s
+florist     [  53% ] 1 VUs        1m52.0s/3m30s 
+my_orders   [  53% ] 01/12 VUs    1m52.0s/3m30s  24.00 iters/s
+
+running (1m53.0s), 018/231 VUs, 11503 complete and 0 interrupted iterations
+admin       [  54% ] 0/1 VUs      1m53.0s/3m30s  0.03 iters/s
+browse      [  54% ] 000/180 VUs  1m53.0s/3m30s  90.00 iters/s
+checkout    [  54% ] 16/37 VUs    1m53.0s/3m30s  3.00 iters/s
+florist     [  54% ] 1 VUs        1m53.0s/3m30s 
+my_orders   [  54% ] 01/12 VUs    1m53.0s/3m30s  24.00 iters/s
+
+running (1m54.0s), 018/231 VUs, 11621 complete and 0 interrupted iterations
+admin       [  54% ] 0/1 VUs      1m54.0s/3m30s  0.03 iters/s
+browse      [  54% ] 000/180 VUs  1m54.0s/3m30s  90.00 iters/s
+checkout    [  54% ] 16/37 VUs    1m54.0s/3m30s  3.00 iters/s
+florist     [  54% ] 1 VUs        1m54.0s/3m30s 
+my_orders   [  54% ] 01/12 VUs    1m54.0s/3m30s  24.00 iters/s
+
+running (1m55.0s), 017/231 VUs, 11740 complete and 0 interrupted iterations
+admin       [  55% ] 0/1 VUs      1m55.0s/3m30s  0.03 iters/s
+browse      [  55% ] 000/180 VUs  1m55.0s/3m30s  90.00 iters/s
+checkout    [  55% ] 15/37 VUs    1m55.0s/3m30s  3.00 iters/s
+florist     [  55% ] 1 VUs        1m55.0s/3m30s 
+my_orders   [  55% ] 01/12 VUs    1m55.0s/3m30s  24.00 iters/s
+
+running (1m56.0s), 017/231 VUs, 11858 complete and 0 interrupted iterations
+admin       [  55% ] 0/1 VUs      1m56.0s/3m30s  0.03 iters/s
+browse      [  55% ] 000/180 VUs  1m56.0s/3m30s  90.00 iters/s
+checkout    [  55% ] 15/37 VUs    1m56.0s/3m30s  3.00 iters/s
+florist     [  55% ] 1 VUs        1m56.0s/3m30s 
+my_orders   [  55% ] 01/12 VUs    1m56.0s/3m30s  24.00 iters/s
+
+running (1m57.0s), 018/231 VUs, 11975 complete and 0 interrupted iterations
+admin       [  56% ] 0/1 VUs      1m57.0s/3m30s  0.03 iters/s
+browse      [  56% ] 000/180 VUs  1m57.0s/3m30s  90.00 iters/s
+checkout    [  56% ] 16/37 VUs    1m57.0s/3m30s  3.00 iters/s
+florist     [  56% ] 1 VUs        1m57.0s/3m30s 
+my_orders   [  56% ] 01/12 VUs    1m57.0s/3m30s  24.00 iters/s
+
+running (1m58.0s), 016/231 VUs, 12095 complete and 0 interrupted iterations
+admin       [  56% ] 0/1 VUs      1m58.0s/3m30s  0.03 iters/s
+browse      [  56% ] 000/180 VUs  1m58.0s/3m30s  90.00 iters/s
+checkout    [  56% ] 14/37 VUs    1m58.0s/3m30s  3.00 iters/s
+florist     [  56% ] 1 VUs        1m58.0s/3m30s 
+my_orders   [  56% ] 01/12 VUs    1m58.0s/3m30s  24.00 iters/s
+
+running (1m59.0s), 017/231 VUs, 12212 complete and 0 interrupted iterations
+admin       [  57% ] 0/1 VUs      1m59.0s/3m30s  0.03 iters/s
+browse      [  57% ] 000/180 VUs  1m59.0s/3m30s  90.00 iters/s
+checkout    [  57% ] 15/37 VUs    1m59.0s/3m30s  3.00 iters/s
+florist     [  57% ] 1 VUs        1m59.0s/3m30s 
+my_orders   [  57% ] 01/12 VUs    1m59.0s/3m30s  24.00 iters/s
+
+running (2m00.0s), 017/231 VUs, 12330 complete and 0 interrupted iterations
+admin       [  57% ] 0/1 VUs      2m00.0s/3m30s  0.03 iters/s
+browse      [  57% ] 000/180 VUs  2m00.0s/3m30s  90.00 iters/s
+checkout    [  57% ] 15/37 VUs    2m00.0s/3m30s  3.00 iters/s
+florist     [  57% ] 1 VUs        2m00.0s/3m30s 
+my_orders   [  57% ] 01/12 VUs    2m00.0s/3m30s  24.00 iters/s
+
+running (2m01.0s), 019/231 VUs, 12447 complete and 0 interrupted iterations
+admin       [  58% ] 0/1 VUs      2m01.0s/3m30s  0.03 iters/s
+browse      [  58% ] 000/180 VUs  2m01.0s/3m30s  90.00 iters/s
+checkout    [  58% ] 17/37 VUs    2m01.0s/3m30s  3.00 iters/s
+florist     [  58% ] 1 VUs        2m01.0s/3m30s 
+my_orders   [  58% ] 01/12 VUs    2m01.0s/3m30s  24.00 iters/s
+
+running (2m02.0s), 015/231 VUs, 12569 complete and 0 interrupted iterations
+admin       [  58% ] 0/1 VUs      2m02.0s/3m30s  0.03 iters/s
+browse      [  58% ] 000/180 VUs  2m02.0s/3m30s  90.00 iters/s
+checkout    [  58% ] 13/37 VUs    2m02.0s/3m30s  3.00 iters/s
+florist     [  58% ] 1 VUs        2m02.0s/3m30s 
+my_orders   [  58% ] 01/12 VUs    2m02.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:51Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (2m03.0s), 015/231 VUs, 12687 complete and 0 interrupted iterations
+admin       [  59% ] 0/1 VUs      2m03.0s/3m30s  0.03 iters/s
+browse      [  59% ] 000/180 VUs  2m03.0s/3m30s  90.00 iters/s
+checkout    [  59% ] 14/37 VUs    2m03.0s/3m30s  3.00 iters/s
+florist     [  59% ] 1 VUs        2m03.0s/3m30s 
+my_orders   [  59% ] 00/12 VUs    2m03.0s/3m30s  24.00 iters/s
+
+running (2m04.0s), 017/231 VUs, 12803 complete and 0 interrupted iterations
+admin       [  59% ] 0/1 VUs      2m04.0s/3m30s  0.03 iters/s
+browse      [  59% ] 000/180 VUs  2m04.0s/3m30s  90.00 iters/s
+checkout    [  59% ] 15/37 VUs    2m04.0s/3m30s  3.00 iters/s
+florist     [  59% ] 1 VUs        2m04.0s/3m30s 
+my_orders   [  59% ] 01/12 VUs    2m04.0s/3m30s  24.00 iters/s
+
+running (2m05.0s), 017/231 VUs, 12921 complete and 0 interrupted iterations
+admin       [  60% ] 0/1 VUs      2m05.0s/3m30s  0.03 iters/s
+browse      [  60% ] 000/180 VUs  2m05.0s/3m30s  90.00 iters/s
+checkout    [  60% ] 15/37 VUs    2m05.0s/3m30s  3.00 iters/s
+florist     [  60% ] 1 VUs        2m05.0s/3m30s 
+my_orders   [  60% ] 01/12 VUs    2m05.0s/3m30s  24.00 iters/s
+
+running (2m06.0s), 014/231 VUs, 13042 complete and 0 interrupted iterations
+admin       [  60% ] 0/1 VUs      2m06.0s/3m30s  0.03 iters/s
+browse      [  60% ] 000/180 VUs  2m06.0s/3m30s  90.00 iters/s
+checkout    [  60% ] 13/37 VUs    2m06.0s/3m30s  3.00 iters/s
+florist     [  60% ] 1 VUs        2m06.0s/3m30s 
+my_orders   [  60% ] 00/12 VUs    2m06.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:54Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (2m07.0s), 013/231 VUs, 13161 complete and 0 interrupted iterations
+admin       [  60% ] 0/1 VUs      2m07.0s/3m30s  0.03 iters/s
+browse      [  60% ] 000/180 VUs  2m07.0s/3m30s  90.00 iters/s
+checkout    [  60% ] 12/37 VUs    2m07.0s/3m30s  3.00 iters/s
+florist     [  60% ] 1 VUs        2m07.0s/3m30s 
+my_orders   [  60% ] 00/12 VUs    2m07.0s/3m30s  24.00 iters/s
+
+running (2m08.0s), 014/231 VUs, 13278 complete and 0 interrupted iterations
+admin       [  61% ] 0/1 VUs      2m08.0s/3m30s  0.03 iters/s
+browse      [  61% ] 000/180 VUs  2m08.0s/3m30s  90.00 iters/s
+checkout    [  61% ] 13/37 VUs    2m08.0s/3m30s  3.00 iters/s
+florist     [  61% ] 1 VUs        2m08.0s/3m30s 
+my_orders   [  61% ] 00/12 VUs    2m08.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:56Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (2m09.0s), 015/231 VUs, 13395 complete and 0 interrupted iterations
+admin       [  61% ] 0/1 VUs      2m09.0s/3m30s  0.03 iters/s
+browse      [  61% ] 000/180 VUs  2m09.0s/3m30s  90.00 iters/s
+checkout    [  61% ] 14/37 VUs    2m09.0s/3m30s  3.00 iters/s
+florist     [  61% ] 1 VUs        2m09.0s/3m30s 
+my_orders   [  61% ] 00/12 VUs    2m09.0s/3m30s  24.00 iters/s
+
+running (2m10.0s), 014/231 VUs, 13514 complete and 0 interrupted iterations
+admin       [  62% ] 0/1 VUs      2m10.0s/3m30s  0.03 iters/s
+browse      [  62% ] 000/180 VUs  2m10.0s/3m30s  90.00 iters/s
+checkout    [  62% ] 13/37 VUs    2m10.0s/3m30s  3.00 iters/s
+florist     [  62% ] 1 VUs        2m10.0s/3m30s 
+my_orders   [  62% ] 00/12 VUs    2m10.0s/3m30s  24.00 iters/s
+
+running (2m11.0s), 012/231 VUs, 13634 complete and 0 interrupted iterations
+admin       [  62% ] 0/1 VUs      2m11.0s/3m30s  0.03 iters/s
+browse      [  62% ] 000/180 VUs  2m11.0s/3m30s  90.00 iters/s
+checkout    [  62% ] 11/37 VUs    2m11.0s/3m30s  3.00 iters/s
+florist     [  62% ] 1 VUs        2m11.0s/3m30s 
+my_orders   [  62% ] 00/12 VUs    2m11.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:30:59Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (2m12.0s), 014/231 VUs, 13750 complete and 0 interrupted iterations
+admin       [  63% ] 0/1 VUs      2m12.0s/3m30s  0.03 iters/s
+browse      [  63% ] 000/180 VUs  2m12.0s/3m30s  90.00 iters/s
+checkout    [  63% ] 13/37 VUs    2m12.0s/3m30s  3.00 iters/s
+florist     [  63% ] 1 VUs        2m12.0s/3m30s 
+my_orders   [  63% ] 00/12 VUs    2m12.0s/3m30s  24.00 iters/s
+
+running (2m13.0s), 011/231 VUs, 13871 complete and 0 interrupted iterations
+admin       [  63% ] 0/1 VUs      2m13.0s/3m30s  0.03 iters/s
+browse      [  63% ] 000/180 VUs  2m13.0s/3m30s  90.00 iters/s
+checkout    [  63% ] 10/37 VUs    2m13.0s/3m30s  3.00 iters/s
+florist     [  63% ] 1 VUs        2m13.0s/3m30s 
+my_orders   [  63% ] 00/12 VUs    2m13.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:31:01Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (2m14.0s), 013/231 VUs, 13987 complete and 0 interrupted iterations
+admin       [  64% ] 0/1 VUs      2m14.0s/3m30s  0.03 iters/s
+browse      [  64% ] 000/180 VUs  2m14.0s/3m30s  90.00 iters/s
+checkout    [  64% ] 12/37 VUs    2m14.0s/3m30s  3.00 iters/s
+florist     [  64% ] 1 VUs        2m14.0s/3m30s 
+my_orders   [  64% ] 00/12 VUs    2m14.0s/3m30s  24.00 iters/s
+
+running (2m15.0s), 013/231 VUs, 14105 complete and 0 interrupted iterations
+admin       [  64% ] 0/1 VUs      2m15.0s/3m30s  0.03 iters/s
+browse      [  64% ] 000/180 VUs  2m15.0s/3m30s  90.00 iters/s
+checkout    [  64% ] 12/37 VUs    2m15.0s/3m30s  3.00 iters/s
+florist     [  64% ] 1 VUs        2m15.0s/3m30s 
+my_orders   [  64% ] 00/12 VUs    2m15.0s/3m30s  24.00 iters/s
+
+running (2m16.0s), 012/231 VUs, 14224 complete and 0 interrupted iterations
+admin       [  65% ] 0/1 VUs      2m16.0s/3m30s  0.03 iters/s
+browse      [  65% ] 000/180 VUs  2m16.0s/3m30s  90.00 iters/s
+checkout    [  65% ] 11/37 VUs    2m16.0s/3m30s  3.00 iters/s
+florist     [  65% ] 1 VUs        2m16.0s/3m30s 
+my_orders   [  65% ] 00/12 VUs    2m16.0s/3m30s  24.00 iters/s
+
+running (2m17.0s), 011/231 VUs, 14343 complete and 0 interrupted iterations
+admin       [  65% ] 0/1 VUs      2m17.0s/3m30s  0.03 iters/s
+browse      [  65% ] 000/180 VUs  2m17.0s/3m30s  90.00 iters/s
+checkout    [  65% ] 10/37 VUs    2m17.0s/3m30s  3.00 iters/s
+florist     [  65% ] 1 VUs        2m17.0s/3m30s 
+my_orders   [  65% ] 00/12 VUs    2m17.0s/3m30s  24.00 iters/s
+
+running (2m18.0s), 013/231 VUs, 14459 complete and 0 interrupted iterations
+admin       [  66% ] 0/1 VUs      2m18.0s/3m30s  0.03 iters/s
+browse      [  66% ] 000/180 VUs  2m18.0s/3m30s  90.00 iters/s
+checkout    [  66% ] 12/37 VUs    2m18.0s/3m30s  3.00 iters/s
+florist     [  66% ] 1 VUs        2m18.0s/3m30s 
+my_orders   [  66% ] 00/12 VUs    2m18.0s/3m30s  24.00 iters/s
+
+running (2m19.0s), 011/231 VUs, 14579 complete and 0 interrupted iterations
+admin       [  66% ] 0/1 VUs      2m19.0s/3m30s  0.03 iters/s
+browse      [  66% ] 000/180 VUs  2m19.0s/3m30s  90.00 iters/s
+checkout    [  66% ] 10/37 VUs    2m19.0s/3m30s  3.00 iters/s
+florist     [  66% ] 1 VUs        2m19.0s/3m30s 
+my_orders   [  66% ] 00/12 VUs    2m19.0s/3m30s  24.00 iters/s
+
+running (2m20.0s), 010/231 VUs, 14698 complete and 0 interrupted iterations
+admin       [  67% ] 0/1 VUs      2m20.0s/3m30s  0.03 iters/s
+browse      [  67% ] 000/180 VUs  2m20.0s/3m30s  90.00 iters/s
+checkout    [  67% ] 09/37 VUs    2m20.0s/3m30s  3.00 iters/s
+florist     [  67% ] 1 VUs        2m20.0s/3m30s 
+my_orders   [  67% ] 00/12 VUs    2m20.0s/3m30s  24.00 iters/s
+
+running (2m21.0s), 012/231 VUs, 14814 complete and 0 interrupted iterations
+admin       [  67% ] 0/1 VUs      2m21.0s/3m30s  0.03 iters/s
+browse      [  67% ] 000/180 VUs  2m21.0s/3m30s  90.00 iters/s
+checkout    [  67% ] 11/37 VUs    2m21.0s/3m30s  3.00 iters/s
+florist     [  67% ] 1 VUs        2m21.0s/3m30s 
+my_orders   [  67% ] 00/12 VUs    2m21.0s/3m30s  24.00 iters/s
+
+running (2m22.0s), 012/231 VUs, 14932 complete and 0 interrupted iterations
+admin       [  68% ] 0/1 VUs      2m22.0s/3m30s  0.03 iters/s
+browse      [  68% ] 000/180 VUs  2m22.0s/3m30s  90.00 iters/s
+checkout    [  68% ] 11/37 VUs    2m22.0s/3m30s  3.00 iters/s
+florist     [  68% ] 1 VUs        2m22.0s/3m30s 
+my_orders   [  68% ] 00/12 VUs    2m22.0s/3m30s  24.00 iters/s
+
+running (2m23.0s), 010/231 VUs, 15052 complete and 0 interrupted iterations
+admin       [  68% ] 0/1 VUs      2m23.0s/3m30s  0.03 iters/s
+browse      [  68% ] 000/180 VUs  2m23.0s/3m30s  90.00 iters/s
+checkout    [  68% ] 09/37 VUs    2m23.0s/3m30s  3.00 iters/s
+florist     [  68% ] 1 VUs        2m23.0s/3m30s 
+my_orders   [  68% ] 00/12 VUs    2m23.0s/3m30s  24.00 iters/s
+
+running (2m24.0s), 009/231 VUs, 15171 complete and 0 interrupted iterations
+admin       [  69% ] 0/1 VUs      2m24.0s/3m30s  0.03 iters/s
+browse      [  69% ] 000/180 VUs  2m24.0s/3m30s  90.00 iters/s
+checkout    [  69% ] 08/37 VUs    2m24.0s/3m30s  3.00 iters/s
+florist     [  69% ] 1 VUs        2m24.0s/3m30s 
+my_orders   [  69% ] 00/12 VUs    2m24.0s/3m30s  24.00 iters/s
+
+running (2m25.0s), 011/231 VUs, 15287 complete and 0 interrupted iterations
+admin       [  69% ] 0/1 VUs      2m25.0s/3m30s  0.03 iters/s
+browse      [  69% ] 000/180 VUs  2m25.0s/3m30s  90.00 iters/s
+checkout    [  69% ] 10/37 VUs    2m25.0s/3m30s  3.00 iters/s
+florist     [  69% ] 1 VUs        2m25.0s/3m30s 
+my_orders   [  69% ] 00/12 VUs    2m25.0s/3m30s  24.00 iters/s
+
+running (2m26.0s), 011/231 VUs, 15405 complete and 0 interrupted iterations
+admin       [  70% ] 0/1 VUs      2m26.0s/3m30s  0.03 iters/s
+browse      [  70% ] 000/180 VUs  2m26.0s/3m30s  90.00 iters/s
+checkout    [  70% ] 10/37 VUs    2m26.0s/3m30s  3.00 iters/s
+florist     [  70% ] 1 VUs        2m26.0s/3m30s 
+my_orders   [  70% ] 00/12 VUs    2m26.0s/3m30s  24.00 iters/s
+
+running (2m27.0s), 012/231 VUs, 15522 complete and 0 interrupted iterations
+admin       [  70% ] 0/1 VUs      2m27.0s/3m30s  0.03 iters/s
+browse      [  70% ] 000/180 VUs  2m27.0s/3m30s  90.00 iters/s
+checkout    [  70% ] 11/37 VUs    2m27.0s/3m30s  3.00 iters/s
+florist     [  70% ] 1 VUs        2m27.0s/3m30s 
+my_orders   [  70% ] 00/12 VUs    2m27.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:31:16Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (2m28.0s), 012/231 VUs, 15640 complete and 0 interrupted iterations
+admin       [  70% ] 0/1 VUs      2m28.0s/3m30s  0.03 iters/s
+browse      [  70% ] 000/180 VUs  2m28.0s/3m30s  90.00 iters/s
+checkout    [  70% ] 11/37 VUs    2m28.0s/3m30s  3.00 iters/s
+florist     [  70% ] 1 VUs        2m28.0s/3m30s 
+my_orders   [  70% ] 00/12 VUs    2m28.0s/3m30s  24.00 iters/s
+
+running (2m29.0s), 013/231 VUs, 15757 complete and 0 interrupted iterations
+admin       [  71% ] 0/1 VUs      2m29.0s/3m30s  0.03 iters/s
+browse      [  71% ] 000/180 VUs  2m29.0s/3m30s  90.00 iters/s
+checkout    [  71% ] 12/37 VUs    2m29.0s/3m30s  3.00 iters/s
+florist     [  71% ] 1 VUs        2m29.0s/3m30s 
+my_orders   [  71% ] 00/12 VUs    2m29.0s/3m30s  24.00 iters/s
+time="2026-12-17T17:31:17Z" level=warning msg="Request Failed" error="Post \"http://nginx/api/account/login\": request timeout"
+
+running (2m30.0s), 010/231 VUs, 15878 complete and 0 interrupted iterations
+admin       [  71% ] 0/1 VUs      2m30.0s/3m30s  0.03 iters/s
+browse      [  71% ] 000/180 VUs  2m30.0s/3m30s  90.00 iters/s
+checkout    [  71% ] 09/37 VUs    2m30.0s/3m30s  3.00 iters/s
+florist     [  71% ] 1 VUs        2m30.0s/3m30s 
+my_orders   [  71% ] 00/12 VUs    2m30.0s/3m30s  24.00 iters/s
+
+running (2m31.0s), 008/231 VUs, 15999 complete and 0 interrupted iterations
+admin       [  72% ] 0/1 VUs      2m31.0s/3m30s  0.03 iters/s
+browse      [  72% ] 000/180 VUs  2m31.0s/3m30s  90.00 iters/s
+checkout    [  72% ] 07/37 VUs    2m31.0s/3m30s  3.00 iters/s
+florist     [  72% ] 1 VUs        2m31.0s/3m30s 
+my_orders   [  72% ] 00/12 VUs    2m31.0s/3m30s  24.00 iters/s
+
+running (2m32.0s), 008/231 VUs, 16117 complete and 0 interrupted iterations
+admin       [  72% ] 0/1 VUs      2m32.0s/3m30s  0.03 iters/s
+browse      [  72% ] 000/180 VUs  2m32.0s/3m30s  90.00 iters/s
+checkout    [  72% ] 07/37 VUs    2m32.0s/3m30s  3.00 iters/s
+florist     [  72% ] 1 VUs        2m32.0s/3m30s 
+my_orders   [  72% ] 00/12 VUs    2m32.0s/3m30s  24.00 iters/s
+
+running (2m33.0s), 007/231 VUs, 16236 complete and 0 interrupted iterations
+admin       [  73% ] 0/1 VUs      2m33.0s/3m30s  0.03 iters/s
+browse      [  73% ] 000/180 VUs  2m33.0s/3m30s  90.00 iters/s
+checkout    [  73% ] 06/37 VUs    2m33.0s/3m30s  3.00 iters/s
+florist     [  73% ] 1 VUs        2m33.0s/3m30s 
+my_orders   [  73% ] 00/12 VUs    2m33.0s/3m30s  24.00 iters/s
+
+running (2m34.0s), 008/231 VUs, 16353 complete and 0 interrupted iterations
+admin       [  73% ] 0/1 VUs      2m34.0s/3m30s  0.03 iters/s
+browse      [  73% ] 000/180 VUs  2m34.0s/3m30s  90.00 iters/s
+checkout    [  73% ] 07/37 VUs    2m34.0s/3m30s  3.00 iters/s
+florist     [  73% ] 1 VUs        2m34.0s/3m30s 
+my_orders   [  73% ] 00/12 VUs    2m34.0s/3m30s  24.00 iters/s
+
+running (2m35.0s), 008/231 VUs, 16471 complete and 0 interrupted iterations
+admin       [  74% ] 0/1 VUs      2m35.0s/3m30s  0.03 iters/s
+browse      [  74% ] 000/180 VUs  2m35.0s/3m30s  90.00 iters/s
+checkout    [  74% ] 07/37 VUs    2m35.0s/3m30s  3.00 iters/s
+florist     [  74% ] 1 VUs        2m35.0s/3m30s 
+my_orders   [  74% ] 00/12 VUs    2m35.0s/3m30s  24.00 iters/s
+
+running (2m36.0s), 008/231 VUs, 16589 complete and 0 interrupted iterations
+admin       [  74% ] 0/1 VUs      2m36.0s/3m30s  0.03 iters/s
+browse      [  74% ] 000/180 VUs  2m36.0s/3m30s  90.00 iters/s
+checkout    [  74% ] 07/37 VUs    2m36.0s/3m30s  3.00 iters/s
+florist     [  74% ] 1 VUs        2m36.0s/3m30s 
+my_orders   [  74% ] 00/12 VUs    2m36.0s/3m30s  24.00 iters/s
+
+running (2m37.0s), 008/231 VUs, 16707 complete and 0 interrupted iterations
+admin       [  75% ] 0/1 VUs      2m37.0s/3m30s  0.03 iters/s
+browse      [  75% ] 000/180 VUs  2m37.0s/3m30s  90.00 iters/s
+checkout    [  75% ] 07/37 VUs    2m37.0s/3m30s  3.00 iters/s
+florist     [  75% ] 1 VUs        2m37.0s/3m30s 
+my_orders   [  75% ] 00/12 VUs    2m37.0s/3m30s  24.00 iters/s
+
+running (2m38.0s), 008/231 VUs, 16825 complete and 0 interrupted iterations
+admin       [  75% ] 0/1 VUs      2m38.0s/3m30s  0.03 iters/s
+browse      [  75% ] 000/180 VUs  2m38.0s/3m30s  90.00 iters/s
+checkout    [  75% ] 07/37 VUs    2m38.0s/3m30s  3.00 iters/s
+florist     [  75% ] 1 VUs        2m38.0s/3m30s 
+my_orders   [  75% ] 00/12 VUs    2m38.0s/3m30s  24.00 iters/s
+
+running (2m39.0s), 006/231 VUs, 16944 complete and 0 interrupted iterations
+admin       [  76% ] 0/1 VUs      2m39.0s/3m30s  0.03 iters/s
+browse      [  76% ] 000/180 VUs  2m39.0s/3m30s  90.00 iters/s
+checkout    [  76% ] 05/37 VUs    2m39.0s/3m30s  3.00 iters/s
+florist     [  76% ] 1 VUs        2m39.0s/3m30s 
+my_orders   [  76% ] 00/12 VUs    2m39.0s/3m30s  24.00 iters/s
+
+running (2m40.0s), 006/231 VUs, 17062 complete and 0 interrupted iterations
+admin       [  76% ] 0/1 VUs      2m40.0s/3m30s  0.03 iters/s
+browse      [  76% ] 000/180 VUs  2m40.0s/3m30s  90.00 iters/s
+checkout    [  76% ] 05/37 VUs    2m40.0s/3m30s  3.00 iters/s
+florist     [  76% ] 1 VUs        2m40.0s/3m30s 
+my_orders   [  76% ] 00/12 VUs    2m40.0s/3m30s  24.00 iters/s
+
+running (2m41.0s), 008/231 VUs, 17178 complete and 0 interrupted iterations
+admin       [  77% ] 0/1 VUs      2m41.0s/3m30s  0.03 iters/s
+browse      [  77% ] 000/180 VUs  2m41.0s/3m30s  90.00 iters/s
+checkout    [  77% ] 07/37 VUs    2m41.0s/3m30s  3.00 iters/s
+florist     [  77% ] 1 VUs        2m41.0s/3m30s 
+my_orders   [  77% ] 00/12 VUs    2m41.0s/3m30s  24.00 iters/s
+
+running (2m42.0s), 007/231 VUs, 17297 complete and 0 interrupted iterations
+admin       [  77% ] 0/1 VUs      2m42.0s/3m30s  0.03 iters/s
+browse      [  77% ] 000/180 VUs  2m42.0s/3m30s  90.00 iters/s
+checkout    [  77% ] 06/37 VUs    2m42.0s/3m30s  3.00 iters/s
+florist     [  77% ] 1 VUs        2m42.0s/3m30s 
+my_orders   [  77% ] 00/12 VUs    2m42.0s/3m30s  24.00 iters/s
+
+running (2m43.0s), 007/231 VUs, 17415 complete and 0 interrupted iterations
+admin       [  78% ] 0/1 VUs      2m43.0s/3m30s  0.03 iters/s
+browse      [  78% ] 000/180 VUs  2m43.0s/3m30s  90.00 iters/s
+checkout    [  78% ] 06/37 VUs    2m43.0s/3m30s  3.00 iters/s
+florist     [  78% ] 1 VUs        2m43.0s/3m30s 
+my_orders   [  78% ] 00/12 VUs    2m43.0s/3m30s  24.00 iters/s
+
+running (2m44.0s), 008/231 VUs, 17532 complete and 0 interrupted iterations
+admin       [  78% ] 0/1 VUs      2m44.0s/3m30s  0.03 iters/s
+browse      [  78% ] 000/180 VUs  2m44.0s/3m30s  90.00 iters/s
+checkout    [  78% ] 07/37 VUs    2m44.0s/3m30s  3.00 iters/s
+florist     [  78% ] 1 VUs        2m44.0s/3m30s 
+my_orders   [  78% ] 00/12 VUs    2m44.0s/3m30s  24.00 iters/s
+
+running (2m45.0s), 006/231 VUs, 17652 complete and 0 interrupted iterations
+admin       [  79% ] 0/1 VUs      2m45.0s/3m30s  0.03 iters/s
+browse      [  79% ] 000/180 VUs  2m45.0s/3m30s  90.00 iters/s
+checkout    [  79% ] 05/37 VUs    2m45.0s/3m30s  3.00 iters/s
+florist     [  79% ] 1 VUs        2m45.0s/3m30s 
+my_orders   [  79% ] 00/12 VUs    2m45.0s/3m30s  24.00 iters/s
+
+running (2m46.0s), 007/231 VUs, 17769 complete and 0 interrupted iterations
+admin       [  79% ] 0/1 VUs      2m46.0s/3m30s  0.03 iters/s
+browse      [  79% ] 000/180 VUs  2m46.0s/3m30s  90.00 iters/s
+checkout    [  79% ] 06/37 VUs    2m46.0s/3m30s  3.00 iters/s
+florist     [  79% ] 1 VUs        2m46.0s/3m30s 
+my_orders   [  79% ] 00/12 VUs    2m46.0s/3m30s  24.00 iters/s
+
+running (2m47.0s), 007/231 VUs, 17887 complete and 0 interrupted iterations
+admin       [  80% ] 0/1 VUs      2m47.0s/3m30s  0.03 iters/s
+browse      [  80% ] 000/180 VUs  2m47.0s/3m30s  90.00 iters/s
+checkout    [  80% ] 06/37 VUs    2m47.0s/3m30s  3.00 iters/s
+florist     [  80% ] 1 VUs        2m47.0s/3m30s 
+my_orders   [  80% ] 00/12 VUs    2m47.0s/3m30s  24.00 iters/s
+
+running (2m48.0s), 007/231 VUs, 18005 complete and 0 interrupted iterations
+admin       [  80% ] 0/1 VUs      2m48.0s/3m30s  0.03 iters/s
+browse      [  80% ] 000/180 VUs  2m48.0s/3m30s  90.00 iters/s
+checkout    [  80% ] 06/37 VUs    2m48.0s/3m30s  3.00 iters/s
+florist     [  80% ] 1 VUs        2m48.0s/3m30s 
+my_orders   [  80% ] 00/12 VUs    2m48.0s/3m30s  24.00 iters/s
+
+running (2m49.0s), 005/231 VUs, 18125 complete and 0 interrupted iterations
+admin       [  80% ] 0/1 VUs      2m49.0s/3m30s  0.03 iters/s
+browse      [  80% ] 000/180 VUs  2m49.0s/3m30s  90.00 iters/s
+checkout    [  80% ] 04/37 VUs    2m49.0s/3m30s  3.00 iters/s
+florist     [  80% ] 1 VUs        2m49.0s/3m30s 
+my_orders   [  80% ] 00/12 VUs    2m49.0s/3m30s  24.00 iters/s
+
+running (2m50.0s), 005/231 VUs, 18243 complete and 0 interrupted iterations
+admin       [  81% ] 0/1 VUs      2m50.0s/3m30s  0.03 iters/s
+browse      [  81% ] 000/180 VUs  2m50.0s/3m30s  90.00 iters/s
+checkout    [  81% ] 04/37 VUs    2m50.0s/3m30s  3.00 iters/s
+florist     [  81% ] 1 VUs        2m50.0s/3m30s 
+my_orders   [  81% ] 00/12 VUs    2m50.0s/3m30s  24.00 iters/s
+
+running (2m51.0s), 006/231 VUs, 18360 complete and 0 interrupted iterations
+admin       [  81% ] 0/1 VUs      2m51.0s/3m30s  0.03 iters/s
+browse      [  81% ] 000/180 VUs  2m51.0s/3m30s  90.00 iters/s
+checkout    [  81% ] 05/37 VUs    2m51.0s/3m30s  3.00 iters/s
+florist     [  81% ] 1 VUs        2m51.0s/3m30s 
+my_orders   [  81% ] 00/12 VUs    2m51.0s/3m30s  24.00 iters/s
+
+running (2m52.0s), 005/231 VUs, 18479 complete and 0 interrupted iterations
+admin       [  82% ] 0/1 VUs      2m52.0s/3m30s  0.03 iters/s
+browse      [  82% ] 000/180 VUs  2m52.0s/3m30s  90.00 iters/s
+checkout    [  82% ] 04/37 VUs    2m52.0s/3m30s  3.00 iters/s
+florist     [  82% ] 1 VUs        2m52.0s/3m30s 
+my_orders   [  82% ] 00/12 VUs    2m52.0s/3m30s  24.00 iters/s
+
+running (2m53.0s), 006/231 VUs, 18596 complete and 0 interrupted iterations
+admin       [  82% ] 0/1 VUs      2m53.0s/3m30s  0.03 iters/s
+browse      [  82% ] 000/180 VUs  2m53.0s/3m30s  90.00 iters/s
+checkout    [  82% ] 05/37 VUs    2m53.0s/3m30s  3.00 iters/s
+florist     [  82% ] 1 VUs        2m53.0s/3m30s 
+my_orders   [  82% ] 00/12 VUs    2m53.0s/3m30s  24.00 iters/s
+
+running (2m54.0s), 008/231 VUs, 18712 complete and 0 interrupted iterations
+admin       [  83% ] 0/1 VUs      2m54.0s/3m30s  0.03 iters/s
+browse      [  83% ] 000/180 VUs  2m54.0s/3m30s  90.00 iters/s
+checkout    [  83% ] 07/37 VUs    2m54.0s/3m30s  3.00 iters/s
+florist     [  83% ] 1 VUs        2m54.0s/3m30s 
+my_orders   [  83% ] 00/12 VUs    2m54.0s/3m30s  24.00 iters/s
+
+running (2m55.0s), 008/231 VUs, 18830 complete and 0 interrupted iterations
+admin       [  83% ] 0/1 VUs      2m55.0s/3m30s  0.03 iters/s
+browse      [  83% ] 000/180 VUs  2m55.0s/3m30s  90.00 iters/s
+checkout    [  83% ] 07/37 VUs    2m55.0s/3m30s  3.00 iters/s
+florist     [  83% ] 1 VUs        2m55.0s/3m30s 
+my_orders   [  83% ] 00/12 VUs    2m55.0s/3m30s  24.00 iters/s
+
+running (2m56.0s), 007/231 VUs, 18949 complete and 0 interrupted iterations
+admin       [  84% ] 0/1 VUs      2m56.0s/3m30s  0.03 iters/s
+browse      [  84% ] 000/180 VUs  2m56.0s/3m30s  90.00 iters/s
+checkout    [  84% ] 06/37 VUs    2m56.0s/3m30s  3.00 iters/s
+florist     [  84% ] 1 VUs        2m56.0s/3m30s 
+my_orders   [  84% ] 00/12 VUs    2m56.0s/3m30s  24.00 iters/s
+
+running (2m57.0s), 005/231 VUs, 19069 complete and 0 interrupted iterations
+admin       [  84% ] 0/1 VUs      2m57.0s/3m30s  0.03 iters/s
+browse      [  84% ] 000/180 VUs  2m57.0s/3m30s  90.00 iters/s
+checkout    [  84% ] 04/37 VUs    2m57.0s/3m30s  3.00 iters/s
+florist     [  84% ] 1 VUs        2m57.0s/3m30s 
+my_orders   [  84% ] 00/12 VUs    2m57.0s/3m30s  24.00 iters/s
+
+running (2m58.0s), 006/231 VUs, 19186 complete and 0 interrupted iterations
+admin       [  85% ] 0/1 VUs      2m58.0s/3m30s  0.03 iters/s
+browse      [  85% ] 000/180 VUs  2m58.0s/3m30s  90.00 iters/s
+checkout    [  85% ] 05/37 VUs    2m58.0s/3m30s  3.00 iters/s
+florist     [  85% ] 1 VUs        2m58.0s/3m30s 
+my_orders   [  85% ] 00/12 VUs    2m58.0s/3m30s  24.00 iters/s
+
+running (2m59.0s), 006/231 VUs, 19304 complete and 0 interrupted iterations
+admin       [  85% ] 0/1 VUs      2m59.0s/3m30s  0.03 iters/s
+browse      [  85% ] 000/180 VUs  2m59.0s/3m30s  90.00 iters/s
+checkout    [  85% ] 05/37 VUs    2m59.0s/3m30s  3.00 iters/s
+florist     [  85% ] 1 VUs        2m59.0s/3m30s 
+my_orders   [  85% ] 00/12 VUs    2m59.0s/3m30s  24.00 iters/s
+
+running (3m00.0s), 007/231 VUs, 19421 complete and 0 interrupted iterations
+admin       [  86% ] 0/1 VUs      3m00.0s/3m30s  0.03 iters/s
+browse      [  86% ] 000/180 VUs  3m00.0s/3m30s  90.00 iters/s
+checkout    [  86% ] 06/37 VUs    3m00.0s/3m30s  3.00 iters/s
+florist     [  86% ] 1 VUs        3m00.0s/3m30s 
+my_orders   [  86% ] 00/12 VUs    3m00.0s/3m30s  24.00 iters/s
+
+running (3m01.0s), 007/231 VUs, 19540 complete and 0 interrupted iterations
+admin       [  86% ] 0/1 VUs      3m01.0s/3m30s  0.03 iters/s
+browse      [  86% ] 000/180 VUs  3m01.0s/3m30s  90.00 iters/s
+checkout    [  86% ] 06/37 VUs    3m01.0s/3m30s  3.00 iters/s
+florist     [  86% ] 1 VUs        3m01.0s/3m30s 
+my_orders   [  86% ] 00/12 VUs    3m01.0s/3m30s  24.00 iters/s
+
+running (3m02.0s), 006/231 VUs, 19659 complete and 0 interrupted iterations
+admin       [  87% ] 0/1 VUs      3m02.0s/3m30s  0.03 iters/s
+browse      [  87% ] 000/180 VUs  3m02.0s/3m30s  90.00 iters/s
+checkout    [  87% ] 05/37 VUs    3m02.0s/3m30s  3.00 iters/s
+florist     [  87% ] 1 VUs        3m02.0s/3m30s 
+my_orders   [  87% ] 00/12 VUs    3m02.0s/3m30s  24.00 iters/s
+
+running (3m03.0s), 007/231 VUs, 19776 complete and 0 interrupted iterations
+admin       [  87% ] 0/1 VUs      3m03.0s/3m30s  0.03 iters/s
+browse      [  87% ] 000/180 VUs  3m03.0s/3m30s  90.00 iters/s
+checkout    [  87% ] 06/37 VUs    3m03.0s/3m30s  3.00 iters/s
+florist     [  87% ] 1 VUs        3m03.0s/3m30s 
+my_orders   [  87% ] 00/12 VUs    3m03.0s/3m30s  24.00 iters/s
+
+running (3m04.0s), 007/231 VUs, 19894 complete and 0 interrupted iterations
+admin       [  88% ] 0/1 VUs      3m04.0s/3m30s  0.03 iters/s
+browse      [  88% ] 000/180 VUs  3m04.0s/3m30s  90.00 iters/s
+checkout    [  88% ] 06/37 VUs    3m04.0s/3m30s  3.00 iters/s
+florist     [  88% ] 1 VUs        3m04.0s/3m30s 
+my_orders   [  88% ] 00/12 VUs    3m04.0s/3m30s  24.00 iters/s
+
+running (3m05.0s), 005/231 VUs, 20014 complete and 0 interrupted iterations
+admin       [  88% ] 0/1 VUs      3m05.0s/3m30s  0.03 iters/s
+browse      [  88% ] 000/180 VUs  3m05.0s/3m30s  90.00 iters/s
+checkout    [  88% ] 04/37 VUs    3m05.0s/3m30s  3.00 iters/s
+florist     [  88% ] 1 VUs        3m05.0s/3m30s 
+my_orders   [  88% ] 00/12 VUs    3m05.0s/3m30s  24.00 iters/s
+
+running (3m06.0s), 008/231 VUs, 20129 complete and 0 interrupted iterations
+admin       [  89% ] 0/1 VUs      3m06.0s/3m30s  0.03 iters/s
+browse      [  89% ] 000/180 VUs  3m06.0s/3m30s  90.00 iters/s
+checkout    [  89% ] 07/37 VUs    3m06.0s/3m30s  3.00 iters/s
+florist     [  89% ] 1 VUs        3m06.0s/3m30s 
+my_orders   [  89% ] 00/12 VUs    3m06.0s/3m30s  24.00 iters/s
+
+running (3m07.0s), 006/231 VUs, 20249 complete and 0 interrupted iterations
+admin       [  89% ] 0/1 VUs      3m07.0s/3m30s  0.03 iters/s
+browse      [  89% ] 000/180 VUs  3m07.0s/3m30s  90.00 iters/s
+checkout    [  89% ] 05/37 VUs    3m07.0s/3m30s  3.00 iters/s
+florist     [  89% ] 1 VUs        3m07.0s/3m30s 
+my_orders   [  89% ] 00/12 VUs    3m07.0s/3m30s  24.00 iters/s
+
+running (3m08.0s), 007/231 VUs, 20366 complete and 0 interrupted iterations
+admin       [  90% ] 0/1 VUs      3m08.0s/3m30s  0.03 iters/s
+browse      [  90% ] 000/180 VUs  3m08.0s/3m30s  90.00 iters/s
+checkout    [  90% ] 06/37 VUs    3m08.0s/3m30s  3.00 iters/s
+florist     [  90% ] 1 VUs        3m08.0s/3m30s 
+my_orders   [  90% ] 00/12 VUs    3m08.0s/3m30s  24.00 iters/s
+
+running (3m09.0s), 006/231 VUs, 20485 complete and 0 interrupted iterations
+admin       [  90% ] 0/1 VUs      3m09.0s/3m30s  0.03 iters/s
+browse      [  90% ] 000/180 VUs  3m09.0s/3m30s  90.00 iters/s
+checkout    [  90% ] 05/37 VUs    3m09.0s/3m30s  3.00 iters/s
+florist     [  90% ] 1 VUs        3m09.0s/3m30s 
+my_orders   [  90% ] 00/12 VUs    3m09.0s/3m30s  24.00 iters/s
+
+running (3m10.0s), 005/231 VUs, 20604 complete and 0 interrupted iterations
+admin       [  90% ] 0/1 VUs      3m10.0s/3m30s  0.03 iters/s
+browse      [  90% ] 000/180 VUs  3m10.0s/3m30s  90.00 iters/s
+checkout    [  90% ] 04/37 VUs    3m10.0s/3m30s  3.00 iters/s
+florist     [  90% ] 1 VUs        3m10.0s/3m30s 
+my_orders   [  90% ] 00/12 VUs    3m10.0s/3m30s  24.00 iters/s
+
+running (3m11.0s), 007/231 VUs, 20720 complete and 0 interrupted iterations
+admin       [  91% ] 0/1 VUs      3m11.0s/3m30s  0.03 iters/s
+browse      [  91% ] 000/180 VUs  3m11.0s/3m30s  90.00 iters/s
+checkout    [  91% ] 06/37 VUs    3m11.0s/3m30s  3.00 iters/s
+florist     [  91% ] 1 VUs        3m11.0s/3m30s 
+my_orders   [  91% ] 00/12 VUs    3m11.0s/3m30s  24.00 iters/s
+
+running (3m12.0s), 006/231 VUs, 20839 complete and 0 interrupted iterations
+admin       [  91% ] 0/1 VUs      3m12.0s/3m30s  0.03 iters/s
+browse      [  91% ] 000/180 VUs  3m12.0s/3m30s  90.00 iters/s
+checkout    [  91% ] 05/37 VUs    3m12.0s/3m30s  3.00 iters/s
+florist     [  91% ] 1 VUs        3m12.0s/3m30s 
+my_orders   [  91% ] 00/12 VUs    3m12.0s/3m30s  24.00 iters/s
+
+running (3m12.9s), 007/231 VUs, 20956 complete and 0 interrupted iterations
+admin       [  92% ] 0/1 VUs      3m13.0s/3m30s  0.03 iters/s
+browse      [  92% ] 000/180 VUs  3m13.0s/3m30s  90.00 iters/s
+checkout    [  92% ] 06/37 VUs    3m13.0s/3m30s  3.00 iters/s
+florist     [  92% ] 1 VUs        3m13.0s/3m30s 
+my_orders   [  92% ] 00/12 VUs    3m13.0s/3m30s  24.00 iters/s
+
+running (3m13.9s), 007/231 VUs, 21074 complete and 0 interrupted iterations
+admin       [  92% ] 0/1 VUs      3m14.0s/3m30s  0.03 iters/s
+browse      [  92% ] 000/180 VUs  3m14.0s/3m30s  90.00 iters/s
+checkout    [  92% ] 06/37 VUs    3m14.0s/3m30s  3.00 iters/s
+florist     [  92% ] 1 VUs        3m14.0s/3m30s 
+my_orders   [  92% ] 00/12 VUs    3m14.0s/3m30s  24.00 iters/s
+
+running (3m14.9s), 007/231 VUs, 21192 complete and 0 interrupted iterations
+admin       [  93% ] 0/1 VUs      3m15.0s/3m30s  0.03 iters/s
+browse      [  93% ] 000/180 VUs  3m15.0s/3m30s  90.00 iters/s
+checkout    [  93% ] 06/37 VUs    3m15.0s/3m30s  3.00 iters/s
+florist     [  93% ] 1 VUs        3m15.0s/3m30s 
+my_orders   [  93% ] 00/12 VUs    3m15.0s/3m30s  24.00 iters/s
+
+running (3m15.9s), 007/231 VUs, 21310 complete and 0 interrupted iterations
+admin       [  93% ] 0/1 VUs      3m16.0s/3m30s  0.03 iters/s
+browse      [  93% ] 000/180 VUs  3m16.0s/3m30s  90.00 iters/s
+checkout    [  93% ] 06/37 VUs    3m16.0s/3m30s  3.00 iters/s
+florist     [  93% ] 1 VUs        3m16.0s/3m30s 
+my_orders   [  93% ] 00/12 VUs    3m16.0s/3m30s  24.00 iters/s
+
+running (3m16.9s), 008/231 VUs, 21427 complete and 0 interrupted iterations
+admin       [  94% ] 0/1 VUs      3m17.0s/3m30s  0.03 iters/s
+browse      [  94% ] 000/180 VUs  3m17.0s/3m30s  90.00 iters/s
+checkout    [  94% ] 07/37 VUs    3m17.0s/3m30s  3.00 iters/s
+florist     [  94% ] 1 VUs        3m17.0s/3m30s 
+my_orders   [  94% ] 00/12 VUs    3m17.0s/3m30s  24.00 iters/s
+
+running (3m18.0s), 007/231 VUs, 21546 complete and 0 interrupted iterations
+admin       [  94% ] 0/1 VUs      3m18.0s/3m30s  0.03 iters/s
+browse      [  94% ] 000/180 VUs  3m18.0s/3m30s  90.00 iters/s
+checkout    [  94% ] 06/37 VUs    3m18.0s/3m30s  3.00 iters/s
+florist     [  94% ] 1 VUs        3m18.0s/3m30s 
+my_orders   [  94% ] 00/12 VUs    3m18.0s/3m30s  24.00 iters/s
+
+running (3m19.0s), 007/231 VUs, 21664 complete and 0 interrupted iterations
+admin       [  95% ] 0/1 VUs      3m19.0s/3m30s  0.03 iters/s
+browse      [  95% ] 000/180 VUs  3m19.0s/3m30s  90.00 iters/s
+checkout    [  95% ] 06/37 VUs    3m19.0s/3m30s  3.00 iters/s
+florist     [  95% ] 1 VUs        3m19.0s/3m30s 
+my_orders   [  95% ] 00/12 VUs    3m19.0s/3m30s  24.00 iters/s
+
+running (3m19.9s), 006/231 VUs, 21783 complete and 0 interrupted iterations
+admin       [  95% ] 0/1 VUs      3m20.0s/3m30s  0.03 iters/s
+browse      [  95% ] 000/180 VUs  3m20.0s/3m30s  90.00 iters/s
+checkout    [  95% ] 05/37 VUs    3m20.0s/3m30s  3.00 iters/s
+florist     [  95% ] 1 VUs        3m20.0s/3m30s 
+my_orders   [  95% ] 00/12 VUs    3m20.0s/3m30s  24.00 iters/s
+
+running (3m21.0s), 007/231 VUs, 21900 complete and 0 interrupted iterations
+admin       [  96% ] 0/1 VUs      3m21.0s/3m30s  0.03 iters/s
+browse      [  96% ] 000/180 VUs  3m21.0s/3m30s  90.00 iters/s
+checkout    [  96% ] 06/37 VUs    3m21.0s/3m30s  3.00 iters/s
+florist     [  96% ] 1 VUs        3m21.0s/3m30s 
+my_orders   [  96% ] 00/12 VUs    3m21.0s/3m30s  24.00 iters/s
+
+running (3m21.9s), 006/231 VUs, 22019 complete and 0 interrupted iterations
+admin       [  96% ] 0/1 VUs      3m22.0s/3m30s  0.03 iters/s
+browse      [  96% ] 000/180 VUs  3m22.0s/3m30s  90.00 iters/s
+checkout    [  96% ] 05/37 VUs    3m22.0s/3m30s  3.00 iters/s
+florist     [  96% ] 1 VUs        3m22.0s/3m30s 
+my_orders   [  96% ] 00/12 VUs    3m22.0s/3m30s  24.00 iters/s
+
+running (3m23.0s), 006/231 VUs, 22137 complete and 0 interrupted iterations
+admin       [  97% ] 0/1 VUs      3m23.0s/3m30s  0.03 iters/s
+browse      [  97% ] 000/180 VUs  3m23.0s/3m30s  90.00 iters/s
+checkout    [  97% ] 05/37 VUs    3m23.0s/3m30s  3.00 iters/s
+florist     [  97% ] 1 VUs        3m23.0s/3m30s 
+my_orders   [  97% ] 00/12 VUs    3m23.0s/3m30s  24.00 iters/s
+
+running (3m24.0s), 006/231 VUs, 22255 complete and 0 interrupted iterations
+admin       [  97% ] 0/1 VUs      3m24.0s/3m30s  0.03 iters/s
+browse      [  97% ] 001/180 VUs  3m24.0s/3m30s  90.00 iters/s
+checkout    [  97% ] 05/37 VUs    3m24.0s/3m30s  3.00 iters/s
+florist     [  97% ] 1 VUs        3m24.0s/3m30s 
+my_orders   [  97% ] 01/12 VUs    3m24.0s/3m30s  24.00 iters/s
+
+running (3m25.0s), 005/231 VUs, 22374 complete and 0 interrupted iterations
+admin       [  98% ] 0/1 VUs      3m25.0s/3m30s  0.03 iters/s
+browse      [  98% ] 000/180 VUs  3m25.0s/3m30s  90.00 iters/s
+checkout    [  98% ] 04/37 VUs    3m25.0s/3m30s  3.00 iters/s
+florist     [  98% ] 1 VUs        3m25.0s/3m30s 
+my_orders   [  98% ] 00/12 VUs    3m25.0s/3m30s  24.00 iters/s
+
+running (3m25.9s), 006/231 VUs, 22491 complete and 0 interrupted iterations
+admin       [  98% ] 0/1 VUs      3m26.0s/3m30s  0.03 iters/s
+browse      [  98% ] 000/180 VUs  3m26.0s/3m30s  90.00 iters/s
+checkout    [  98% ] 05/37 VUs    3m26.0s/3m30s  3.00 iters/s
+florist     [  98% ] 1 VUs        3m26.0s/3m30s 
+my_orders   [  98% ] 00/12 VUs    3m26.0s/3m30s  24.00 iters/s
+
+running (3m26.9s), 009/231 VUs, 22606 complete and 0 interrupted iterations
+admin       [  99% ] 0/1 VUs      3m27.0s/3m30s  0.03 iters/s
+browse      [  99% ] 000/180 VUs  3m27.0s/3m30s  90.00 iters/s
+checkout    [  99% ] 08/37 VUs    3m27.0s/3m30s  3.00 iters/s
+florist     [  99% ] 1 VUs        3m27.0s/3m30s 
+my_orders   [  99% ] 00/12 VUs    3m27.0s/3m30s  24.00 iters/s
+
+running (3m27.9s), 007/231 VUs, 22726 complete and 0 interrupted iterations
+admin       [  99% ] 0/1 VUs      3m28.0s/3m30s  0.03 iters/s
+browse      [  99% ] 000/180 VUs  3m28.0s/3m30s  90.00 iters/s
+checkout    [  99% ] 06/37 VUs    3m28.0s/3m30s  3.00 iters/s
+florist     [  99% ] 1 VUs        3m28.0s/3m30s 
+my_orders   [  99% ] 00/12 VUs    3m28.0s/3m30s  24.00 iters/s
+
+running (3m28.9s), 006/231 VUs, 22845 complete and 0 interrupted iterations
+admin       [ 100% ] 0/1 VUs      3m29.0s/3m30s  0.03 iters/s
+browse      [ 100% ] 000/180 VUs  3m29.0s/3m30s  90.00 iters/s
+checkout    [ 100% ] 05/37 VUs    3m29.0s/3m30s  3.00 iters/s
+florist     [ 100% ] 1 VUs        3m29.0s/3m30s 
+my_orders   [ 100% ] 00/12 VUs    3m29.0s/3m30s  24.00 iters/s
+
+running (3m30.0s), 008/231 VUs, 22961 complete and 0 interrupted iterations
+admin       [ 100% ] 0/1 VUs      3m30.0s/3m30s  0.03 iters/s
+browse      [ 100% ] 000/180 VUs  3m30.0s/3m30s  90.00 iters/s
+checkout    [ 100% ] 07/37 VUs    3m30.0s/3m30s  3.00 iters/s
+florist     [ 100% ] 1 VUs        3m30.0s/3m30s 
+my_orders   [ 100% ] 00/12 VUs    3m30.0s/3m30s  24.00 iters/s
+
+running (3m30.9s), 002/231 VUs, 22973 complete and 0 interrupted iterations
+admin     ✓ [ 100% ] 0/1 VUs      3m30s  0.03 iters/s
+browse    ✓ [ 100% ] 000/180 VUs  3m30s  90.00 iters/s
+checkout  ↓ [ 100% ] 07/37 VUs    3m30s  3.00 iters/s
+florist   ✓ [ 100% ] 1 VUs        3m30s 
+my_orders ✓ [ 100% ] 00/12 VUs    3m30s  24.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✗ 'rate>0.99' rate=98.72%
+
+    http_req_duration{name:catalog_item}
+    ✓ 'p(95)<100' p(95)=3.39ms
+
+    http_req_duration{name:catalog_list}
+    ✓ 'p(95)<100' p(95)=4.9ms
+
+    http_req_duration{name:order_create}
+    ✗ 'p(95)<2000' p(95)=6.61s
+
+    http_req_duration{name:order_get}
+    ✓ 'p(95)<300' p(95)=2.42ms
+
+    http_req_duration{name:orders_list}
+    ✓ 'p(95)<300' p(95)=3.34ms
+
+    http_req_duration{name:pay_confirm}
+    ✗ 'p(95)<500' p(95)=4.19s
+
+    http_req_failed
+    ✗ 'rate<0.005' rate=1.27%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 26704  126.282399/s
+    checks_succeeded...: 98.72% 26364 out of 26704
+    checks_failed......: 1.27%  340 out of 26704
+
+    ✓ admin update 200
+    ✓ advance 200/409
+    ✓ catalog 200
+    ✗ orders 200
+      ↳  99% — ✓ 4700 / ✗ 4
+    ✓ order card 200
+    ✗ slots 200
+      ↳  97% — ✓ 550 / ✗ 15
+    ✗ order accepted (201/202)
+      ↳  60% — ✓ 338 / ✗ 224
+    ✗ payment confirmed (200)
+      ↳  71% — ✓ 234 / ✗ 93
+    ✗ promo 200
+      ↳  97% — ✓ 178 / ✗ 4
+
+    CUSTOM
+    orders_paid....................: 234    1.106579/s
+
+    HTTP
+    http_req_duration..............: avg=183.91ms min=277.83µs med=800.95µs max=59.99s p(90)=2.88ms   p(95)=7.42ms
+      { expected_response:true }...: avg=115.22ms min=277.83µs med=794.54µs max=36.25s p(90)=2.65ms   p(95)=6.11ms
+      { name:catalog_item }........: avg=165.65ms min=277.83µs med=541.45µs max=35.74s p(90)=1.54ms   p(95)=3.39ms
+      { name:catalog_list }........: avg=139.38ms min=296.58µs med=638.79µs max=36.25s p(90)=2.48ms   p(95)=4.9ms 
+      { name:order_create }........: avg=843.7ms  min=2.21ms   med=9.58ms   max=16.23s p(90)=3.23s    p(95)=6.61s 
+      { name:order_get }...........: avg=10.7ms   min=460.83µs med=826.12µs max=11.22s p(90)=1.7ms    p(95)=2.42ms
+      { name:orders_list }.........: avg=8.17ms   min=317.98µs med=1.15ms   max=19.3s  p(90)=2.28ms   p(95)=3.34ms
+      { name:pay_confirm }.........: avg=418.63ms min=505.33µs med=3.25ms   max=6.6s   p(90)=473.31ms p(95)=4.19s 
+    http_req_failed................: 1.27%  343 out of 26969
+    http_reqs......................: 26969  127.535575/s
+
+    EXECUTION
+    dropped_iterations.............: 166    0.785009/s
+    iteration_duration.............: avg=274.09ms min=332.5µs  med=917.37µs max=2m7s   p(90)=3.97ms   p(95)=1s    
+    iterations.....................: 22975  108.648072/s
+    vus............................: 2      min=2            max=203
+    vus_max........................: 231    min=74           max=231
+
+    NETWORK
+    data_received..................: 134 MB 633 kB/s
+    data_sent......................: 8.4 MB 40 kB/s
+
+
+
+
+running (3m31.5s), 000/231 VUs, 22975 complete and 0 interrupted iterations
+admin     ✓ [ 100% ] 0/1 VUs      3m30s  0.03 iters/s
+browse    ✓ [ 100% ] 000/180 VUs  3m30s  90.00 iters/s
+checkout  ✓ [ 100% ] 00/37 VUs    3m30s  3.00 iters/s
+florist   ✓ [ 100% ] 1 VUs        3m30s 
+my_orders ✓ [ 100% ] 00/12 VUs    3m30s  24.00 iters/s
+time="2026-12-17T17:32:19Z" level=error msg="thresholds on metrics 'checks, http_req_duration{name:order_create}, http_req_duration{name:pay_confirm}, http_req_failed' have been crossed"
+

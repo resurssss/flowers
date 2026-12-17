@@ -1,0 +1,20 @@
+ Container bloomytest-sseprobe-run-7e4e2a86dfec Creating 
+ Container bloomytest-sseprobe-run-7e4e2a86dfec Created 
+17:34:50 streams open: 100 of 100
+17:34:50 paid orders ready: 10
+{
+  "advances": 104,
+  "expected_deliveries": 1040,
+  "received": 1040,
+  "missing": 0,
+  "p50_ms": 38.643,
+  "p95_ms": 41.777,
+  "p99_ms": 45.677,
+  "max_ms": 51.635,
+  "stream_drops": 0,
+  "streams": 100,
+  "advance_errors": 0,
+  "threshold_p95_ms": 2000,
+  "passed": true,
+  "duration_seconds": 210.004090471
+}

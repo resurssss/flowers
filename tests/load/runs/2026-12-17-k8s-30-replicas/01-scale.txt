@@ -1,0 +1,17 @@
+# 17:42:18 scale catalog, order, payment, account to 30
+deployment.apps/catalog scaled
+deployment.apps/order scaled
+deployment.apps/payment scaled
+deployment.apps/account scaled
+# 17:44:18 after 120 s
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+account   17/30   30           17          7d9h
+catalog   30/30   30           30          7d9h
+order     30/30   30           30          7d9h
+payment   14/30   30           14          7d9h
+
+   1 Completed
+  26 Pending
+ 102 Running
+
+103

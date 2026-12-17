@@ -1,0 +1,119 @@
+ Container bloomytest-k6-run-8eba71fb326a Creating 
+ Container bloomytest-k6-run-8eba71fb326a Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+time="2026-12-17T12:02:33Z" level=warning msg="experimental-prometheus-rw output has been deprecated and is planned for removal in k6 v3. We recommend using opentelemetry for all your metrics output."
+
+     execution: local
+        script: /scripts/lt-06-contention.js
+        output: Prometheus remote write (http://prometheus:9090/api/v1/write)
+
+     scenarios: (100.00%) 1 scenario, 300 max VUs, 3m30s max duration (incl. graceful stop):
+              * rush: 1 iterations for each of 300 VUs (maxDuration: 3m0s, gracefulStop: 30s)
+
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+
+Run    [ 100% ] setup()
+rush   [   0% ]
+time="2026-12-17T12:02:48Z" level=info msg="ranunculus after the rush: {\"stock\":100,\"reserved\":109}" source=console
+
+
+  █ THRESHOLDS 
+
+    checks{stockcheck:yes}
+    ✗ 'rate==1' rate=0.00%
+
+    orders_out_of_stock
+    ✗ 'count==200' count=191
+
+    orders_paid
+    ✗ 'count==100' count=109
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 411    26.321593/s
+    checks_succeeded...: 53.04% 218 out of 411
+    checks_failed......: 46.95% 193 out of 411
+
+    ✗ order accepted (201/202)
+      ↳  36% — ✓ 109 / ✗ 191
+    ✓ payment confirmed (200)
+    ✗ stock: ends at 0
+      ↳  0% — ✓ 0 / ✗ 1
+    ✗ stock: nothing reserved
+      ↳  0% — ✓ 0 / ✗ 1
+
+    CUSTOM
+    orders_out_of_stock............: 191    12.232176/s
+    orders_paid....................: 109    6.980666/s
+
+    HTTP
+    http_req_duration..............: avg=147.16ms min=1.67ms  med=51.04ms  max=402.95ms p(90)=360.43ms p(95)=378.55ms
+      { expected_response:true }...: avg=147.16ms min=1.67ms  med=51.04ms  max=402.95ms p(90)=360.43ms p(95)=378.55ms
+    http_req_failed................: 0.00%  0 out of 713
+    http_reqs......................: 713    45.66252/s
+
+    EXECUTION
+    iteration_duration.............: avg=357.02ms min=181.5ms med=371.01ms max=503.59ms p(90)=450.01ms p(95)=463.22ms
+    iterations.....................: 300    19.212842/s
+    vus............................: 0      min=0        max=0  
+    vus_max........................: 300    min=300      max=300
+
+    NETWORK
+    data_received..................: 513 kB 33 kB/s
+    data_sent......................: 428 kB 27 kB/s
+
+
+
+
+running (0m15.6s), 000/300 VUs, 300 complete and 0 interrupted iterations
+rush ✓ [ 100% ] 300 VUs  0m00.5s/3m0s  300/300 iters, 1 per VU
+time="2026-12-17T12:02:48Z" level=error msg="thresholds on metrics 'checks{stockcheck:yes}, orders_out_of_stock, orders_paid' have been crossed"
+
