@@ -27,11 +27,12 @@ QUIET="${QUIET:-300}" # seconds to wait after a test before the invariants (unpa
 
 log() { echo "[$(date -u +%H:%M:%S)] $*"; }
 
-# The gateway config of the load stand: the same files, limits ×100 and large bursts.
+# The gateway config of the load stand: the same files, limits ×1000 and large bursts
+# (one k6 IP sends up to ~1000 req/s in a stress past ×5).
 generate_nginx() {
   local out="$HERE/.generated/nginx"
   rm -rf "$out" && mkdir -p "$out/locations"
-  sed -E -e 's/rate=10r\/s/rate=1000r\/s/' -e 's/rate=30r\/m/rate=3000r\/m/' -e 's/rate=2r\/s/rate=200r\/s/' \
+  sed -E -e 's/rate=10r\/s/rate=10000r\/s/' -e 's/rate=30r\/m/rate=30000r\/m/' -e 's/rate=2r\/s/rate=2000r\/s/' \
     infrastructure/nginx/nginx.conf >"$out/nginx.conf"
   for f in infrastructure/nginx/locations/*.conf; do
     sed -E 's/burst=[0-9]+/burst=2000/' "$f" >"$out/locations/$(basename "$f")"
@@ -144,8 +145,8 @@ run_test() {
 
   case "$id" in
     lt-02)
-      # SSE latency next to the load: 200 streams, one advance every 2 s
-      ("${LOAD[@]}" run --rm --no-deps sseprobe -listeners 200 -buyers 20 -every 2s -duration 17m \
+      # SSE latency next to the load: 200 streams, one advance every 2 s (SSE_DURATION = the k6 run)
+      ("${LOAD[@]}" run --rm --no-deps sseprobe -listeners 200 -buyers 20 -every 2s -duration "${SSE_DURATION:-17m}" \
         -out "/results/$dir/sseprobe.json" >"$run/sseprobe.log" 2>&1 || true) & CHAOS+=($!)
       ;;
     lt-07)
