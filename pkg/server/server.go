@@ -16,6 +16,7 @@ import (
 	"context"
 	"errors"
 	"log/slog"
+	"math"
 	"net/http"
 	"os"
 	"os/signal"
@@ -70,6 +71,22 @@ type Server struct {
 }
 
 // New creates the server and registers /health, /ready and /metrics on Internal.
+
+// latencyBuckets go from 0.1 ms to 10 s, six per tenfold (the E6 series 1, 1.5, 2.2,
+// 3.2, 4.6, 6.8): every bucket is equally wide on a log scale, so the Grafana panel
+// "Распределение времени ответа" draws the shape of the distribution, and requests
+// of 0.5–3 ms do not all fall into one bucket as with the default 5 ms first bucket.
+var latencyBuckets = func() []float64 {
+	steps := []float64{1, 1.5, 2.2, 3.2, 4.6, 6.8}
+	var b []float64
+	for scale := 0.0001; scale < 10; scale *= 10 {
+		for _, s := range steps {
+			b = append(b, math.Round(s*scale*1e7)/1e7)
+		}
+	}
+	return append(b, 10)
+}()
+
 func New(log *slog.Logger, opt Options) *Server {
 	if opt.PublicAddr == "" {
 		opt.PublicAddr = ":8080"
@@ -94,7 +111,7 @@ func New(log *slog.Logger, opt Options) *Server {
 	}, []string{"port", "method", "route", "code"})
 	s.duration = prometheus.NewHistogramVec(prometheus.HistogramOpts{
 		Name: "bloomy_http_request_duration_seconds", Help: "HTTP request duration.", ConstLabels: labels,
-		Buckets: []float64{.005, .01, .025, .05, .1, .25, .5, 1, 2.5, 5, 10},
+		Buckets: latencyBuckets,
 	}, []string{"port", "method", "route"})
 	s.Registry.MustRegister(s.requests, s.duration)
 

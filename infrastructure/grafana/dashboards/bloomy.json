@@ -43,6 +43,34 @@
             "$__all"
           ]
         }
+      },
+      {
+        "name": "route",
+        "label": "Маршрут",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": {
+          "query": "label_values(bloomy_http_request_duration_seconds_bucket{port=\"public\", service=~\"$service\"}, route)",
+          "refId": "route"
+        },
+        "definition": "label_values(bloomy_http_request_duration_seconds_bucket{port=\"public\", service=~\"$service\"}, route)",
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": true,
+        "refresh": 2,
+        "sort": 1,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        }
       }
     ]
   },
@@ -1602,6 +1630,665 @@
         "tooltip": {
           "mode": "multi",
           "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 29,
+      "type": "row",
+      "title": "Распределение времени ответа (публичный порт)",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 56
+      },
+      "panels": []
+    },
+    {
+      "id": 30,
+      "type": "barchart",
+      "title": "Распределение времени ответа за период (до 100 мс)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Сколько запросов попало в каждую корзину времени ответа за выбранный период, до 100 мс (порог SLO; медленнее почти ничего нет, их видно в p99 справа). Корзины равной ширины на логарифмической шкале, поэтому форма похожа на нормальное распределение (время ответа распределено логнормально). Для чистого колокола выберите вверху один сервис и один маршрут.",
+      "gridPos": {
+        "h": 11,
+        "w": 16,
+        "x": 0,
+        "y": 57
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (le) (increase(bloomy_http_request_duration_seconds_bucket{port=\"public\", service=~\"$service\", route=~\"$route\", le=~\"0\\\\.0.*|0\\\\.1\"}[$__range]))",
+          "format": "heatmap",
+          "instant": true,
+          "range": false,
+          "legendFormat": "{{le}}"
+        }
+      ],
+      "options": {
+        "xField": "Время ответа (верхняя граница корзины)",
+        "orientation": "vertical",
+        "showValue": "always",
+        "barWidth": 0.9,
+        "groupWidth": 0.9,
+        "xTickLabelRotation": -45,
+        "xTickLabelSpacing": 0,
+        "stacking": "none",
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        },
+        "text": {
+          "valueSize": 11
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "custom": {
+            "axisLabel": "Запросов, шт.",
+            "fillOpacity": 80,
+            "lineWidth": 0,
+            "axisPlacement": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Время ответа (верхняя граница корзины)"
+            },
+            "properties": [
+              {
+                "id": "custom.axisLabel",
+                "value": "Время ответа (корзина, логарифмическая шкала)"
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.00010*$",
+            "renamePattern": "≤0,1 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.000150*$",
+            "renamePattern": "≤0,15 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.000220*$",
+            "renamePattern": "≤0,22 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.000320*$",
+            "renamePattern": "≤0,32 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.000460*$",
+            "renamePattern": "≤0,46 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.000680*$",
+            "renamePattern": "≤0,68 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.0010*$",
+            "renamePattern": "≤1 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.00150*$",
+            "renamePattern": "≤1,5 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.00220*$",
+            "renamePattern": "≤2,2 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.00320*$",
+            "renamePattern": "≤3,2 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.00460*$",
+            "renamePattern": "≤4,6 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.00680*$",
+            "renamePattern": "≤6,8 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.010*$",
+            "renamePattern": "≤10 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.0150*$",
+            "renamePattern": "≤15 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.0220*$",
+            "renamePattern": "≤22 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.0320*$",
+            "renamePattern": "≤32 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.0460*$",
+            "renamePattern": "≤46 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.0680*$",
+            "renamePattern": "≤68 мс"
+          }
+        },
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "^0\\.10*$",
+            "renamePattern": "≤100 мс"
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "lastNotNull"
+            ],
+            "mode": "seriesToRows",
+            "includeTimeField": false
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "Field": "Время ответа (верхняя граница корзины)",
+              "Last *": "Запросов",
+              "Last": "Запросов"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "type": "stat",
+      "title": "Квантили за период",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "p50 — медиана, p95 — 95 % запросов быстрее, p99 — 99 %. Считаются по тем же корзинам, что и распределение слева.",
+      "gridPos": {
+        "h": 11,
+        "w": 8,
+        "x": 16,
+        "y": 57
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.5, sum by (le) (increase(bloomy_http_request_duration_seconds_bucket{port=\"public\", service=~\"$service\", route=~\"$route\"}[$__range])))",
+          "instant": true,
+          "range": false,
+          "legendFormat": "p50"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le) (increase(bloomy_http_request_duration_seconds_bucket{port=\"public\", service=~\"$service\", route=~\"$route\"}[$__range])))",
+          "instant": true,
+          "range": false,
+          "legendFormat": "p95"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.99, sum by (le) (increase(bloomy_http_request_duration_seconds_bucket{port=\"public\", service=~\"$service\", route=~\"$route\"}[$__range])))",
+          "instant": true,
+          "range": false,
+          "legendFormat": "p99"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value_and_name",
+        "orientation": "vertical",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 2,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.1
+              },
+              {
+                "color": "red",
+                "value": 0.5
+              }
+            ]
+          },
+          "custom": {}
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 32,
+      "type": "timeseries",
+      "title": "p50, p95, p99 во времени",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 68
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.5, sum by (le) (rate(bloomy_http_request_duration_seconds_bucket{port=\"public\", service=~\"$service\", route=~\"$route\"}[1m])))",
+          "legendFormat": "p50"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(bloomy_http_request_duration_seconds_bucket{port=\"public\", service=~\"$service\", route=~\"$route\"}[1m])))",
+          "legendFormat": "p95"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(bloomy_http_request_duration_seconds_bucket{port=\"public\", service=~\"$service\", route=~\"$route\"}[1m])))",
+          "legendFormat": "p99"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "axisLabel": "Время ответа"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 33,
+      "type": "row",
+      "title": "Деградация: время ответа и ошибки от нагрузки",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 76
+      },
+      "panels": []
+    },
+    {
+      "id": 34,
+      "type": "trend",
+      "title": "Время ответа от нагрузки (p50, p95, p99)",
+      "description": "Каждая точка — 15 секунд работы: по горизонтали сколько запросов в секунду шло на систему, по вертикали время ответа. Пока система справляется, точки лежат низкой ровной полосой. Место, где p95 начинает расти вверх при росте нагрузки («колено»), — порог деградации. Удобно смотреть на период стресс-теста LT-03 (MAX=19 STEPSIZE=2).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "interval": "15s",
+      "gridPos": {
+        "h": 11,
+        "w": 14,
+        "x": 0,
+        "y": 77
+      },
+      "targets": [
+        {
+          "refId": "X",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(bloomy_http_requests_total{port=\"public\", service=~\"$service\"}[30s]))",
+          "legendFormat": "Запросов в секунду"
+        },
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.5, sum by (le) (rate(bloomy_http_request_duration_seconds_bucket{port=\"public\", service=~\"$service\", route=~\"$route\"}[30s])))",
+          "legendFormat": "p50"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(bloomy_http_request_duration_seconds_bucket{port=\"public\", service=~\"$service\", route=~\"$route\"}[30s])))",
+          "legendFormat": "p95"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(bloomy_http_request_duration_seconds_bucket{port=\"public\", service=~\"$service\", route=~\"$route\"}[30s])))",
+          "legendFormat": "p99"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "Time",
+            "mode": "inner"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Запросов в секунду",
+                "desc": false
+              }
+            ]
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "showPoints": "always",
+            "pointSize": 5,
+            "spanNulls": true,
+            "lineInterpolation": "linear",
+            "axisLabel": "Время ответа"
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Запросов в секунду"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "reqps"
+              },
+              {
+                "id": "custom.axisLabel",
+                "value": "Запросов в секунду (нагрузка)"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "xField": "Запросов в секунду",
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 35,
+      "type": "trend",
+      "title": "Ошибки 5xx от нагрузки, %",
+      "description": "По горизонтали запросов в секунду, по вертикали доля ответов 5xx. Где точки отрываются от нуля — система перегружена; больше 1 % — нарушение SLO.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "interval": "15s",
+      "gridPos": {
+        "h": 11,
+        "w": 10,
+        "x": 14,
+        "y": 77
+      },
+      "targets": [
+        {
+          "refId": "X",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(bloomy_http_requests_total{port=\"public\", service=~\"$service\"}[30s]))",
+          "legendFormat": "Запросов в секунду"
+        },
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "100 * sum(rate(bloomy_http_requests_total{port=\"public\", service=~\"$service\", code=~\"5..\"}[30s])) / clamp_min(sum(rate(bloomy_http_requests_total{port=\"public\", service=~\"$service\"}[30s])), 0.001)",
+          "legendFormat": "Ошибки 5xx, %"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "Time",
+            "mode": "inner"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Запросов в секунду",
+                "desc": false
+              }
+            ]
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "showPoints": "always",
+            "pointSize": 5,
+            "spanNulls": true,
+            "lineInterpolation": "linear",
+            "axisLabel": "Ошибки 5xx, % ответов"
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Запросов в секунду"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "reqps"
+              },
+              {
+                "id": "custom.axisLabel",
+                "value": "Запросов в секунду (нагрузка)"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "xField": "Запросов в секунду",
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
         }
       }
     }
