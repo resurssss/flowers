@@ -111,6 +111,7 @@ func main() {
 	mq.ConsumeTemporary([]string{events.OrderStatusChanged}, consumer.StatusToSSE(hub))
 	mq.Start(ctx)
 	worker := outbox.NewWorker(pool, mq, log)
+	worker.Register(s.Registry, "order")
 	worker.Start(ctx)
 	sagas := app.NewWorker(svc, log)
 	sagas.Start(ctx)

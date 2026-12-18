@@ -21,6 +21,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/prometheus/client_golang/prometheus"
 
 	"bloomy.local/pkg/events"
 )
@@ -74,8 +75,9 @@ type Worker struct {
 	Interval time.Duration // default 1s
 	Batch    int           // default 50
 
-	cancel context.CancelFunc
-	wg     sync.WaitGroup
+	cancel    context.CancelFunc
+	wg        sync.WaitGroup
+	published prometheus.Counter // nil until Register
 }
 
 func NewWorker(pool *pgxpool.Pool, pub Publisher, log *slog.Logger) *Worker {
@@ -174,6 +176,40 @@ func (w *Worker) PublishBatch(ctx context.Context) (int, error) {
 		if err := tx.Commit(ctx); err != nil {
 			return 0, errors.Join(pubErr, err)
 		}
+		if w.published != nil {
+			w.published.Add(float64(len(published)))
+		}
 	}
 	return len(published), pubErr
+}
+
+// Register adds the metrics of the asynchronous part to reg (Grafana row
+// "Асинхронная часть"): bloomy_outbox_published_total — events sent to the broker;
+// bloomy_outbox_pending — events written but not sent yet; bloomy_outbox_oldest_seconds —
+// how long the oldest of them waits, that is the delay of the events. The two gauges are
+// read from the table at every scrape, so every replica reports the same numbers.
+func (w *Worker) Register(reg prometheus.Registerer, service string) {
+	labels := prometheus.Labels{"service": service}
+	w.published = prometheus.NewCounter(prometheus.CounterOpts{
+		Name: "bloomy_outbox_published_total", Help: "Outbox events published to the broker.", ConstLabels: labels,
+	})
+	pending := func(col string) func() float64 {
+		return func() float64 {
+			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+			defer cancel()
+			var v float64
+			if err := w.pool.QueryRow(ctx, `SELECT `+col+` FROM outbox_events WHERE published_at IS NULL`).Scan(&v); err != nil {
+				return 0
+			}
+			return v
+		}
+	}
+	reg.MustRegister(w.published,
+		prometheus.NewGaugeFunc(prometheus.GaugeOpts{
+			Name: "bloomy_outbox_pending", Help: "Outbox events not published yet.", ConstLabels: labels,
+		}, pending("count(*)::float8")),
+		prometheus.NewGaugeFunc(prometheus.GaugeOpts{
+			Name: "bloomy_outbox_oldest_seconds", Help: "Age of the oldest unpublished outbox event, seconds (0 when none).", ConstLabels: labels,
+		}, pending("coalesce(extract(epoch from now() - min(created_at)), 0)::float8")),
+	)
 }

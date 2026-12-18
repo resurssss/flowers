@@ -104,6 +104,7 @@ func main() {
 	mq.ConsumeTemporary([]string{events.CatalogItemChanged}, consumer.ChangesToSSE(log, svc, hub, api.StreamGroup))
 	mq.Start(ctx)
 	worker := outbox.NewWorker(pool, mq, log)
+	worker.Register(s.Registry, "catalog")
 	worker.Start(ctx)
 	expiryCtx, stopExpiry := context.WithCancel(ctx)
 	go svc.RunExpiry(expiryCtx, 30*time.Second)

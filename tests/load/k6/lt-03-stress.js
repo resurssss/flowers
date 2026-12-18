@@ -6,8 +6,12 @@ import { browse, checkout, myOrders, florist, admin, modelScenarios, THRESHOLDS 
 
 export { browse, checkout, myOrders, florist, admin };
 
+// MAX (default 5) is the last step, STEPSIZE (default 0.5) the size of a step: to find
+// where the system degrades, go past ×5, e.g. MAX=20 STEPSIZE=1 STEP=25s.
+const MAX = Number(__ENV.MAX || 5);
+const STEPSIZE = Number(__ENV.STEPSIZE || 0.5);
 const steps = [{ duration: '1m', scale: 1 }];
-for (let s = 1; s <= 5.0001; s += 0.5) {
+for (let s = 1; s <= MAX + 0.0001; s += STEPSIZE) {
   steps.push({ duration: '20s', scale: s }, { duration: __ENV.STEP || '2m40s', scale: s });
 }
 

@@ -90,6 +90,7 @@ func main() {
 	}
 	mq.Start(ctx)
 	worker := outbox.NewWorker(pool, mq, log)
+	worker.Register(s.Registry, "payment")
 	worker.Start(ctx)
 	settler := app.NewSettler(svc, log)
 	settler.Start(ctx)

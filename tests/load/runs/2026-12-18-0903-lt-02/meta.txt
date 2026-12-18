@@ -1,0 +1,23 @@
+test: lt-02
+commit: 51f65a4
+started: 2026-12-18T06:03:42Z
+host: Darwin 25.6.0 arm64
+cpu: 10 cores, Apple M5
+memory: 24 GB
+docker: 10 CPUs, 8319504384 bytes
+
+SERVICE             STATUS
+account             Up 54 seconds (healthy)
+catalog             Up 47 seconds (healthy)
+grafana             Up 58 seconds
+mailpit             Up 58 seconds (healthy)
+minio               Up 58 seconds (healthy)
+nginx               Up 59 seconds (healthy)
+order               Up 48 seconds (healthy)
+payment             Up 48 seconds (healthy)
+postgres            Up 59 seconds (healthy)
+postgres-exporter   Up 40 seconds
+prometheus          Up 58 seconds
+rabbitmq            Up 59 seconds (healthy)
+redis               Up 58 seconds (healthy)
+redis-exporter      Up 41 seconds

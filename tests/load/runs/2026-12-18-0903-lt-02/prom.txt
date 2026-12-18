@@ -1,0 +1,46 @@
+## p95 by service, s
+  service=account  0.09557
+  service=catalog  0.004765
+  service=payment  nan
+  service=order  0.008735
+## requests by service and code
+  code=200,service=account  32.46
+  code=202,service=account  0
+  code=401,service=account  0
+  code=200,service=catalog  1.122e+04
+  code=200,service=payment  0
+  code=200,service=order  5197
+  code=202,service=order  433.8
+## 5xx share by service
+  (no data)
+## outgoing calls
+  result=ok,service=order,target=catalog  433.8
+  result=ok,service=order,target=payment  867.6
+## breaker state (max)
+  instance=172.18.0.12:8081,job=bloomy,service=order,target=catalog  0
+  instance=172.18.0.12:8081,job=bloomy,service=order,target=payment  0
+## orders created / paid / cancelled
+  -  451.2
+## orders paid
+  -  451.2
+## orders cancelled by reason
+  (no data)
+## payments by status
+  status=failed  0
+  status=pending  452
+  status=succeeded  452
+  status=voided  0
+## sse connections (max)
+  -  200
+## rabbitmq messages ready (max)
+  -  0
+## postgres connections (max)
+  datname=account_db  9
+  datname=catalog_db  4
+  datname=order_db  3
+  datname=payment_db  1
+  datname=postgres  1
+  datname=template0  0
+  datname=template1  0
+## redis hit ratio
+  -  0.7985
